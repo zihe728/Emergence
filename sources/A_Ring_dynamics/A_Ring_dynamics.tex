@@ -1,0 +1,268 @@
+% Standalone research note. Compile twice with pdfLaTeX or once with Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,tikz,xcolor,fancyhdr,microtype,hyperref}
+\geometry{left=0.91in,right=0.91in,top=0.91in,bottom=0.91in,headheight=23pt,headsep=17pt,footskip=30pt}
+\definecolor{ink}{HTML}{132B40}
+\definecolor{sea}{HTML}{00696A}
+\definecolor{amber}{HTML}{B24926}
+\definecolor{muted}{HTML}{415B6C}
+\definecolor{pale}{HTML}{E9F4F2}
+\definecolor{rulecolor}{HTML}{B7D1D2}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Local tests and control limits for a precessing qubit on a noisy ring},pdfsubject={Quantum dynamics}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea} QUANTUM DYNAMICS}
+\fancyhead[R]{\sffamily\small\color{muted}\hyperlink{unit1}{Overview}\enspace /\enspace \hyperlink{unit7}{Sources}}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Working paper A \enspace / \enspace 25 December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .6pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\newcommand{\pagehead}[3]{\newpage\pdfbookmark[1]{#2}{#1}\noindent
+{\small\sffamily\bfseries\color{sea}#1\quad #3\par}\vspace{2pt}
+{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{sea}#1\par}\nobreak}
+\newcommand{\lead}[1]{{\bfseries\color{ink}#1.}\;}
+\newcommand{\boxnote}[1]{\par\vspace{4pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\diam}{\mathsf{D}}
+\newcommand{\Chain}{\mathsf{C}}
+\newcommand{\Anti}{\mathsf{A}}
+\newcommand{\nrm}[1]{\left\lVert#1\right\rVert}
+
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sfR}{\widehat R}
+\newcommand{\sfK}{\widehat K}
+\newcommand{\ddV}{\,\mathrm dV_g}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\normtwo}[1]{\|#1\|_{L^2}}
+\newcommand{\step}[1]{\textbf{\color{sea}#1}\enspace}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\dF}{d_{\rm F}}
+\newcommand{\dC}{d_{\rm chord}}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\side}{\mathrm{side}}
+\newcommand{\both}{\mathrm{all}}
+\newcommand{\sep}{\mathrm{sep}}
+\newcommand{\pos}{\mathrm{pos}}
+\colorlet{tealx}{sea}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\D}{\mathrm D}
+\newcommand{\tagid}[1]{\textsf{\textcolor{sea}{#1}}}
+\newcommand{\paper}[1]{\csname paper#1\endcsname}
+\newcommand{\atpage}[1]{\hyperlink{unit#1}{\textbf{\textcolor{sea}{#1}}}}
+\newcommand{\newunit}[4]{\clearpage\hypertarget{unit#1}{}\pdfbookmark[1]{#1. #2}{s#1}
+{\sffamily\small\bfseries\color{sea}#3\hfill\color{muted}#4\par}\vspace{2pt}
+{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\her}{\mathcal H^0}
+\newcommand{\src}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sg}{\mathfrak g}
+\newcommand{\Tor}{\mathfrak t}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\GK}{\mathcal{G}}
+\newcommand{\sK}{\mathcal{K}}
+\newcommand{\BX}{\bar X}
+\newcommand{\BY}{\bar Y}
+\newcommand{\BZ}{\bar Z}
+\newcommand{\Geo}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bool}{\mathbf 1}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\ddist}{\mathrm{d}}
+\begin{document}\color{ink}
+\linespread{1.085}\selectfont
+\setlength{\parskip}{6.5pt plus 1pt minus 1pt}
+
+
+\hypertarget{unit1}{}\pdfbookmark[0]{Abstract and results}{first}
+{\sffamily\small\bfseries\color{sea}MANUSCRIPT A  /  RESEARCH DRAFT\hfill 25 DECEMBER 2026\par}\vspace{10pt}
+{\fontsize{24}{28}\selectfont\bfseries Local tests and control limits for a\\precessing qubit on a noisy ring\par}\vspace{9pt}
+\lead{Abstract} We compare two families of primitive local quantum Markov semigroups with a common slow classical bit. One family also retains two coherences with nonzero limiting frequency. A fixed proper subset of sites sees a discrimination problem equivalent, in the limit of fast interventions, to observing independent Poisson counts. This gives an explicit limiting minimax risk, including a penalty for boundary sites. Access to the full ring permits a consistent test in logarithmic time. For a separate gate task, support growth and Hilbert--Schmidt decay give a uniform obstruction to rotating a local observable into a global logical axis under bounded nearest-neighbor Hamiltonian control.
+
+\sub{Two questions about a persistent degree of freedom}
+A bit can remain predictable long after typical local observables have decayed. Does the same system also retain two conjugate directions? Even if both survive, can an observer rotate the bit into either one while the noise remains on? The first question concerns inference about a known pair of dynamics. The second asks what can be done with the encoded observables.
+
+\boxnote{\textbf{Leading results.} Choose $3\le b<N$ sites in advance. For a maximally mixed and independent complement and an observation interval $T$, put $c_N=(b-2)T/N$. If $c_N\to c<\infty$, the optimized worst error tends to
+\[
+               R(c)=(1+\exp(c/4))^{-1}.
+\]
+For a gate acting on the whole ring with interaction strength at most $J>0$ per edge, the asymptotic transfer of logical $Z$ into $X$ has upper limit at most $\exp[-1/(64J(1+\exp(1)))]$. The gate bound excludes auxiliary systems and feedback.}
+
+\sub{Relation to previous work}
+Pauli noise estimation [1] gives a natural setting for the use of classical records. Here the hypotheses, temporal dynamics and observable subsets are fixed explicitly. Bounds on encoding times for topologically ordered systems [2] motivate separating information spread from loss. Our logical $Z$ lives on one site and no topological-order assumption enters the proof. Both laws start with quantum mechanical degrees of freedom. The limit concerns the algebra that survives in this model.
+
+\lead{Organization} Pages \atpage{2}--4 give the generator and inference theorem. Pages \atpage{5}--6 discuss interventions and prove the gate bound. Page \atpage{7} explains the different normalization of the classical comparison.
+
+\newunit{2}{The dissipative ring and its slow algebra}{MANUSCRIPT A}{02\enspace /\enspace 07}
+On $N\ge3$ qubits with cyclic indices, write $X_j,Y_j,Z_j$ for the single-site Pauli matrices. Use $\mathcal D_P(A)=(PAP-A)/2$ throughout. Its Heisenberg generator is
+\[
+ \begin{aligned}
+ \mathcal L(A)={}&\tfrac{i\omega}{2}[Z_1,A]
+    +\tfrac14\sum_j\mathcal D_{Z_j Z_{j+1}}(A)
+    +\tfrac12\sum_{j=2}^N\mathcal D_{X_j}(A)\\
+ &+\tfrac{\lambda}{2}\mathcal D_{X_1}(A)
+    +\tfrac{\mu}{2N}\sum_j\mathcal D_{Z_j}(A).
+ \end{aligned}
+\]
+Put $\lambda=1/N$. Law A uses $\mu=1/N$, law B uses $\mu=1$. Fix $\omega\ne0$. Both preserve normalized trace. For a Pauli string $X^aZ^b$ up to phase, the dissipative loss rate is
+\[
+ h(a,b)=|\partial a|/4+\tfrac12\sum_{j\ge2} b_j
+               +\lambda b_1/2+\mu|a|/(2N),
+\]
+since an anticommuting jump gives $\mathcal D_P(Q)=-Q$. Here $\partial a$ counts cycle edges with differing endpoint bits. Only the identity has zero loss. The skew Hamiltonian part preserves the traceless subspace, so every finite system relaxes to its unique tracial equilibrium.
+
+\sub{Exact slow block}
+The strings with $|\partial a|=\sum_{j\ge2}b_j=0$ span
+\[
+   \Geo_N=\operatorname{span}\{I,\BZ=Z_1,\BX=X_1\cdots X_N,\BY=Y_1 X_2\cdots X_N\}.
+\]
+They obey the exact Pauli multiplication table. Thus $\Geo_N\simeq M_2(\C)$ and is closed under products. The Hamiltonian mixes only $\BX,\BY$ inside this block and preserves the orthogonal complement. All other strings have $h\ge1/2$. Differentiating squared tracial norm gives decay of the complementary norm by at least $e^{-t/2}$, without any normality assumption.
+
+In column coordinates on $(\BX,\BY)$ the matrix is
+\[
+ \begin{pmatrix}-\mu/2&\omega\\-\omega&-(\mu+\lambda)/2\end{pmatrix},
+ \qquad \eta_\pm=-\mu/2-\lambda/4\ \pm\sqrt{\lambda^2/16-\omega^2}.
+\]
+The common $\BZ$ eigenvalue is $-\lambda/2$. Law A retains a precessing $M_2(\C)$ on fixed times as $N\to\infty$. Under B, the transverse modes decay at least as $e^{-t/2}$ and only $\C^2$ remains slow. Taking infinite time first leaves just constants in both laws.
+
+\lead{How to select this block} Fix any idle time $s>0$ independent of $N$. For $T_s=e^{s\mathcal L}$ use the spectral projection of $I-T_s^*T_s$ in tracial $L^2$ with a cutoff strictly between zero and $1-e^{-s}$. On the retained block the largest dissipative rate is at most $1/N$, so the loss there is at most $1-e^{-2s/N}$. The complement has loss at least $1-e^{-s}$. This identifies the two spaces for sufficiently large $N$ without naming the Pauli strings in advance.
+
+\newunit{3}{Reducing adaptive tests to counts}{MANUSCRIPT A}{03\enspace /\enspace 07}
+Fix a set $S$ of $b<N$ sites before the run. The complement starts maximally mixed and independent. Allow arbitrary input on $S$ and an ancilla, adaptive instruments on these systems, and arbitrarily fine monitoring with well-defined limits. No access to the bath, changing sites or controlling the noise rates is included.
+
+\sub{Reduction to independent clocks}
+For a crossing Pauli $P_S\otimes P_{S^c}$, conjugating $\rho_{SR}\otimes I_{S^c}/2^{N-b}$ preserves this product form and conjugates the first factor by $P_S\otimes I_R$. Purely exterior evolution fixes the second factor. The only Hamiltonian is on one site. The same factorization holds after every local instrument branch. The averaged reduced evolution between interventions is therefore exactly Markovian.
+
+\boxnote{\textbf{Observable intensities.} A generator $a\mathcal D_P$ corresponds to a Poisson clock of intensity $a/2$. At a site with $m_j$ missing neighbors the observed singleton $Z_j$ rate is
+\[
+                       r_j(\mu)=m_j/8+\mu/(4N).
+\]
+The distinction between clock intensity and damping rate enters the limiting experiment.}
+
+All other clocks and the Hamiltonian are common to both laws. Given just these singleton Poisson records, simulate the remaining evolution and the protocol conditionally using law-independent randomness. This bounds the discrimination power of any such quantum strategy by that of the records. Splitting a boundary singleton into its physical causes would give the observer extra information.
+
+\lead{Attainment} Prepare $X$ eigenstates and measure every site's $X$ after each short interval of length $\Delta$. Internal $ZZ$ events flip two signs, singleton $Z$ events flip one and $X$ events preserve the recorded signs. Given an isolated jump, the Hamiltonian at site 1 only adds a rotation with absolute angle at most $|\omega|\Delta$, even with the sign reversal from an $X$ event. The probability of a spurious sign per interval is at most $\omega^2\Delta^2/4$. With total clock rate $R$ the probability of multiple events per interval is at most $R^2\Delta^2/2$. At fixed $N,T$ the sum of these errors vanishes as $\Delta\to0$. The singleton counts are sufficient, since conditional jump times are uniform order statistics under either law.
+
+\lead{Result} The infimum risk for each fixed $S$ equals the minimax risk of the independent singleton counts. For a run of length $l$ the interior count is $(l-2)_+$. Summing over runs shows it is at most $b-2$ when $b\ge3$. Optimizing over sets is essential. An alternating subset can have no interior sites even when $b\ge3$.
+
+\boxnote{\textbf{A finite check.} For $N=1024$, $b=6$ and $T=1024$, $c_N=4$. Summing the count likelihoods on a contiguous block and randomizing at the likelihood threshold gives risk $0.26634$. The limiting value is $0.26894$. For comparison, the classical rates on p.~\atpage{7} give a limit of $0.11920$.}
+
+\newunit{4}{Local minimax risk and a global test}{MANUSCRIPT A}{04\enspace /\enspace 07}
+Let $R_N(b,T)$ be the best worst-case error over randomized tests and initial choices of $b$ sites. Write $c_N=(b-2)T/N$ for $3\le b<N$.
+
+\boxnote{\textbf{Theorem 1.} With the generator on p.~\atpage{2},
+\[
+ \left|R_N(b,T)-\frac{1}{1+\exp(c_N/4)}\right|
+      \le\frac{c_N}{4N}+\frac{\sqrt{bT}}{2\sqrt2\,N}.
+\]
+At bounded $c_N$ this specifies the limiting curve. If $c_N\to\infty$ use an initial segment with scaled length $\min(c_N,\sqrt N)$ to obtain vanishing error.}
+
+\lead{Proof} With $k$ interior sites, replace their slow counts by zero at TV cost $\le kT/(4N^2)$. Replace the fast boundary rates by the slow ones. Each rate is at least $1/8$ and changes by at most $1/(4N)$. The sum of squared differences of square roots of the Poisson means is at most $bT/(8N^2)$. Summing the square roots of the products of Poisson masses gives affinity $a$ equal to the exponential of minus half this sum. Cauchy--Schwarz gives $\mathrm{TV}\le\sqrt{1-a^2}$, at most the square root of the sum. Each change bounds the change of minimax risk as well.
+
+In the simplified experiment the fast interior total is Poisson with mean $kT/(4N)$. Declare B upon a count. Declaring B with probability $u$ on no counts gives errors $u$ and $(1-u)e^{-kT/(4N)}$. Equalize them. On a proper subset of the cycle $k\le b-2$ with equality on a contiguous block. The best set also dominates any randomized choice in the simplified test, by thinning its events. This proves the bound. \hfill$\square$
+
+\sub{One GHZ input and one final measurement}
+Let $\rho_A,\rho_B$ be the terminal states from $(|0^N\rangle+|1^N\rangle)/\sqrt2$. Each $Z_j$ conjugation commutes with the entire generator and acts identically on this input. Factoring off the extra independent dephasing gives exactly
+\[
+ \rho_B=p\rho_A+(1-p)Z_1\rho_A Z_1,\qquad
+ p=\tfrac12(1+e^{-(1-1/N)t/2}).
+\]
+If a terminal measurement has type-A error $u$, its type-B error is at least $p(1-u)$. Its worst error is therefore at least $p/(1+p)$. At $t=2\log N$ this tends to $1/3$. Measure the logical $X$ axis rotated with the known Hamiltonian. Under A the wrong sign has probability $O(t/N)$ by the probability of any $X_1$ or singleton $Z$ jump. Under B the sign becomes fair by the mixture. On the wrong sign choose B, otherwise choose B with probability $1/3$. This attains the limiting lower bound.
+
+\newunit{5}{Global access and ideal gates}{MANUSCRIPT A}{05\enspace /\enspace 07}
+\lead{Use one continuously monitored run} With all sites available there are no masked boundary jumps. The protocol on p.~\atpage{3} recovers all singleton counts. Choose B after any such event and A otherwise. At $T=4\log N$ the two errors obey
+\[
+   1-e^{-T/(4N)}\le(\log N)/N,\qquad e^{-T/4}=1/N .
+\]
+Consequently a global strategy succeeds while any local strategy with $b\log N/N\to0$ and $b\ge3$ has error tending to $1/2$. This protocol needs no GHZ state. It distinguishes the two noise laws. It is not by itself a witness of quantum coherence.
+
+\lead{A separate coherence experiment} With access to all sites, prepare $\rho$ on site 1 and an $X=+1$ state on every other site. The expectations of $(\BX,\BY,\BZ)$ are exactly the Bloch coordinates of $\rho$. After idling, read either transverse component by multiplying local Pauli outcomes in that setting. Repetitions test the rotation. This uses only product preparations and local measurements with global classical processing.
+
+\lead{Cost of changing the logical axis} In a noiseless nearest-neighbor unitary circuit on the cycle, $U^\dagger Z_1 U$ has support within distance $d$ at depth $d$, by induction over layers of disjoint gates. If $d<\lfloor N/2\rfloor$, its projection onto $\Geo_N$ has zero transverse component by trace orthogonality. An exact logical turn from $\BZ$ to $\BY$ is then impossible. Conversely a ladder $W$ of $N-1$ consecutive controlled-$X$ gates, each targeting the next site, sends $X_1$ to $\BX$ and fixes $Z_1$ under conjugation. Thus $W e^{-i\theta X_1/2}W^\dagger$ implements the logical rotation in depth at most $2N-1$. The linear depth cost assumes unitary circuits without pre-shared resources, measurements or feedback.
+
+\sub{Projected first-order dynamics}
+Let $\Pi$ be tracial conditional expectation onto any unital matrix subalgebra $\mathcal F$. For $A\in\mathcal F$ trace duality against the subalgebra gives $\Pi(HA)=\Pi(H)A$ and $\Pi(AH)=A\Pi(H)$. It follows that
+\[
+                 \Pi(i[H,A])=i[\Pi(H),A].
+\]
+Thus if every term in a control Hamiltonian projects to the center, first-order drift inside the algebra vanishes. In the present model $Z_1$ already belongs to the algebra. Every operator missing a site is orthogonal to both transverse strings, so even when $\Pi H$ is noncentral its traceless component lies along $\BZ$ for a sum of proper-support terms. This first-order statement alone does not bound the effect of a long pulse. We give a time-uniform estimate next.
+
+\newunit{6}{A rotation bound with noise present}{MANUSCRIPT A}{06\enspace /\enspace 07}
+The ring has a protected axis of precession. To test whether it also supports general qubit control, keep law A's dissipation running during the gate. Allow arbitrary on-site Hamiltonians and time-dependent nearest-neighbor interactions $H_{ij}$ of operator norm at most $J$ per edge, independent of $N$. Take piecewise continuous controls. Use no auxiliary systems, resets, measurements or feedback. Normalize Hilbert--Schmidt norms by normalized trace $\tau$.
+
+\boxnote{\textbf{Theorem 2.} Let $A(T)$ be the Heisenberg image of $\BZ$ after a protocol of duration $T$. Set $D=\lfloor N/2\rfloor$, $v=8J(1+\exp(1))$. Uniformly over $T$ and the controls,
+\[
+      |\tau(\BX A(T))|\le
+      \min\{e^{(vT-D)/2},e^{-T/(2N)}\}
+            \le \exp\!\left[-\frac{D}{2(vN+1)}\right].
+\]
+The same holds for any unit transverse axis. For fixed $J>0$ the bound tends to $e^{-1/(8v)}<1$. Thus a logical quarter-turn taking $\BZ$ to $\BX$ cannot have vanishing error, even after tracial projection to the slow algebra.}
+
+\lead{Spread of support} Evolve the observable backwards from readout, with the controls in reverse chronological order. In Pauli coordinates let $P_j$ project onto strings nontrivial at site $j$, and $W=\sum_j w_jP_j$, $w_j=\exp(\operatorname{dist}(1,j))$. Initially $\langle A,WA\rangle=1$. The Pauli-diagonal dissipator commutes with $W$ and contributes nonpositively to this quantity's derivative. On-site commutators preserve each support and contribute zero.
+
+For an edge let $K=i[H_{ij},\cdot]$ and $P$ project onto strings meeting that edge. Then $K=PKP$, $\|K\|_{2\to2}\le2J$, and $[W,K]=[w_iP_i+w_jP_j,K]$. Its contribution is at most
+\[
+    4J(w_i+w_j)\|PA\|_2^2
+      \le4J(w_i+w_j)(\|P_iA\|_2^2+\|P_jA\|_2^2).
+\]
+Neighboring weights differ by a factor at most $\exp(1)$. Summing over edges gives derivative at most $v\langle A,WA\rangle$. At a farthest site the support norm is therefore at most $e^{(vT-D)/2}$. Every transverse logical axis lies in that site's support projection.
+
+\lead{Loss during the gate} The observable stays traceless. Page~\atpage{2} gives a dissipative rate at least $1/(2N)$ on all traceless strings. Hamiltonians are skew in the tracial norm, hence $\|A(T)\|_2\le e^{-T/(2N)}$. The two bounds cross at $T=D/(v+1/N)$. A coefficient of one would be necessary for the desired logical rotation. Equivalently, test the two input states $(I\pm\BX)/2^N$ and read the $\BZ$ contrast. \hfill$\square$
+
+\newunit{7}{The classical comparison and sources}{MANUSCRIPT A}{07\enspace /\enspace 07}
+A continuous-time classical chain on the cycle flips the two endpoint bits of each edge at rate $1/4$ and each individual bit at rate $\mu/(2N)$. Start in the uniform law. For $\mu=1/N$ or $1$, parity changes at total rate $\mu/2$. Its correlation at time $t$ is $e^{-\mu t}$. Thus one law preserves parity in the fixed-time limit and the other relaxes it.
+
+\lead{Classical paths} With continuous access to a fixed subset, visible events have marks equal to the set of sites that changed. Internal edge events have common rates. The singleton marks have independent rates $m_j/4+\mu/(2N)$, twice those in the quantum experiment. The initial record has the same law under both hypotheses. Conditional on counts, times have a common law. Consequently the same minimax proof applies with $T$ replaced by $2T$. The difference between the two curves is a choice of rates.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=5.5cm]
+\foreach \y in {0,0.1,0.2,0.3,0.4,0.5}{\draw[rulecolor] (0,\y)--(8,\y);\node[left,font=\small] at (0,\y){\y};}
+\foreach \x in {0,2,4,6,8}{\node[below,font=\small] at (\x,0){\x};}
+\draw[ink] (0,.52)--(0,0)--(8,0);
+\draw[sea,very thick,domain=0:8,samples=80] plot(\x,{1/(1+exp(\x/4))});
+\draw[amber,thick,dashed,domain=0:8,samples=80] plot(\x,{1/(1+exp(\x/2))});
+\node[sea,font=\small] at (6,.33){Quantum ring};
+\node[amber,font=\small] at (2.5,.075){Classical ring};
+\node[font=\small] at (4,-.125){Scaled observation time $c$};
+\node[rotate=90,font=\small] at (-.97,.25){Minimax error};
+\end{tikzpicture}
+\end{center}
+\lead{Small observation sets} With one or two sites all marks have a fixed background. At $T=o(N^2)$ the Poisson affinity bound gives risk tending to $1/2$. If $T/N^2\to\infty$, the difference between the two expected counts at one site dominates the standard deviations. A midpoint test and Chebyshev's inequality then give consistent discrimination for either model.
+
+\sub{Reproducibility and references}
+The accompanying code checks the two-state comparison numerically for contiguous quantum blocks. It also checks the terminal GHZ mixture by full matrix evolution on three through five qubits and the support inequality for twenty small Hamiltonians.
+
+{\small [1] R. Harper, W. Yu and S. T. Flammia. \src{2007.07901}{Fast estimation of sparse quantum noise}.
+
+[2] R. Koenig and F. Pastawski. \src{1310.1037}{Generating topological order: no speedup by dissipation}.}
+
+\end{document}

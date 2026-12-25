@@ -1,0 +1,22 @@
+Pauli strings 349504
+Proper nonempty site sets 16354
+Contiguous risk: N, b, c, numerical, predicted limit
+  16  6 1.0 0.4234347 0.4378235
+  16  6 4.0 0.2613117 0.2689414
+  16  6 8.0 0.1306678 0.1192029
+  64  6 1.0 0.4283306 0.4378235
+  64  6 4.0 0.2609707 0.2689414
+  64  6 8.0 0.1186341 0.1192029
+ 256  6 1.0 0.4326646 0.4378235
+ 256  6 4.0 0.2641141 0.2689414
+ 256  6 8.0 0.1179017 0.1192029
+1024  6 1.0 0.4351865 0.4378235
+1024  6 4.0 0.2663388 0.2689414
+1024  6 8.0 0.1183408 0.1192029
+N=3  GHZ mixture coefficient 0.7403749, minimax lower bound 0.4254112
+N=4  GHZ mixture coefficient 0.6767767, minimax lower bound 0.4036177
+N=5  GHZ mixture coefficient 0.6379730, minimax lower bound 0.3894893
+Weighted support form: 10 Hamiltonians on 3 sites
+Weighted support form: 10 Hamiltonians on 4 sites
+Additional support bounds passed.
+Paper A checks passed.
