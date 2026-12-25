@@ -1,0 +1,218 @@
+% Standalone research note. Compile twice with pdfLaTeX or once with Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,tikz,xcolor,fancyhdr,microtype,hyperref}
+\geometry{left=0.91in,right=0.91in,top=0.91in,bottom=0.91in,headheight=23pt,headsep=17pt,footskip=30pt}
+\definecolor{ink}{HTML}{132B40}
+\definecolor{sea}{HTML}{0C5264}
+\definecolor{amber}{HTML}{B24926}
+\definecolor{muted}{HTML}{415B6C}
+\definecolor{pale}{HTML}{E9F4F2}
+\definecolor{rulecolor}{HTML}{B7D1D2}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={What survives, what can be measured, and what can be controlled},pdfsubject={Information and emergence}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea} INFORMATION AND EMERGENCE}
+\fancyhead[R]{\sffamily\small\color{muted}\hyperlink{unit1}{Overview}\enspace /\enspace \hyperlink{unit5}{Priorities}}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Research synthesis  /  I--X \enspace / \enspace 25 December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .6pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\newcommand{\pagehead}[3]{\newpage\pdfbookmark[1]{#2}{#1}\noindent
+{\small\sffamily\bfseries\color{sea}#1\quad #3\par}\vspace{2pt}
+{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{sea}#1\par}\nobreak}
+\newcommand{\lead}[1]{{\bfseries\color{ink}#1.}\;}
+\newcommand{\boxnote}[1]{\par\vspace{4pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\diam}{\mathsf{D}}
+\newcommand{\Chain}{\mathsf{C}}
+\newcommand{\Anti}{\mathsf{A}}
+\newcommand{\nrm}[1]{\left\lVert#1\right\rVert}
+
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sfR}{\widehat R}
+\newcommand{\sfK}{\widehat K}
+\newcommand{\ddV}{\,\mathrm dV_g}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\normtwo}[1]{\|#1\|_{L^2}}
+\newcommand{\step}[1]{\textbf{\color{sea}#1}\enspace}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\dF}{d_{\rm F}}
+\newcommand{\dC}{d_{\rm chord}}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\side}{\mathrm{side}}
+\newcommand{\both}{\mathrm{all}}
+\newcommand{\sep}{\mathrm{sep}}
+\newcommand{\pos}{\mathrm{pos}}
+\colorlet{tealx}{sea}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\D}{\mathrm D}
+\newcommand{\tagid}[1]{\textsf{\textcolor{sea}{#1}}}
+\newcommand{\paper}[1]{\csname paper#1\endcsname}
+\newcommand{\atpage}[1]{\hyperlink{unit#1}{\textbf{\textcolor{sea}{#1}}}}
+\newcommand{\newunit}[4]{\clearpage\hypertarget{unit#1}{}\pdfbookmark[1]{#1. #2}{s#1}
+{\sffamily\small\bfseries\color{sea}#3\hfill\color{muted}#4\par}\vspace{2pt}
+{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\her}{\mathcal H^0}
+\newcommand{\src}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sg}{\mathfrak g}
+\newcommand{\Tor}{\mathfrak t}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\GK}{\mathcal{G}}
+\newcommand{\sK}{\mathcal{K}}
+\newcommand{\BX}{\bar X}
+\newcommand{\BY}{\bar Y}
+\newcommand{\BZ}{\bar Z}
+\newcommand{\Geo}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bool}{\mathbf 1}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\ddist}{\mathrm{d}}
+\begin{document}\color{ink}
+\linespread{1.085}\selectfont
+\setlength{\parskip}{6.5pt plus 1pt minus 1pt}
+
+
+\hypertarget{unit1}{}\pdfbookmark[0]{Four working papers}{first}
+{\sffamily\small\bfseries\color{sea}PROJECT REVIEW  /  NOTES I TO X\hfill 25 DECEMBER 2026\par}\vspace{10pt}
+{\fontsize{24}{28}\selectfont\bfseries What survives, what can be measured,\\and what can be controlled\par}\vspace{9pt}
+Ten research notes led to one recurring question. If two microscopic models give us the same durable record, what experiment can still distinguish them? The answer depends on what can be prepared, which changes can be observed and which transformations can be controlled. Four papers isolate these differences in settings where each can be stated precisely.
+
+\boxnote{\textbf{The central finding.} A classical model can have a ball of possible states while practically all its equilibrium weight sits near four points. A quantum model can preserve a rotating pair of observables while resisting a change of the rotation axis. The shape of a state space, its ordinary fluctuations and its accessible controls carry different information.}
+
+\sub{The four manuscripts}
+\begingroup\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{.055\linewidth}p{.34\linewidth}p{.53\linewidth}@{}}
+\toprule
+ & Research question & Main mathematical result\\\midrule
+A & Can a local observer detect a precessing qubit? & A Poisson reduction gives the local error curve. A support bound limits gates with noise present.\\[4pt]
+B & Which states occur at equilibrium? & Strong separation of slow observables forces a simplex on limiting equilibrium support. The full body can still be a ball.\\[4pt]
+C & Can local data reveal global memory? & Two connected Ising tori with identical local rules have opposite memory limits. Observation times can be bounded.\\[4pt]
+D & When does a binary answer fix a state space? & A quantitative disturbance criterion and specified control symmetries recover complex matrix sectors.\\\bottomrule
+\end{tabular}
+\endgroup
+
+\sub{How to read this collection}
+Pages \atpage{2} and \atpage{3} summarize the results and their proof obligations. Page \atpage{4} traces the rest of Notes I--X, including the original spacetime conjecture. Page \atpage{5} records the checks and recommends an order for independent scrutiny. Each manuscript has a self-contained source file and its own finite test program.
+
+These are working drafts. The package does not establish priority, peer acceptance, experimental confirmation or a derivation of spacetime. Authorship, affiliations and journal formatting are deliberately left open. No external submission has been made.
+
+\newunit{2}{From a slow bit to a state space}{RESEARCH SYNTHESIS}{02\enspace /\enspace 05}
+\sub{A \quad Detecting a qubit and controlling it}
+Two noise laws leave the same slow $Z_1$ bit. The first retains a transverse Pauli pair on the whole ring. The second damps that pair at a rate bounded away from zero. Restrict a test to $b$ sites selected before the experiment, with the remainder initially independent and maximally mixed. The unknown signal is a rare single-site flip. At a boundary, an ordinary two-site event can look identical to a singleton.
+
+A contiguous proper block has $b-2$ unmasked sites for $b\ge3$. At $c=(b-2)T/N$ the limiting worst error is $1/(1+e^{c/4})$ for a bounded limiting $c$. The exponent depends on the rate convention. At $c=4$ the quantum limit is about $0.269$, while the comparison chain of Note VIII gives $0.119$ with twice the relevant rates. Treating these as evidence of a quantum advantage would confound the rates.
+
+\lead{Decisive distinction} All-site monitoring succeeds in time $4\log N$. One GHZ input with one final measurement after $2\log N$ has limiting minimax error $1/3$. Neither conclusion gives a gate. The second theorem bounds the attainable rotation under always-on noise with bounded local interactions, excluding feedback and auxiliary systems.
+
+\lead{Review focus} Check the passage to arbitrarily fast adaptive tests and the definition of the allowed controls. The preparation and gate experiments deliberately have different resources. The paper combines VIII, pp.~8--13, and X, pp.~9--13.
+
+\sub{B \quad What the distribution of a slow record tells us}
+For a stationary kernel $T$, singular loss is measured by $I-T^*T$. If a fixed $d$-dimensional order-unit space embeds as the entire low-loss space, with uniform $L^2$ lower control and loss ratio tending to zero, then each limiting equilibrium evaluation law has exactly $d$ affinely independent support points. The product estimate and compactness are the key steps. A continuous reversible group induced in the stipulated stationary limit fixes these points.
+
+\lead{Counterexample} A reversible construction gives the full closed Bloch ball on four slow coordinates. Rare outer layers carry the extra directions. With a uniform spherical direction law, isolation instead faces a sharp loss-ratio bound of $1/3$. These are different equilibrium laws.
+
+\lead{Review focus} Check all quantifiers in the weak-limit argument and distinguish the ordered state body from states generated by bounded preparation densities. The paper uses IX, pp.~4--6, and X, pp.~2--5.
+
+\newunit{3}{From observations to predictions}{RESEARCH SYNTHESIS}{03\enspace /\enspace 05}
+\sub{C \quad How much does one patch reveal?}
+The two connected tori have the same number of sites, update rules, temperature and walker densities. Their shapes differ. On the square, maximizing the equilibrium autocorrelation over centered functions bounded by one identifies the sign of magnetization up to its overall sign. The criterion is supplied with the transition law and a time scale. It needs no prior list of candidate order parameters.
+
+At the same persistence time the thin torus loses all bounded centered records. A global spin snapshot distinguishes the two. The following three experiments place different constraints on an observer. Here $w$ is the short circumference, $U$ the duration of observation and $r$ the patch radius.
+\begin{center}\small
+\begin{tabular}{@{}p{.28\linewidth}p{.65\linewidth}@{}}
+\toprule
+Data & Scope of the comparison\\\midrule
+Spins and walkers & For the specified growing patch of order $w^{1/3}$ and duration of order $w^{1/4}$, risk tends to $1/2$.\\[3pt]
+One spatial snapshot & A fixed fraction $r/w<1/2$ is insufficient. At $r=w/2$, repeated coordinate queries reveal wraparound.\\[3pt]
+One site's walker count & $U=o(w^2/\log w)$ is insufficient. $U=w^2(\log w)^3$ suffices. The logarithmic gap remains.\\\bottomrule
+\end{tabular}
+\end{center}
+\lead{Review focus} Check random-cluster boundary coupling separately from the time estimates. The count record lower bound does not apply to an additional spin trajectory. This paper uses IX, pp.~12--15 and 19--22, and X, pp.~14--16.
+
+\sub{D \quad How much can a gentle binary measurement imply?}
+For a fixed convex body, every pair of states can be separated with disturbance arbitrarily small relative to squared signal difference precisely when the body is a simplex. Applied to a stationary section, this selects complex matrix sectors under a linear covariant assignment of generators and a conservation hypothesis. Without a kernel in that assignment, one sequence with nonzero signal range suffices.
+
+For signal range $\gamma$ the exact minima on a triangle, regular hexagon and disk are $0$, $\gamma/4$ and $(1-\sqrt{1-\gamma^2})/2$. The disk shows why comparing disturbance with signal to the first power is too weak.
+
+\lead{Review focus} Compare the criterion with direct-sum results for nondisturbing measurements. Check the identification of the full adjoint modules and the role of allowed instruments. This paper uses the consolidated edition, pp.~50--53 and 57--59, VIII, pp.~2--3, and X, pp.~7--8.
+
+\newunit{4}{The longer route to spacetime}{RESEARCH SYNTHESIS}{04\enspace /\enspace 05}
+\sub{The original measure of emergence}
+For an observation $E$, a target law $F$ and a family of preparations $\theta$, the prediction obstruction is the one-sided deficiency
+\[
+        \delta(E,F)=\inf_K\sup_\theta\|K E_\theta-F_\theta\|_{\rm TV}.
+\]
+A common decoder $K$ must work across all preparations. The minimax risks in A and C use a binary target revealing which law applies. In the earlier growing-order example, the same missing initial information leads to vanishing absolute error for one scalar statistic, limiting simulation error $36/625$ for one four-event sample, and $1/2$ for the full future macrostate law. Those loss conventions matter. A universal observer-independent positive error is defeated by the identity observation.
+
+\sub{Where the other results belong}
+Page ranges below refer to the 119-page consolidated edition of Notes I--VII unless a later note is named. These results remain in the research record. Each needs its own assumptions and literature comparison before being added to a paper.
+
+\lead{Order, geometry and clocks, pp.~9--25} Shared record inclusion encodes any finite order. Affine profiles give candidate cones. A Euclidean spatial norm requires additional structure. Internal directions have no automatic interpretation as physical space. The topology calculation uses global minima after the earlier antichain argument failed.
+
+\lead{Costs and interaction graphs, pp.~26--49 and 79--92, IX pp.~8--10} A two-step thermal protocol gives a work saving of about $0.01310864$ for its specified adjacent bits. A square state space can reproduce the saving. The graph reconstruction from conditional flip rates assumes a cube of configurations. Arithmetic tensor conversion gives conditional prices whose physical calibration remains undetermined.
+
+\lead{Thermodynamics and composition, pp.~54--56, 64--78, 109--112, VIII pp.~2--7} Under stated tomography and control assumptions the joint-state argument narrows the composition law up to a transpose convention. A qutrit probe can conceal an extra coupling. Linearity of a calibration $H\mapsto F_d(H)$ for independent sums does not establish linearity of interacting labels $x\mapsto H_x$.
+
+\lead{Gravity, pp.~93--107} Small-diamond order statistics and spatial costs can both estimate $R+2\operatorname{Ric}(v,v)$ in a supplied common geometry with suitable normalizations. Cubic price calibration can bias the recovered curvature in opposite directions. Estimating a gravitational action leaves open which histories obey a variational law.
+
+\boxnote{\textbf{Reason for the split.} A paper claiming a derivation of spacetime would need one microscopic model to supply the common metric, operational clock, allowed controls and evolution principle. None of A--D supplies that chain of implications.}
+
+\newunit{5}{Review priorities and finite checks}{RESEARCH SYNTHESIS}{05\enspace /\enspace 05}
+\sub{Recommended sequence for review}
+\lead{First, A} The problem admits a short exact test. Reproduce the two Poisson intensities from the displayed generator and review the lower bound with an adversarial adaptive observer. Then check the support estimate under the narrower gate assumptions. The central question is whether a reader can identify both experimental models without consulting an earlier note.
+
+\lead{Second, B} Try to invalidate the simplex conclusion by changing one assumption at a time. Check the four-coordinate construction using the weighted shift and the finite cube calculation. This is the most direct paper for the original question of how a classical information process could look quantum.
+
+\lead{Third, C} Review the phase estimates against the cited finite-volume inputs and the spatial coupling against planar duality. The dynamic and geometric statements share one model, so the evidence for these claims belongs together.
+
+\lead{Fourth, D} Obtain specialist scrutiny of the symmetry assumptions and nearest prior results. The exact disturbance curves can be checked independently of the classification. If the classification overlaps existing work, retain the quantitative part as the focus or hold this draft back. This gives a defensible three-paper alternative.
+
+\sub{What was checked for this edition}
+\begingroup\small
+\begin{tabular}{@{}p{.07\linewidth}p{.86\linewidth}@{}}
+\toprule
+File & Representative reproducibility checks\\\midrule
+A & 349,504 Pauli strings, 16,354 proper site sets, finite Poisson risk calculations, GHZ density matrices and twenty support-form tests.\\[4pt]
+B & Five finite cube models, four eleven-state examples, 200 matrix pairs and exact rational three-state checks.\\[4pt]
+C & Two finite walker systems, 42 rectangle cut bounds, 1,179,648 path transitions, direct and transfer-matrix variances and twelve count-variance calculations.\\[4pt]
+D & 378 vertex-pair linear programs, two symbolic disk identities and exact dimensions for three ray configurations.\\\bottomrule
+\end{tabular}
+\endgroup
+\sub{Status of the four-stage program}
+Stage I has conditional reconstruction results and a model of limited quantum control. Stage II has geometry-dependent calculations. Stage III still needs a physical evolution principle. Stage IV has explicit observer-dependent thresholds. All four retain open questions.
+
+The calculations are finite checks of the current drafts. Earlier results on p.~\atpage{4} are summarized from the project record. A targeted source comparison is included within each paper. A systematic novelty review and independent proof checks remain outstanding.
+
+\end{document}
