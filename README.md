@@ -1,2 +1,39 @@
 # Emergence
 Strong Emergence
+
+**Author:** [HE HOUZHANG]  
+**Date published:** 2026-12-25  
+**Version:** 1.0
+
+## About
+
+Regarding the four foundational mathematical tools proposed for establishing strong emergence.
+
+Briefly describe the topic of this collection and how the works relate to each other.
+This repository contains four papers and one review.
+
+## Works
+
+| Type | Title | File |
+|---|---|---|
+| Paper 1 | [A_Ring_dynamics]| [Read PDF]() |
+| Paper 2 | [B_Equilibrium_support] | [Read PDF](papers/02-paper-title.pdf) |
+| Paper 3 | [C_Memory_and_geometry] | [Read PDF](papers/03-paper-title.pdf) |
+| Paper 4 | [D_Binary_measurements] | [Read PDF](papers/04-paper-title.pdf) |
+| Review  | [Research_overview]| [Read PDF](papers/05-review-title.pdf) |
+
+## How to cite
+
+When citing a work, please use the author, title, version, and link listed in that paper.
+For example:
+
+> [HE HOUZHANG]. (2026). *[A_Ring_dynamics]*. Version 1.0. [GitHub repository link]
+
+## AI use disclosure
+
+AI tools assisted with [organizing research materials].
+I reviewed and verified the final content and take responsibility for the work.
+
+## Version history
+
+- 2026-12-25: Initial release, version 1.0
