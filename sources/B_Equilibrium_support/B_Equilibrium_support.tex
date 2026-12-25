@@ -1,0 +1,284 @@
+% Standalone research note. Compile twice with pdfLaTeX or once with Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,tikz,xcolor,fancyhdr,microtype,hyperref}
+\geometry{left=0.91in,right=0.91in,top=0.91in,bottom=0.91in,headheight=23pt,headsep=17pt,footskip=30pt}
+\definecolor{ink}{HTML}{132B40}
+\definecolor{sea}{HTML}{324E8B}
+\definecolor{amber}{HTML}{B24926}
+\definecolor{muted}{HTML}{415B6C}
+\definecolor{pale}{HTML}{E9F4F2}
+\definecolor{rulecolor}{HTML}{B7D1D2}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Slow observables, equilibrium support and the geometry of preparations},pdfsubject={Probability and operator theory}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea} PROBABILITY AND OPERATOR THEORY}
+\fancyhead[R]{\sffamily\small\color{muted}\hyperlink{unit1}{Overview}\enspace /\enspace \hyperlink{unit7}{Sources}}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Working paper B \enspace / \enspace 25 December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .6pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\newcommand{\pagehead}[3]{\newpage\pdfbookmark[1]{#2}{#1}\noindent
+{\small\sffamily\bfseries\color{sea}#1\quad #3\par}\vspace{2pt}
+{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{sea}#1\par}\nobreak}
+\newcommand{\lead}[1]{{\bfseries\color{ink}#1.}\;}
+\newcommand{\boxnote}[1]{\par\vspace{4pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\diam}{\mathsf{D}}
+\newcommand{\Chain}{\mathsf{C}}
+\newcommand{\Anti}{\mathsf{A}}
+\newcommand{\nrm}[1]{\left\lVert#1\right\rVert}
+
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sfR}{\widehat R}
+\newcommand{\sfK}{\widehat K}
+\newcommand{\ddV}{\,\mathrm dV_g}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\normtwo}[1]{\|#1\|_{L^2}}
+\newcommand{\step}[1]{\textbf{\color{sea}#1}\enspace}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\dF}{d_{\rm F}}
+\newcommand{\dC}{d_{\rm chord}}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\side}{\mathrm{side}}
+\newcommand{\both}{\mathrm{all}}
+\newcommand{\sep}{\mathrm{sep}}
+\newcommand{\pos}{\mathrm{pos}}
+\colorlet{tealx}{sea}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\D}{\mathrm D}
+\newcommand{\tagid}[1]{\textsf{\textcolor{sea}{#1}}}
+\newcommand{\paper}[1]{\csname paper#1\endcsname}
+\newcommand{\atpage}[1]{\hyperlink{unit#1}{\textbf{\textcolor{sea}{#1}}}}
+\newcommand{\newunit}[4]{\clearpage\hypertarget{unit#1}{}\pdfbookmark[1]{#1. #2}{s#1}
+{\sffamily\small\bfseries\color{sea}#3\hfill\color{muted}#4\par}\vspace{2pt}
+{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\her}{\mathcal H^0}
+\newcommand{\src}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sg}{\mathfrak g}
+\newcommand{\Tor}{\mathfrak t}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\GK}{\mathcal{G}}
+\newcommand{\sK}{\mathcal{K}}
+\newcommand{\BX}{\bar X}
+\newcommand{\BY}{\bar Y}
+\newcommand{\BZ}{\bar Z}
+\newcommand{\Geo}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bool}{\mathbf 1}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\ddist}{\mathrm{d}}
+\begin{document}\color{ink}
+\linespread{1.085}\selectfont
+\setlength{\parskip}{6.5pt plus 1pt minus 1pt}
+
+
+\hypertarget{unit1}{}\pdfbookmark[0]{Abstract and results}{first}
+{\sffamily\small\bfseries\color{sea}MANUSCRIPT B  /  RESEARCH DRAFT\hfill 25 DECEMBER 2026\par}\vspace{10pt}
+{\fontsize{24}{28}\selectfont\bfseries Slow observables, equilibrium support\\and the geometry of preparations\par}\vspace{9pt}
+\lead{Abstract} A gap in the singular losses of a stationary Markov operator controls the mean-square error of multiplying slow observables. We study a sequence of such operators whose slow spaces are order-isomorphic copies of a fixed $d$-dimensional space with uniformly nondegenerate equilibrium norms. When the ratio of slow to fast loss tends to zero, every limiting equilibrium distribution of evaluation states is supported on exactly $d$ affinely independent points. A continuous reversible group approximated by stationary kernels on these coordinates is trivial. Yet the full state body can be a three-dimensional ball. An explicit reversible model realizes this distinction. For uniformly distributed directions on the sphere, a sharp lower bound of $1/3$ excludes such isolation.
+
+\sub{Three objects that can differ}
+Let an observer assign three real numbers to each microscopic state. The convex hull of all possible values describes preparations. The equilibrium distribution says which preparations occur frequently. Time evolution describes the transformations of their expectations. These three sources of information do not in general determine one another.
+
+\boxnote{\textbf{Example.} Four core states at the vertices of a tetrahedron carry almost all equilibrium mass. Less probable states extend in every direction to a unit sphere. Their transition rates make the three coordinates and the constant the entire slow space. Typical evaluations approach the tetrahedron, while the closed state body of the ordered space is the ball. The finite version has a cube of preparations.}
+
+\sub{Context and conventions}
+The classical extension of a single quantum system [1] motivates the distinction between representing states and selecting observables dynamically. Metastability theory [3] studies the structure of long-lived states. Here the input is a right singular space and a stationary probability law. Approximate algebra results under completely bounded almost-idempotence [4] use a different norm and assumption. The only quantum estimate needed here is the parallel product bound in Lemma 1.
+
+Use real observables in the classical conclusions. An order-unit norm is $\|a\|_e=\inf\{r:-re\le a\le re\}$. The state body consists of positive linear functionals $s$ with $s(e)=1$. Order embeddings preserve the unit and both preserve and reflect positivity. A probability law means a preparation only when the corresponding preparations are allowed.
+
+\newunit{2}{A bound on products of slow observables}{MANUSCRIPT B}{02\enspace /\enspace 07}
+Let $T$ be a unital completely positive trace-preserving map on $d$ by $d$ matrices. Use $\tau=\operatorname{tr}/d$, $\|A\|_2^2=\tau(A^\dagger A)$ and the operator norm $\|A\|_\infty$. For classical functions the corresponding norms are $L^2$ of the stationary law and the supremum. Write $T^*$ for the adjoint in the stated inner product. Define
+\[
+       D=I-T^*T,\qquad \ell(A)=\|D^{1/2}A\|_2
+           =(\|A\|_2^2-\|TA\|_2^2)^{1/2}.
+\]
+Suppose the spectrum of $D$ lies in $[0,e]\cup[g,1]$ with $0\le e<g$. Write $\Pi$ for the orthogonal projection onto the first interval.
+
+\sub{Lemma 1 \quad Closure for bounded slow inputs}
+For $A,B$ in the range of $\Pi$,
+\[
+ \boxed{\quad
+ \|(I-\Pi)(AB)\|_2
+  \le\sqrt{e/g}\big(\|A\|_\infty\|B\|_2+\|B\|_\infty\|A\|_2\big).
+ \quad}
+\]
+The same result holds for a classical Markov kernel on a standard Borel probability space with stationary law. The loss operator selects right singular vectors, so no normality assumption is needed for this single-interval statement.
+
+\lead{Quantum proof} Write $T(A)=V^\dagger\pi(A)V$ for an isometry $V$ and representation $\pi$, and set $R=VV^\dagger$. Use the Hilbert--Schmidt norm divided by $\sqrt d$ also for operators with $d$ input columns. Trace preservation gives
+\[
+          \ell(A)=\|(I-R)\pi(A)V\|_2 .
+\]
+Insert $I=(I-R)+R$ between $\pi(A)$ and $\pi(B)$. The first term is bounded by $\|A\|_\infty\ell(B)$. The second equals $(I-R)\pi(A)V T(B)$, with norm at most $\ell(A)\|B\|_\infty$. Thus $\ell$ satisfies the required product inequality. Use $\ell(AB)\ge\sqrt g\|(I-\Pi)AB\|_2$ and $\ell(A)\le\sqrt e\|A\|_2$ on the selected space. \hfill$\square$
+
+\lead{Classical proof} Given a stationary starting point, draw two independent successors $Y,Z$ conditionally on that point. Then $\ell(f)^2=\E|f(Y)-f(Z)|^2/2$. Expand the difference of products and apply the triangle inequality in mean square. The same spectral argument finishes the proof. \hfill$\square$
+
+The selected subspace contains the identity and is closed under adjoints. Approximate closure in mean square does not by itself give a nearby exact algebra in operator norm.
+
+\newunit{3}{A sharp bound for the uniform sphere}{MANUSCRIPT B}{03\enspace /\enspace 07}
+\lead{Simulation} On pure rays $\psi\in\mathbb{CP}^{r-1}$, the barycenter of a probability distribution is a density matrix. Spectral decomposition gives surjectivity. Unitary transport and the tests $\psi\mapsto\langle\psi,E\psi\rangle$, $0\le E\le I$, reproduce single-system probabilities [1]. A Kraus operator $M$ sends a ray to $M\psi/\|M\psi\|$ with weight $\|M\psi\|^2$. At zero weight omit the branch. Summing branches assigned to an outcome gives its unnormalized output. Different ensembles for the same density matrix can give different underlying distributions. The allowed operations already encode the quantum rules.
+
+\sub{The loss test}
+Let $T$ be a stationary classical Markov kernel. For real functions write
+\[
+    D=I-T^*T,\qquad \ell(f)^2=\langle f,Df\rangle
+       =\tfrac12\E(f(Y)-f(Z))^2 ,
+\]
+where $Y,Z$ are independent successors given a common equilibrium starting point. Use $\ell^2$ entrywise and sum for a vector or matrix. Suppose the spectral space $V$ of loss at most $\eps$ has loss at least $g>\eps$ on its orthogonal complement. For the qubit assume $V=\operatorname{span}\{1,n_1,n_2,n_3\}$ for a uniform unit vector $n$ on $S^2$. Extra hidden variables are allowed.
+
+\boxnote{\textbf{Proposition 1.} Necessarily $\eps/g\ge 1/3$. The bound is an infimum. It applies to the specified probability law of the coordinates.}
+
+\lead{Proof} Put $Q(n)=nn^\top-I/3$. Each entry is orthogonal to $V$ by isotropy and parity. The squared Frobenius norm of $Q$ is $2/3$. Write $u=n(Y)\cdot n(Z)$. Then
+\[
+   \tfrac23g\le\ell(Q)^2=\E(1-u^2)
+        \le 2\E(1-u)=2\ell(n)^2\le2\eps .
+\]
+For the stationary spherical heat semigroup $T=e^{s\Delta}$, harmonic degrees $j$ have Laplacian eigenvalues $-j(j+1)$ [2]. Thus $(1-e^{-4s})/(1-e^{-12s})\to1/3$ as $s\downarrow0$. This verifies sharpness. 
+
+\lead{Uniform two-bit square} For $V=\operatorname{span}\{1,x_1,x_2\}$ with fair independent signs, $x_1x_2$ changes only if at least one sign changes. Thus $g\le\ell(x_1x_2)^2\le2\eps$. Independent equal-rate flips approach $1/2$ in the short-time limit. 
+
+\newunit{4}{Equilibrium support and reversible motion}{MANUSCRIPT B}{04\enspace /\enspace 07}
+Fix a $d$-dimensional real order-unit space $E$ with compact normalized state body $K$. Let $J_N$ be unital order embeddings into $L^\infty(\mu_N)$, with
+\[
+ c\|a\|_e\le\|J_Na\|_2\le\|J_Na\|_\infty=\|a\|_e,\qquad c>0.
+\]
+Assume $J_NE$ is the entire low-loss spectral space on p.~\atpage{3} for each $N$, and $\eps_N/g_N\to0$. Evaluation gives a random state $s_N\in K$, with $s_N(a)=J_Na$. Choose compatible versions on a basis. Positivity holds simultaneously outside a null set by separability. Pass to any subsequence with equilibrium laws $\nu_N\Rightarrow\nu$ on $K$.
+
+\boxnote{\textbf{Proposition 2.} The support of $\nu$ consists of exactly $d$ affinely independent states. Its convex hull is a simplex. If the closed convex hull of this support is $K$, then $K$ itself is a simplex.}
+
+\lead{Proof} Write $P_N$ for the orthogonal projection onto $J_NE$. Expanding a difference of products in the formula on p.~\atpage{3} gives
+\[
+ \|(I-P_N)(J_Na\,J_Nb)\|_2
+   \le 2\sqrt{\eps_N/g_N}\,\|a\|_e\|b\|_e .
+\]
+For each pair of basis vectors the projected products have preimages of uniformly bounded norm by the lower bound. Pass to a common converging subsequence of those preimages. By weak convergence the limiting products agree with affine evaluations almost surely, hence everywhere on $\operatorname{supp}\nu$ by continuity. These evaluations form a unital algebra of dimension $d$ by the lower bound. They separate points. On any finite subset they give every function, by multiplying affine factors that vanish on individual unwanted points. Thus there are at most $d$ points, and injectivity forces $d$ affinely independent ones. \hfill$\square$
+
+\sub{The obstruction to continuous precession survives}
+Assume a continuous group $U_t$ on $E$ is realized for each real $t$ by $\mu_N$-stationary kernels $S_{N,t}$ with $\|S_{N,t}J_N a-J_N U_t a\|_2\to0$. Contraction for $t$ and $-t$ gives equality of limiting $L^2(\nu)$ norms. Hence the conditional variance of each successor coordinate tends to zero. For a basis, the entire successor vector is therefore $L^2$-close to $U_t^*s_N$. Stationarity gives $(U_t^*)_*\nu=\nu$. A continuous group permuting a finite set fixes every point. They span $E^*$, so $U_t=I$.
+
+This proof needs stationarity and a common limiting action. One loss gap by itself does not supply a group or invariance under repeated use of the kernel.
+
+\newunit{5}{Four slow coordinates with a ball of states}{MANUSCRIPT B}{05\enspace /\enspace 07}
+The lower norm bound in Proposition 2 allows the full state body to be a ball. The limiting equilibrium support spans a tetrahedron. Its order-unit space is exactly the space of affine observables on the three-dimensional ball, with the ordinary qubit ordering. The dimension is fixed throughout.
+
+\sub{Four core states and layers of rare states}
+Take unit vectors $v_1,\ldots,v_4$ at a regular tetrahedron centered at zero. Besides four core states $i$ use states $(k,u)$, $1\le k\le L$, with $u$ a unit direction. Use the uniform sphere law $\sigma$ on directions. A finite alternative below gives a cube. Set
+\[
+ a=\tfrac14,\quad q=4^{1/L},\quad f=\tfrac14,\quad
+ d_L=(q-1)(1/q-f),\quad b=1-fq,\quad
+ \delta=d_L/(1-qa^2),\quad L\ge2.
+\]
+Assign a coordinate $x(i)=v_i$, $x(k,u)=a q^k u$. The outer layer reaches radius one. Put $\alpha_i(u)=(1+3a\,v_i\cdot u)/4$. The $\alpha_i$ are positive, sum to one and satisfy $\sum_i\alpha_i(u)v_i=au$, since $\sum_i v_i v_i^\top=4I/3$.
+
+\lead{Continuous-time rates} From $i$ jump to $(1,u)$ at rate measure $4\delta\alpha_i(u)\sigma(\dd u)$. From layer one jump to $i$ at rate $\alpha_i(u)$. All upward steps have rate $f$ and preserve $u$. Downward steps from layers $2,\dots,L-1$ have rate one and the last layer steps down at rate $b$. No other jumps occur.
+
+\lead{Detailed balance} Give each core state mass $1/4$ before normalization. Give layer $k$ mass $m_k$ times $\sigma$, with
+\[
+       m_k=\delta f^{k-1}\ (k<L),\qquad m_L=\delta f^{L-1}/b .
+\]
+Fluxes agree on each edge. The layers have total mass $O(1/L)$. All rates are bounded. Let $Q_L$ be the resulting reversible generator.
+
+\sub{The selected functions}
+At the core the mean destination coordinate is $qa^2v_i$ by $\int uu^\top\dd\sigma=I/3$. At layer one the expected lower neighbor is $au$. Consequently
+\[
+   Q_L x=-d_L x ,
+   \qquad f(q-1)+(q^{-1}-1)=-d_L,\qquad b(q^{-1}-1)=-d_L.
+\]
+Thus $1,x_1,x_2,x_3$ are slow. On p.~\atpage{6} we prove that all remaining modes are fast.
+
+\boxnote{\textbf{Where the extra preparations live.} The tetrahedron has four vertices on the sphere. Choose any other direction $u_0$. A sufficiently small spherical cap about $u_0$ misses the core. Conditioning on that cap at layer $L$ prepares a state near $u_0$, but the conditioning event has probability at most $m_L$ before normalization. The required preparation density diverges. Uniformly bounded densities place vanishing mass on all the layers combined.}
+
+\newunit{6}{Uniform separation of the other modes}{MANUSCRIPT B}{06\enspace /\enspace 07}
+\sub{Why no other modes become slow}
+For a function $h$ vanishing on the four core states let $h_k(u)=h(k,u)$, $h_0=0$. In the weighted layer norm, the map $(Sh)_k=h_{k-1}$ has norm at most $1/\sqrt2$ since $m_{k+1}/m_k\le1/2$. Each downward rate is at least $1/2$. Counting each edge once, with the same overall normalization on both sides, gives
+\[
+ \langle h,-Q_Lh\rangle\ge\tfrac12\|h-Sh\|_2^2
+       \ge \tfrac12(1-1/\sqrt2)^2\|h\|_2^2=:\kappa\|h\|_2^2 .
+\]
+This subspace has codimension four. Any spectral space strictly below $\kappa$ of larger dimension would intersect it nontrivially. For large $L$, $d_L<\kappa$. Thus the four displayed functions are the whole slow space of $T_L=e^{Q_L}$ with $\eps_L=1-e^{-2d_L}$ and $g_L=1-e^{-2\kappa}$.
+
+\lead{Norm and cone} For $h=A+B\cdot x$ the core alone contributes $(A^2+|B|^2/3)/(1+\sum m_k)$ to $\|h\|_2^2$. This bounds the norm below uniformly relative to $|A|+|B|$. The outer layer gives $h\ge0$ exactly when $A\ge|B|$. The state body is the closed ball. For a finite counterexample replace $\sigma$ by the uniform law on the eight cube corners $(\pm1,\pm1,\pm1)/\sqrt3$, with $v_i$ the four of positive sign product. Both moment identities persist. The state body is then a cube at every $L$.
+
+\sub{An eleven-state example for initial preparations}
+Independently of the preceding construction, use stationary masses $M=(1-4a-4a^2)/3$ per core, $a$ per middle state, $a^2$ per rare state, for small $a>0$. For a discrete-time chain send rare states to the four uniform pairs given by the rows and columns of a two-by-two array of middle states. Send each middle state uniformly to the core. From core $i$ send $(a-a^2)/(3M)$ to each middle state, $a^2/(3M)$ to each rare state and retain the rest at $i$. This balances every column. In stationary coordinates $\sqrt{\mu_i}P_{ij}/\sqrt{\mu_j}$ the error from $I_3\oplus0$ is $O(\sqrt a)$ entrywise, hence also in norm.
+
+The four pair laws have TV diameter one. More directly, the limiting image contains the three core point masses and a disjoint pair law. These four points are affinely independent. By compactness no sequence of triangles in the probability simplex can approximate that image in Hausdorff TV distance.
+
+\sub{Numerical check of the cube construction}
+The table uses the computed spectrum to complement the lower bound $\kappa$. With $L$ layers there are $4+8L$ states. The loss ratio is computed for one unit of time.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$L$ & Core mass & Slow rate & First fast rate & Loss ratio\\\midrule
+8    & .861298 & .111802 & .288829 & .456639\\
+32   & .957224 & .031328 & .254009 & .152478\\
+128  & .988673 & .008050 & .250287 & .040553\\\bottomrule
+\end{tabular}
+\end{center}
+
+\newunit{7}{Limits of spectral conclusions and sources}{MANUSCRIPT B}{07\enspace /\enspace 07}
+\sub{1 \quad A rare state defeats uniform control}
+Take a reversible chain on $-,0,+$. Each endpoint goes to $0$ at rate $a>0$, and $0$ goes to each endpoint at rate $1/2$. The stationary weights are proportional to $(1/2,a,1/2)$. The decay rates are $0,a,1+a$. The span of the two slowest modes for $a<1$ is spanned by $1$ and $f=(-1,0,1)$, with $-Qf=af$.
+
+For its orthogonal projection $\Pi$, $\Pi f^2=1/(1+a)$. Hence
+\[
+ \|(I-\Pi)f^2\|_2=\frac{\sqrt a}{1+a},\qquad
+ \|(I-\Pi)f^2\|_\infty=\frac1{1+a}.
+\]
+This attains the square-root order in the rate ratio. The uniform error tends to one. Also $(\Pi\one_{\{+\}})(-)=-a/[2(1+a)]$, so $\Pi$ fails positivity.
+
+\sub{2 \quad Eigenvalue decay can be misleading}
+On $m$ fair bits let $K$ shift left, discard the first bit and append an independent fair bit. Then $K^m$ averages completely. On the centered subspace all eigenvalues of $\mathcal L=K-I$ are $-1$. Yet for $f$ the sum of the signed bits divided by $\sqrt m$,
+\[
+ \langle f,e^{t\mathcal L} f\rangle
+       =\E[(1-J/m)_+]\ge1-t/m,\qquad J\sim\mathrm{Poisson}(t).
+\]
+Each deterministic shift retains the indicated fraction of common coordinates. At $t=\sqrt m$ the overlap tends to one. A uniform fast-decay estimate based on real parts alone therefore fails. This is a primitive classical process with a nonnormal generator.
+
+\sub{Interpreting the example}
+In the three-state calculation the loss ratio at a short interval tends to $a/(1+a)$ as the interval shrinks. The result on p.~\atpage{4} takes a different limit, with fixed dimension of the slow space and vanishing ratio across models. The model on pp.~\atpage{5}--6 gives a uniform complementary rate bound even in this latter limit.
+
+The finite checks diagonalize the reversible generators after stationary weighting and evaluate the eleven-state singular values. The operator tests also use mixtures of unitary conjugations with independently sampled matrix pairs. Numerical checks cannot verify the weak-convergence argument for arbitrary spaces.
+
+\sub{References}
+{\small
+[1] W. Stulpe and P. Busch. \src{0708.1539}{The structure of classical extensions of quantum probability theory}.
+
+[2] M. Lachi\`eze-Rey. \src{math/0304409}{A new basis for eigenmodes on the sphere}. Unit-sphere Laplacian spectrum.
+
+[3] K. Macieszczak, D. C. Rose, I. Lesanovsky and J. P. Garrahan. \src{2006.01227}{Theory of classical metastability in open quantum systems}.
+
+[4] A. Kitaev. \src{2405.02434}{Almost-idempotent quantum channels and approximate $C^*$-algebras}.}
+
+\end{document}
