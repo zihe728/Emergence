@@ -20,7 +20,7 @@ This repository contains four papers presenting mathematical tools related to st
 
 ## How to cite
 
-To cite an individual work, use its exact title and author name as shown on the PDF title page, along with the version and the direct PDF link above. This repository does not currently have a DOI; please cite the GitHub link.
+DOI：10.5281/zenodo.25625200
 
 ## AI use disclosure
 
