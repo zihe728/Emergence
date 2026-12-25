@@ -1,0 +1,282 @@
+% Standalone research note. Compile twice with pdfLaTeX or once with Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,tikz,xcolor,fancyhdr,microtype,hyperref}
+\geometry{left=0.91in,right=0.91in,top=0.91in,bottom=0.91in,headheight=23pt,headsep=17pt,footskip=30pt}
+\definecolor{ink}{HTML}{132B40}
+\definecolor{sea}{HTML}{654A80}
+\definecolor{amber}{HTML}{B24926}
+\definecolor{muted}{HTML}{415B6C}
+\definecolor{pale}{HTML}{E9F4F2}
+\definecolor{rulecolor}{HTML}{B7D1D2}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Binary measurements and matrix sectors in convex state spaces},pdfsubject={Quantum foundations}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea} QUANTUM FOUNDATIONS}
+\fancyhead[R]{\sffamily\small\color{muted}\hyperlink{unit1}{Overview}\enspace /\enspace \hyperlink{unit8}{Sources}}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Working paper D \enspace / \enspace 25 December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .6pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\newcommand{\pagehead}[3]{\newpage\pdfbookmark[1]{#2}{#1}\noindent
+{\small\sffamily\bfseries\color{sea}#1\quad #3\par}\vspace{2pt}
+{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{sea}#1\par}\nobreak}
+\newcommand{\lead}[1]{{\bfseries\color{ink}#1.}\;}
+\newcommand{\boxnote}[1]{\par\vspace{4pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\diam}{\mathsf{D}}
+\newcommand{\Chain}{\mathsf{C}}
+\newcommand{\Anti}{\mathsf{A}}
+\newcommand{\nrm}[1]{\left\lVert#1\right\rVert}
+
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sfR}{\widehat R}
+\newcommand{\sfK}{\widehat K}
+\newcommand{\ddV}{\,\mathrm dV_g}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\normtwo}[1]{\|#1\|_{L^2}}
+\newcommand{\step}[1]{\textbf{\color{sea}#1}\enspace}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\dF}{d_{\rm F}}
+\newcommand{\dC}{d_{\rm chord}}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\side}{\mathrm{side}}
+\newcommand{\both}{\mathrm{all}}
+\newcommand{\sep}{\mathrm{sep}}
+\newcommand{\pos}{\mathrm{pos}}
+\colorlet{tealx}{sea}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\D}{\mathrm D}
+\newcommand{\tagid}[1]{\textsf{\textcolor{sea}{#1}}}
+\newcommand{\paper}[1]{\csname paper#1\endcsname}
+\newcommand{\atpage}[1]{\hyperlink{unit#1}{\textbf{\textcolor{sea}{#1}}}}
+\newcommand{\newunit}[4]{\clearpage\hypertarget{unit#1}{}\pdfbookmark[1]{#1. #2}{s#1}
+{\sffamily\small\bfseries\color{sea}#3\hfill\color{muted}#4\par}\vspace{2pt}
+{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\her}{\mathcal H^0}
+\newcommand{\src}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sg}{\mathfrak g}
+\newcommand{\Tor}{\mathfrak t}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\GK}{\mathcal{G}}
+\newcommand{\sK}{\mathcal{K}}
+\newcommand{\BX}{\bar X}
+\newcommand{\BY}{\bar Y}
+\newcommand{\BZ}{\bar Z}
+\newcommand{\Geo}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bool}{\mathbf 1}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\ddist}{\mathrm{d}}
+\begin{document}\color{ink}
+\linespread{1.085}\selectfont
+\setlength{\parskip}{6.5pt plus 1pt minus 1pt}
+
+
+\hypertarget{unit1}{}\pdfbookmark[0]{Abstract and results}{first}
+{\sffamily\small\bfseries\color{sea}MANUSCRIPT D  /  RESEARCH DRAFT\hfill 25 DECEMBER 2026\par}\vspace{10pt}
+{\fontsize{24}{28}\selectfont\bfseries Binary measurements and matrix sectors\\in convex state spaces\par}\vspace{9pt}
+\lead{Abstract} We give an information-disturbance criterion for a finite-dimensional compact convex set to be a simplex. Each pair of distinct states must admit a binary instrument whose worst nonselective disturbance is arbitrarily small relative to the squared probability difference on that pair. Under a covariant linear assignment of reversible generators to observable contrasts, applying this criterion to a stationary section identifies a direct sum of complex matrix state spaces. With a faithful assignment, one sequence of informative binary instruments suffices. We calculate the exact disturbance at fixed signal range on a triangle, a regular hexagon and a disk.
+
+\sub{Why test a section?}
+An undisturbing measurement on the entire state space can learn only the classical summand of an extreme state [1]. In a matrix system the diagonal section admits many informative undisturbing questions even when the full system has none. This suggests studying the geometry of a stationary section together with the action that moves it through the state space.
+
+\boxnote{\textbf{Main implication.} In the faithful case let a regular control have $r-1$ independent stationary contrasts. On its fixed section take a binary outcome of probability range $\gamma>0$. Write $D$ for worst disturbance after forgetting the outcome. If $\inf D/\gamma^2=0$ on this fixed section, the whole state body is affinely equivalent to complex $r$-level density matrices. In the presence of invariant charge directions, a family separating all pairs replaces this single-signal condition.}
+
+\sub{Position of the result}
+The proof uses cone decompositions and compact Lie theory. It assumes a symmetry structure on the observables. Other reconstruction results use dynamical correspondence within generalized Jordan frameworks [4], or spectrality and strong symmetry of the convex body [5]. We take neither the classification of the candidate state space nor the existence of a laboratory implementation of every positive map as an input to the forward implication.
+
+Theorems 1--3 separate the convex, reflection and Lie-algebra steps. Proposition 4 quantifies the criterion in three sections of rank two. The result concerns a single system. It does not determine the tensor product or the dynamics of a composite.
+
+\newunit{2}{Control assumptions and the stationary slice}{MANUSCRIPT D}{02\enspace /\enspace 08}
+Let $(E,C,e)$ be a finite-dimensional real vector space with a closed pointed generating cone and interior order unit. Its normalized states form the compact convex body $K=\{\omega\in C^*:\omega(e)=1\}$. Reversible transformations preserve the cone in both directions and fix $e$. They preserve the order-unit ball $[-e,e]$, so their full group is compact. Let $G$ be a connected closed subgroup acting effectively on the space of contrasts $W=E/\R e$. Let $\sg$ be its Lie algebra. Assume a real linear assignment $L:W\to\sg$ whose values generate $\sg$ as a Lie algebra. Require
+\[
+   L(gx)=\operatorname{Ad}_g L(x),\qquad A_{L(x)}x=0,
+\]
+where $A$ is the differential of the action on $W$. The second condition expresses conservation of the contrast under the flow it labels. In particular it does not assert a calibration of physical energy or time.
+
+\sub{Consequences of covariance}
+Equivariance implies that the image of $L$ is an ideal, so generation makes it all of $\sg$. Choose an invariant inner product. Put $Z=\ker L$. On $Z^\perp$ the assignment identifies the representation with the adjoint action. In particular $A_{L(v)}v=0$ for $v\in Z^\perp$ by $[L(v),L(v)]=0$. Thus for an injective assignment conservation follows already from covariance.
+
+For $v\in Z^\perp$ and $z\in Z$, conservation at $v+z$ is precisely $A_{L(v)}z=0$. Hence the group fixes $Z$ pointwise. The Lie center acts trivially on both summands, and effectiveness implies that it is zero. Compact Lie theory [2] gives a semisimple algebra, allowing the zero algebra.
+
+\sub{The stationary section}
+Translate $K$ by the negative of an invariant interior state, obtained by averaging any interior state. Its translation space is $W^*$, identified equivariantly with $W$ via the invariant metric. We have $W\simeq Z\oplus\sg$. Choose a Cartan subalgebra $\Tor$ and put
+\[
+          S=K\cap(Z\oplus\Tor),\qquad r=1+\dim Z+\dim\Tor.
+\]
+This is the fixed section for a regular generator with centralizer $\Tor$. Averaging over the Cartan torus projects onto the section. Every orbit meets it by compact conjugacy. The Weyl group $\mathcal W$ acts trivially on $Z$ and by its reflection representation on $\Tor$.
+
+\boxnote{The control assumptions enter Theorems 2 and 3. The next theorem is a statement about an arbitrary fixed convex set $S$.}
+
+\newunit{3}{Pairwise tests for a simplex}{MANUSCRIPT D}{03\enspace /\enspace 08}
+Let $S$ be any fixed finite-dimensional compact convex body. Its homogeneous cone consists of rays through $\hat s=(1,s)$. A binary instrument consists of two positive linear branch maps $B_\pm$ with normalization-preserving sum $F$. Write $p(s)$ for the mass of the plus branch. Use the maximal affine test metric and disturbance
+\[
+ d(s,t)=\sup_{0\le f\le1}|f(s)-f(t)|,\qquad D=\sup_s d(Fs,s).
+\]
+The supremum uses affine $f$. We identify normalized rays with states.
+
+\boxnote{\textbf{Theorem 1.} The body $S$ is a simplex if and only if, for every $s\ne t$, the infimum of $D/|p(s)-p(t)|^2$ over all positive binary instruments distinguishing that pair is zero. An empty infimum is infinite.}
+
+\lead{Proof} Repetition amplifies a signal at its two extrema. These need not be the original pair. We first restrict to an indecomposable summand.
+
+\lead{Step 1} Split the cone into a direct sum of indecomposable cones, stopping when none splits further. This terminates by dimension. If the base is not a simplex, one summand has dimension $>1$. Choose two distinct normalized states there. Retract the full cone onto that summand by retaining its component and sending the mass of all other components to one fixed normalized state there. This positive normalization-preserving map fixes the summand. Compose each branch with it and restrict inputs. The signal on the pair is unchanged, and disturbance cannot increase since every retracted test pulls back to an affine test. Thus the restricted instruments satisfy $D/\gamma^2\to0$ for their own signal ranges $\gamma=\max p-\min p>0$.
+
+\lead{Step 2} Unless an informative instrument already has $D=0$, repeat each one $k=\lceil1/(\gamma\sqrt D)\rceil$ times, grouping outcomes by whether the fraction of plus signs exceeds the midpoint. Then $kD\to0$ and $k\gamma^2\to\infty$. From a maximizing input the conditional means $q_j$ satisfy $\E(\max p-q_j)\le\gamma(j-1)D$, since the mean incoming state is $F^{j-1}s$. Markov's inequality bounds the chance of an average deficit $\ge\gamma/4$ by $2(k-1)D$. The centered outcomes are orthogonal martingale differences of variance at most $1/4$, giving an additional $4/(k\gamma^2)$ by Chebyshev. The minimizing input works symmetrically. The total disturbance is at most $kD$.
+
+\lead{Step 3} Compactness on a normalized basis gives limiting branches summing to identity with nonconstant signal. Every extreme ray is then an eigenray of the plus branch. A basis of such rays diagonalizes it. Grouping all extreme rays by eigenvalue splits the cone, a contradiction [1]. Conversely on a simplex, weight the vertices by a distinguishing affine test and its complement, preserving each vertex on average.
+
+\newunit{4}{When a single signal suffices}{MANUSCRIPT D}{04\enspace /\enspace 08}
+\boxnote{\textbf{Theorem 2.} Suppose $Z=0$ and $W\ne0$ under the assumptions of p.~\atpage{2}. If positive binary instruments on $S$ satisfy $\inf_{\gamma>0}D/\gamma^2=0$ with $\gamma=\max p-\min p$, then $S$ is a simplex. Conversely every nontrivial simplex admits a positive instrument with $\gamma=1$ and $D=0$.}
+
+\lead{Proof} Repeat the amplification in Step 2 of Theorem 1 directly on $S$. The inputs attaining maximum and minimum may change along the sequence, but compactness gives convergent subsequences for them as well as for the grouped branch maps. The limiting instrument sums to the identity and is informative. If a member already had zero disturbance and nonzero range, use it directly. Write $C_S$ for the homogeneous cone.
+
+\lead{Each extreme ray has a response} Restrict inputs to $C_S$ and set $B=B_+$ for the limiting instrument on the slice. Both $B$ and $I-B$ are cone positive. For $s\in\operatorname{ext} S$ their outputs sum to $\hat s$, hence $B\hat s=p(s)\hat s$. In particular, a nonconstant $p$ takes at least two values on extreme states. This is the classical direct-sum mechanism of [1].
+
+\lead{Keep all orientations} Let $w\in\mathcal W$ act trivially on the scalar coordinate. Every $B_w=wBw^{-1}$ has every extreme ray as an eigenray. These rays span $V=\R\oplus\Tor$, so choose a basis from them. The whole family is diagonal in that basis. Group basis vectors by their joint eigenvalue lists and write $V=\bigoplus_{j=1}^m V_j$. All extreme rays belong to these simultaneous eigenspaces, $m\ge2$, and $\mathcal W$ permutes the spaces by conjugation. This uses the geometry of the symmetry, without requiring simultaneous physical access to several tests.
+
+\lead{Count fixed vectors} The fixed space $V^{\mathcal W}$ is exactly the scalar line since the roots span $\Tor^*$. Every orbit of blocks supplies a nonzero invariant vector by averaging a normalized extreme ray in one block. Different orbits have disjoint block supports. There is therefore just one orbit.
+
+\lead{Count moved directions} Some generating reflection $\sigma$ moves a block $V_j$ to another. The map $I-\sigma$ is injective on $V_j$ because the blocks meet only at zero. Its rank on $V$ is one. Thus $\dim V_j=1$, and transitivity makes every block a line. Each line carries exactly one normalized extreme state. They form a basis after lifting, proving the simplex claim.\hfill$\square$
+
+
+\lead{Why the kernel matters} A convex direct sum of two disks admits an informative, undisturbing answer about which disk contains an extreme input. The fixed subspace has an extra direction recording the summand. One question alone then gives no constraint on the geometry within each disk.
+
+
+\newunit{5}{Reconstructing matrix sectors}{MANUSCRIPT D}{05\enspace /\enspace 08}
+\boxnote{\textbf{Theorem 3.} Assume the control hypotheses of p.~\atpage{2} and the pair-separation property of Theorem 1 on $S$. Then $K$ is affinely equivalent to the normalized positive cone of a direct sum of complex matrix algebras. The number of summands is $1+\dim Z$. With $Z=0$ and nonzero contrasts, the hypothesis of Theorem 2 suffices.}
+
+\lead{Proof} The slice is a simplex with $r=1+\dim Z+\dim\Tor$ vertices. Every orbit meets it by compact conjugacy. The Weyl group permutes these vertices. Its fixed space on the homogeneous vertex span has dimension $1+\dim Z$ because roots span $\Tor^*$. This equals the number of permutation orbits. Each root reflection has rank one after subtracting identity, so it is a transposition. Such generators give the full symmetric group on each connected component of the graph of transpositions.
+
+For orbit sizes $d_\alpha$, the nontrivial reflection modules are the zero-sum coordinate spaces. Root lines are the coordinate differences there. Conjugacy within each orbit gives equal lengths and the root system is reduced, giving type $A_{d_\alpha-1}$ for $d_\alpha>1$ [2]. Hence each corresponding ideal is $\su(d_\alpha)$. In homogeneous barycentric coordinates split each vertex block into its sum and its traceless part. The sums give central weights. The traceless coordinates identify with diagonal traceless Hermitians, up to a common scale and orientation per block. The type-A identification extends them to the adjoint modules. Saturating the simplex under independent conjugations gives exactly
+\[
+        \{(\rho_\alpha):\ \rho_\alpha\succeq0,\quad\sum_\alpha\tr\rho_\alpha=1\}.
+\]
+Continuous one-parameter groups of affine automorphisms fix the finite set of sectors and act unitarily within each [3]. Conversely, with the full connected block conjugation action the diagonal slice is a simplex. Without this compatibility a qubit with $L=0$ has a ball as its slice.
+
+\lead{Scope} This recovers a state body and connected action. Positivity alone does not select physical instruments, the associative product orientation, or composite systems. Absence of controls by itself does not imply a simplex.
+
+\lead{Examples} The product of a three-ball and a segment, with rotations acting on the ball, has a square slice. Its four rays obey a unique relation with all coefficients nonzero, so every undisturbing signal is constant. The partitions $(3,1,1,1)$ and $(2,2,2)$ both give six vertices and dimension 12 before normalization. Their charge dimensions are respectively 3 and 2.
+\lead{Homogeneous coordinates} For clarity, each invariant vertex sum spans one scalar block direction. Subtracting its orbit mean from each vertex leaves the standard permutation module of zero-sum tuples. The intertwiner on this irreducible reflection module is a scalar in a compatible root basis. Extending that scalar to the simple ideal takes the full orbit to the unitary conjugates of the corresponding diagonal matrix. Nonnegative diagonal weights of total sum one thus yield all positive blocks of total trace one. \hfill$\square$
+
+\newunit{6}{Disturbance at fixed signal range}{MANUSCRIPT D}{06\enspace /\enspace 08}
+In the plane of traceless real diagonal triples, $S_3$ permutes the coordinates. Consider the centered probability triangle, the hexagon with vertices the permutations of $(1,0,-1)$, and a Euclidean disk. Each occurs as an actual slice. Take the convex hull of all unitary conjugates of its diagonal points. Projection returns the same slice by doubly stochastic averaging of diagonal entries. The full bodies have dimension eight by irreducibility.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round]
+\foreach \x in {0,5,10}{\draw[rulecolor,dashed] (\x-1.56,0)--(\x+1.56,0);}
+\draw[sea,thick,fill=pale] (90:1.12)--(210:1.12)--(330:1.12)--cycle;
+\foreach \a in {90,210,330}{\fill[sea] (\a:1.12) circle (2pt);}
+\begin{scope}[shift={(5,0)}]
+\draw[ink,thick,fill=ink!6] (0:1.12)--(60:1.12)--(120:1.12)--(180:1.12)--(240:1.12)--(300:1.12)--cycle;
+\foreach \a in {0,60,...,300}{\fill[ink] (\a:1.12) circle (1.8pt);}
+\end{scope}
+\draw[amber,thick,fill=amber!8] (10,0) circle (1.12);
+\foreach \x/\t in {0/Triangle,5/Hexagon,10/Disk}{\node[font=\sffamily\bfseries] at (\x,-1.53){\t};}
+\node[sea] at (0,-2.05){$D_{\min}=0$};
+\node[ink] at (5,-2.05){$D_{\min}=\gamma/4$};
+\node[amber] at (10,-2.05){$D_{\min}=(1-\sqrt{1-\gamma^2})/2$};
+\end{tikzpicture}
+\end{center}
+\lead{Proposition 4} The displayed minima are exact at fixed $0\le\gamma\le1$ over all positive binary instruments on each slice, optimizing the orientation as well. They need not be attainable under a restricted microscopic law. The triangle follows by weighting vertices. The next page proves the other formulas.
+
+\begin{center}
+\begin{tikzpicture}[x=8.8cm,y=6.8cm]
+\foreach \y in {0,0.1,0.2,0.3,0.4,0.5}{
+ \draw[rulecolor] (0,\y)--(1,\y);
+ \node[left,font=\small] at (0,\y){\y};}
+\draw[ink] (0,0)--(0,.52);
+\foreach \x in {0,0.25,0.5,0.75,1}{\node[below,font=\small] at (\x,-.006){\x};}
+\draw[ink,very thick] (0,0)--(1,.25);
+\draw[amber,very thick,domain=0:90,samples=120,variable=\t] plot ({sin(\t)},{.5-.5*cos(\t)});
+\draw[sea,very thick] (0,0)--(1,0);
+\fill[ink] (.8,.2) circle (2pt);
+\node[font=\small,above left] at (.805,.205){$(0.8,0.2)$};
+\node[rotate=90,font=\small\sffamily] at (-.115,.25){Disturbance $D$};
+\node[font=\small\sffamily] at (.5,-.109){Signal range $\gamma$};
+\node[right,amber,font=\small\sffamily] at (1.017,.497){Disk};
+\node[right,ink,font=\small\sffamily] at (1.017,.25){Hexagon};
+\node[right,sea,font=\small\sffamily] at (1.017,0){Triangle};
+\end{tikzpicture}
+\end{center}
+For a weak signal, the disk permits $D=\gamma^2/4+O(\gamma^4)$. Its ratio $D/\gamma$ tends to zero even though the slice is round. Thus the power two in the single-signal criterion cannot be lowered. For a perfect binary contrast, the disk costs twice as much disturbance as the hexagon.
+
+
+
+\newunit{7}{The disk and the regular hexagon}{MANUSCRIPT D}{07\enspace /\enspace 08}
+Both bodies are unit balls of norms $\|\cdot\|_S$. Then $d(s,t)=\|s-t\|_S/2$ by duality. Average an instrument with its image under central inversion of input and output and exchange of the outcomes. This preserves the linear part of the probability, hence its range, and cannot increase $D$. On a normalized input $v$ its branches take the form
+\[
+ B_\pm(1,v)=\tfrac12(1\pm\ell(v),Mv\pm c),\qquad
+ \|Mv\pm c\|_S\le1\pm\ell(v),\qquad \max_S\ell=\gamma .
+\]
+Central inversion here is a symmetry of the optimization domain. It need not be an allowed physical gate. Write $d_0=2D=\sup_{v\in S}\|(M-I)v\|_S$ for the averaged instrument.
+
+\sub{Disk}
+Rotate coordinates so $\ell(a,b)=\gamma a$. At $v_\pm=(-\gamma,\pm\sqrt{1-\gamma^2})$ both plus-branch vectors have norm at most $1-\gamma^2$. Subtract them and divide by $2\sqrt{1-\gamma^2}$ to get $\|M e_2\|\le\sqrt{1-\gamma^2}$. At $\gamma=1$, use $(-t,\pm\sqrt{1-t^2})$ and let $t\uparrow1$. Hence $d_0\ge1-\sqrt{1-\gamma^2}$. Equality holds for
+\[
+       M=\operatorname{diag}(1,\sqrt{1-\gamma^2}),\qquad c=(\gamma,0),
+\]
+because $(1\pm\gamma a)^2-(a\pm\gamma)^2-(1-\gamma^2)b^2=(1-\gamma^2)(1-a^2-b^2)$.
+
+\sub{Regular hexagon}
+Use $a=(x_1-x_3)/2,\ b=x_2$ on triples summing to zero. The norm is $\max(|b|,|a|+|b|/2)$. By symmetry place a maximizing vertex at $(1,0)$. Put $p=(1/2,1)$ and $q=(-1/2,1)$. Then $\ell(p)-\ell(q)=\gamma$. Apply the minus-branch bound at $p$ and the plus-branch bound at $q$ to their second coordinates. The offsets cancel, giving
+\[
+   2(1-d_0)\le (Mp)_2+(Mq)_2\le 2-\gamma .
+\]
+Equality in the resulting lower bound $D\ge\gamma/4$ is attained by $\ell(a,b)=\gamma a$, $M=(1-\gamma/2)I$ and $c=(\gamma/2,0)$. At $\gamma=0$ positivity is immediate. At $\gamma=1$ the plus-branch condition is $\|v+(1,0)\|_S\le2(1+a)$. On the six vertices with $a=1,1/2,-1/2,-1$ the left values are $2,2,1,0$ and the right values are $4,3,1,0$. Inversion gives the other sign. Convexity extends the check to every point and intermediate $\gamma$.\hfill$\square$
+
+\lead{No uniform finite tolerance} Truncate a probability triangle to $p_i\le1-\eta$ with $0<\eta<1/2$. This permutation-invariant hexagon has six vertices. Read $i$ with probability $p_i$, prepare the permutation of $(1-\eta,\eta/2,\eta/2)$ with large entry at $i$, and keep only whether $i=1$. Then $\gamma=1-\eta$ and $F$ mixes the input with the uniform center at weight $3\eta/2$, so $D\le3\eta/2$. Changing the body can make the ratio arbitrarily small without a simplex.
+
+
+
+\newunit{8}{Physical scope and sources}{MANUSCRIPT D}{08\enspace /\enspace 08}
+\sub{An instrument on the full state space}
+Suppose an available experiment has positive branches $B_+,B_-$ on homogeneous states. Let $P$ be the normalized torus projection, extended linearly to the cone. Restrict to the section and apply $P$ to each output. This supplies positive branches on the section and leaves the branch probabilities unchanged. The relevant disturbance is that of the projected nonselective output, measured against all affine tests on the section. Restricting the accessible test set could hide a larger disturbance.
+
+The converse constructions in these results are geometric. They make sense when all positive instruments on the section are candidates. A specific microscopic theory must explain which of these maps it can realize, whether trials can be repeated, and which transformations can be combined.
+
+\sub{Scope of the calculations}
+For the triangle and hexagon the companion program optimizes both branches directly in homogeneous coordinates. It constrains each extreme input against each facet, without requiring a symmetric solution. Ordered outcomes may be interchanged. Testing vertex pairs that realize the maximum and minimum fixes the desired range. The program also checks the disk identity symbolically. The proofs on pp.~\atpage{3}--5 do not extrapolate from these examples.
+
+\sub{References}
+[1] T. Heinosaari, L. Lepp\"aj\"arvi and M. Pl\'avala. \src{1808.07376}{No-free-information principle in general probabilistic theories}. Quantum 3, 157 (2019). The direct-sum structure of identity-compatible tests is an input to the motivation. The finite-dimensional argument is given here.
+
+[2] P. Etingof. \href{https://ocw.mit.edu/courses/18-745-lie-groups-and-lie-algebras-i-fall-2020/mit18_745_f20_lec_full.pdf}{Lie Groups and Lie Algebras I}, MIT 18.745. Root systems and Lie classification. See also B. C. Hall, \emph{Lie Groups, Lie Algebras, and Representations}, 2nd ed. (2015).
+
+[3] K. R. Rang. \href{https://www.math.ru.nl/~landsman/Kitty2019.pdf}{Symmetries in Algebraic Quantum Theory}, Radboud University (2019), Section 2.3. Affine symmetries of matrix state spaces.
+
+[4] G. Niestegge. \src{1402.0158}{Dynamical correspondence in a generalized quantum theory}.
+
+[5] H. Barnum and J. Hilgert. \src{1904.03753}{Strongly symmetric spectral convex bodies are Jordan algebra state spaces}.
+
+\end{document}

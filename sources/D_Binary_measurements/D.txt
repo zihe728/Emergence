@@ -1,0 +1,4 @@
+LP: 21 signal levels, 378 vertex-pair problems, max error < 1e-8.
+Disk: both polynomial positivity identities verified exactly.
+Exact linear response dimensions: triangle 3, hexagon 1, four disk rays 1.
+Paper D checks passed.
