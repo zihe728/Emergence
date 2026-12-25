@@ -1,39 +1,35 @@
 # Emergence
-Strong Emergence
-
-**Author:** [HE HOUZHANG]  
-**Date published:** 2026-12-25  
-**Version:** 1.0
 
 ## About
 
-Regarding the four foundational mathematical tools proposed for establishing strong emergence.
+This repository contains four papers presenting mathematical tools related to strong emergence, together with a review discussing the overall research program.
 
-Briefly describe the topic of this collection and how the works relate to each other.
-This repository contains four papers and one review.
+**Author:** HE HOUZHANG  
+**Date posted:** 2026-12-25  
+**Version:** 1.0
 
 ## Works
 
-| Type | Title | File |
+| Type | Title | PDF |
 |---|---|---|
-| Paper 1 | [A_Ring_dynamics]| [Read PDF](https://github.com/zihe728/Emergence/blob/main/A_Ring_dynamics.pdf) |
-| Paper 2 | [B_Equilibrium_support] | [Read PDF](https://github.com/zihe728/Emergence/blob/main/B_Equilibrium_support.pdf) |
-| Paper 3 | [C_Memory_and_geometry] | [Read PDF](https://github.com/zihe728/Emergence/blob/main/C_Memory_and_geometry.pdf) |
-| Paper 4 | [D_Binary_measurements] | [Read PDF](https://github.com/zihe728/Emergence/blob/main/D_Binary_measurements.pdf) |
-| Review  | [Research_overview]| [Read PDF](https://github.com/zihe728/Emergence/blob/main/Research_overview.pdf) |
+| Paper 1 | A Ring Dynamics | [Read PDF](A_Ring_dynamics.pdf) |
+| Paper 2 | B Equilibrium Support | [Read PDF](B_Equilibrium_support.pdf) |
+| Paper 3 | C Memory and Geometry | [Read PDF](C_Memory_and_geometry.pdf) |
+| Paper 4 | D Binary Measurements | [Read PDF](D_Binary_measurements.pdf) |
+| Review | Research Overview | [Read PDF](Research_overview.pdf) |
 
 ## How to cite
 
-When citing a work, please use the author, title, version, and link listed in that paper.
-For example:
-
-> [HE HOUZHANG]. (2026). *[A_Ring_dynamics]*. Version 1.0. [(https://github.com/zihe728/Emergence/blob/main/A_Ring_dynamics.pdf)]
+To cite an individual work, use its exact title and author name as shown on the PDF title page, along with the version and the direct PDF link above. This repository does not currently have a DOI; please cite the GitHub link.
 
 ## AI use disclosure
 
-AI tools assisted with [organizing research materials].
-I reviewed and verified the final content and take responsibility for the work.
+AI tools assisted in creating these works. HE HOUZHANG is the sole human author and takes responsibility for the final content.
+
+## Publication status
+
+These works are shared as public manuscripts. This repository does not claim journal publication or peer review.
 
 ## Version history
 
-- 2026-12-25: Initial release, version 1.0
+- 2026-12-25: Initial public release, version 1.0.
