@@ -17,10 +17,10 @@ This repository contains four papers and one review.
 | Type | Title | File |
 |---|---|---|
 | Paper 1 | [A_Ring_dynamics]| [Read PDF](https://github.com/zihe728/Emergence/blob/main/A_Ring_dynamics.pdf) |
-| Paper 2 | [B_Equilibrium_support] | [Read PDF](papers/02-paper-title.pdf) |
-| Paper 3 | [C_Memory_and_geometry] | [Read PDF](papers/03-paper-title.pdf) |
-| Paper 4 | [D_Binary_measurements] | [Read PDF](papers/04-paper-title.pdf) |
-| Review  | [Research_overview]| [Read PDF](papers/05-review-title.pdf) |
+| Paper 2 | [B_Equilibrium_support] | [Read PDF](https://github.com/zihe728/Emergence/blob/main/B_Equilibrium_support.pdf) |
+| Paper 3 | [C_Memory_and_geometry] | [Read PDF](https://github.com/zihe728/Emergence/blob/main/C_Memory_and_geometry.pdf) |
+| Paper 4 | [D_Binary_measurements] | [Read PDF](https://github.com/zihe728/Emergence/blob/main/D_Binary_measurements.pdf) |
+| Review  | [Research_overview]| [Read PDF](https://github.com/zihe728/Emergence/blob/main/Research_overview.pdf) |
 
 ## How to cite
 
