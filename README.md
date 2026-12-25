@@ -16,7 +16,7 @@ This repository contains four papers and one review.
 
 | Type | Title | File |
 |---|---|---|
-| Paper 1 | [A_Ring_dynamics]| [Read PDF]() |
+| Paper 1 | [A_Ring_dynamics]| [Read PDF](https://github.com/zihe728/Emergence/blob/main/A_Ring_dynamics.pdf) |
 | Paper 2 | [B_Equilibrium_support] | [Read PDF](papers/02-paper-title.pdf) |
 | Paper 3 | [C_Memory_and_geometry] | [Read PDF](papers/03-paper-title.pdf) |
 | Paper 4 | [D_Binary_measurements] | [Read PDF](papers/04-paper-title.pdf) |
@@ -27,7 +27,7 @@ This repository contains four papers and one review.
 When citing a work, please use the author, title, version, and link listed in that paper.
 For example:
 
-> [HE HOUZHANG]. (2026). *[A_Ring_dynamics]*. Version 1.0. [GitHub repository link]
+> [HE HOUZHANG]. (2026). *[A_Ring_dynamics]*. Version 1.0. [(https://github.com/zihe728/Emergence/blob/main/A_Ring_dynamics.pdf)]
 
 ## AI use disclosure
 
