@@ -1,0 +1,433 @@
+% Standalone research note. Compile twice with pdfLaTeX or once with Tectonic.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,tikz,xcolor,fancyhdr,microtype,hyperref}
+\geometry{left=0.91in,right=0.91in,top=0.91in,bottom=0.91in,headheight=23pt,headsep=17pt,footskip=30pt}
+\definecolor{ink}{HTML}{132B40}
+\definecolor{sea}{HTML}{804A27}
+\definecolor{amber}{HTML}{B24926}
+\definecolor{muted}{HTML}{415B6C}
+\definecolor{pale}{HTML}{E9F4F2}
+\definecolor{rulecolor}{HTML}{B7D1D2}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Phase memory and local observation on equal-area Ising tori},pdfsubject={Statistical mechanics}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea} STATISTICAL MECHANICS}
+\fancyhead[R]{\sffamily\small\color{muted}\hyperlink{unit1}{Overview}\enspace /\enspace \hyperlink{unit12}{Sources}}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Working paper C \enspace / \enspace 25 December 2026}
+\fancyfoot[R]{\sffamily\small\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height .6pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\newcommand{\pagehead}[3]{\newpage\pdfbookmark[1]{#2}{#1}\noindent
+{\small\sffamily\bfseries\color{sea}#1\quad #3\par}\vspace{2pt}
+{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{sea}#1\par}\nobreak}
+\newcommand{\lead}[1]{{\bfseries\color{ink}#1.}\;}
+\newcommand{\boxnote}[1]{\par\vspace{4pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\diam}{\mathsf{D}}
+\newcommand{\Chain}{\mathsf{C}}
+\newcommand{\Anti}{\mathsf{A}}
+\newcommand{\nrm}[1]{\left\lVert#1\right\rVert}
+
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\V}{\mathcal V}
+\newcommand{\sfR}{\widehat R}
+\newcommand{\sfK}{\widehat K}
+\newcommand{\ddV}{\,\mathrm dV_g}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\normtwo}[1]{\|#1\|_{L^2}}
+\newcommand{\step}[1]{\textbf{\color{sea}#1}\enspace}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\dF}{d_{\rm F}}
+\newcommand{\dC}{d_{\rm chord}}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\side}{\mathrm{side}}
+\newcommand{\both}{\mathrm{all}}
+\newcommand{\sep}{\mathrm{sep}}
+\newcommand{\pos}{\mathrm{pos}}
+\colorlet{tealx}{sea}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\D}{\mathrm D}
+\newcommand{\tagid}[1]{\textsf{\textcolor{sea}{#1}}}
+\newcommand{\paper}[1]{\csname paper#1\endcsname}
+\newcommand{\atpage}[1]{\hyperlink{unit#1}{\textbf{\textcolor{sea}{#1}}}}
+\newcommand{\newunit}[4]{\clearpage\hypertarget{unit#1}{}\pdfbookmark[1]{#1. #2}{s#1}
+{\sffamily\small\bfseries\color{sea}#3\hfill\color{muted}#4\par}\vspace{2pt}
+{\LARGE\bfseries\color{ink}#2\par}\vspace{3pt}}
+
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\her}{\mathcal H^0}
+\newcommand{\src}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sg}{\mathfrak g}
+\newcommand{\Tor}{\mathfrak t}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\GK}{\mathcal{G}}
+\newcommand{\sK}{\mathcal{K}}
+\newcommand{\BX}{\bar X}
+\newcommand{\BY}{\bar Y}
+\newcommand{\BZ}{\bar Z}
+\newcommand{\Geo}{\mathcal F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bool}{\mathbf 1}
+\newcommand{\Res}{\mathcal R}
+\newcommand{\ddist}{\mathrm{d}}
+\begin{document}\color{ink}
+\linespread{1.085}\selectfont
+\setlength{\parskip}{6.5pt plus 1pt minus 1pt}
+
+
+\hypertarget{unit1}{}\pdfbookmark[0]{Abstract and results}{first}
+{\sffamily\small\bfseries\color{sea}MANUSCRIPT C  /  RESEARCH DRAFT\hfill 25 DECEMBER 2026\par}\vspace{10pt}
+{\fontsize{24}{28}\selectfont\bfseries Phase memory and local observation\\on equal-area Ising tori\par}\vspace{9pt}
+\lead{Abstract} We compare equilibrium low-temperature Ising dynamics on connected periodic lattices of equal area, with two species of independent walkers that accelerate local updates upon encounters. The square retains a binary phase record on a time scale at which a thin rectangle loses every bounded centered record. On the square, all near maximizers of a persistence score converge to the phase sign up to relabeling. A local observer with a growing patch and duration can nevertheless have asymptotically no power to identify which memory law applies. We give complementary bounds for a snapshot and for the occupation history of a single site.
+
+\sub{The two clocks of the experiment}
+The duration of observation $U$ controls how much a local observer can learn. The persistence time $t$ sets the property to be inferred. The observer can infer a long-time property by estimating an aspect ratio, without watching a long-time transition. All tests use the known two-model family and start at equilibrium.
+
+\boxnote{\textbf{Quantitative regimes.} Let the shorter circumference be an even integer $w$, let $m=w\lceil e^{2\beta w}\rceil$ at fixed $\beta>\beta_c$, and take $t=e^{2\sqrt m}$. With square side $m$ and rectangle width $w$, the optimal bounded autocorrelations tend to one and zero respectively. At a site, the walker count alone yields vanishing minimax error for $U=w^2(\log w)^3$. For $U=o(w^2/\log w)$ that count record has minimax error tending to $1/2$. These bounds leave a logarithmic gap.}
+
+\sub{Structure of the argument}
+We adapt a phase coupling from Gheissari and Sinclair [1] to estimate the full image of a bounded observable ball. Dirichlet form comparison transfers the estimate to walker-dependent dynamics. A cut bound controls relaxation on the rectangle. For local inference we use the finite-volume Ising theorem of Coquille and Velenik [2], a separate random-cluster comparison using [3], and an occupation-time central limit argument.
+
+The local comparison has three observation models. Page \atpage{9} treats coupled spin and particle trajectories in one patch. Page \atpage{10} treats a spin snapshot. Pages \atpage{11}--12 restrict the observer to a single count over time. Only the last experiment has the stated lower bound on duration.
+
+\newunit{2}{Local dynamics at positive particle density}{MANUSCRIPT C}{02\enspace /\enspace 12}
+Use the square torus of even side $m$, volume $n=m^2$, nearest-neighbor edges and periodic boundary. Let
+\[
+ \pi_m(\sigma)\ \propto\ 
+ \exp\!\left(\beta\sum_{\{i,j\}}\sigma_i\sigma_j\right),\qquad
+ \sigma_i=\pm1,\quad \beta>\beta_c(2)
+\]
+with fixed finite $\beta$. The independent reference dynamics uses rate-one single-site heat-bath updates. Each update replaces a spin by a draw from its Gibbs conditional law.
+
+\sub{Add moving particles}
+Take two species of $n$ independent walkers each. A walker jumps to each neighboring site at rate one. At site $i$ accelerate the spin resampling rate to
+\[
+       c_i=1+\one\{\text{at least one walker of each species at }i\}.
+\]
+Each elementary rate is a fixed function of the local configuration. We can label the walkers for analysis. A local record contains counts only. The joint equilibrium $\mu_m$ is the product of $\pi_m$ with independent uniform positions. The dynamics is reversible because acceleration is unchanged by a spin reversal, and the walk rates ignore the spins. On this finite state space the process is irreducible.
+
+The equilibrium probability that a given site is accelerated is $(1-(1-1/n)^n)^2\to(1-e^{-1})^2$. A resampling changes the spin with conditional probability at least $(1+e^{8\beta})^{-1}$. Both the encounter density and the mean rate of spin changes per site stay positive.
+
+\sub{Two inputs from equilibrium Ising theory}
+Let $M=\sum_i\sigma_i$. We use the following statements from Gheissari and Sinclair [1]. Constants $C,c>0$ may depend on temperature and change between lines.
+
+\lead{Surface-order bound} For some fixed $\eta>0$,
+\[
+                    \pi_m(|M|\le\eta n)\le Ce^{-cm}.
+\]
+This is [1, Eq.~(2.1)] in dimension two with side $m$.
+
+\lead{Weak spatial mixing within a phase} At any site, the spin marginal in a square of radius $r<m/4$ with all-plus exterior differs in total variation by at most $Ce^{-cr}$ from its torus marginal conditioned on $M\ge0$ [1, Eq.~(1.3), Thm.~1.4]. The minus version follows by spin reversal.
+
+\boxnote{\textbf{Proof device.} Let $S$ be the sign of $M$. Split the tie $M=0$ into opposite pairs, choosing one of each for the plus label and the other for minus. The resulting sign $S$ is balanced. Changing the tie rule affects conditional laws by $O(e^{-cm})$. The selection procedure on p.~\atpage{5} never uses $S$ as input.}
+
+\newunit{3}{Coupling inside one phase}{MANUSCRIPT C}{03\enspace /\enspace 12}
+We first prove a bounded-observable estimate for the spin heat bath alone. The argument adapts the monotone coupling of [1, Section 3]. Write $L=m$ for the even side of the square. Put
+\[
+       r=\lfloor L^{1/6}\rfloor,\qquad s=e^{\sqrt L},\qquad
+       Pf=\E[f\mid S].
+\]
+Write $\mathcal R_t$ for the reference spin semigroup. A quantity is called negligible below if it tends to zero faster than every inverse power of $L$.
+
+\sub{First estimate \quad Crossings are rare}
+In a stationary trajectory a change of $S$ requires a jump from $|M|\le2$. Its probability by time $s$ is bounded by the expected number of such opportunities, at most $q_s=Csn e^{-cm}$. Conditioning on initial plus multiplies this bound by at most two. The law at $s$ from $\pi_m(\cdot\mid S=+)$ is within $2q_s$ in total variation of that same conditional law. Indeed compare conditioning the stationary path on initial plus with conditioning on final plus. The two events have equal probability and differ only if a crossing occurred.
+
+\sub{Second estimate \quad A typical start catches up}
+Couple a start $X_0$ drawn from the plus conditional law to the all-plus start $Y_0$ by common clocks and uniforms. Then $X_t\le Y_t$. At each site $v$, the up probability of $Y_s(v)$ is at most that in the chain with exterior of the radius-$r$ square frozen plus, started all plus.
+
+This box chain mixes by time $s$ with negligible error. In any unit interval require each site to update exactly once with a common uniform forcing plus regardless of its neighbors. The probability is at least $e^{-Cr^2}$. This couples every initial state in the box. Failure after $\lfloor s\rfloor$ intervals is at most $\exp(-\lfloor s\rfloor e^{-Cr^2})$. Since $r^2\le L^{1/3}$, this is negligible.
+
+By weak spatial mixing, the upper bound for $Y_s(v)$ exceeds the plus conditional equilibrium up probability by at most $Ce^{-cr}+Ce^{-cm}$ plus the box error. The corresponding lower bound for $X_s(v)$ follows from the first estimate. Sum the differences over all sites. This makes $\Pr(X_s\ne Y_s)$ negligible.
+
+\lead{Consequence} For $\|f\|_\infty\le1$, averaging $|\mathcal R_s f(X_0)-\mathcal R_s f(+)|$ over plus starts costs at most twice this disagreement probability. The conditional average is also close to $Pf$ by the first estimate. Repeat with reversed signs. This proves $\|\mathcal R_s-P\|_{\infty\to1}$ negligible, where the norm is the supremum of the output $L^1$ norm over $|f|\le1$. Since every difference is bounded by two, its $\infty\to2$ norm is negligible as well.
+
+\newunit{4}{Stability under changes in the rates}{MANUSCRIPT C}{04\enspace /\enspace 12}
+Let $A$ be the nonnegative generator, in the convention $e^{-uA}$, for the independent spins and walkers together. Let $B$ denote the corresponding operator with the acceleration on p.~\atpage{2}. Work in $L^2(\mu_m)$ and extend the conditional expectation $P$ to average over positions too. On a cycle of length $m$, the simple walk has first positive rate $2(1-\cos(2\pi/m))$ by discrete Fourier modes. Independent coordinates and particles add rates, so their product has gap at least $c/m^2$.
+
+At time $s=e^{\sqrt L}$ replacing the walker evolution by equilibrium averaging costs at most $e^{-cs/m^2}$ in $2\to2$ norm. Then apply p.~\atpage{3} to the walker-averaged function. Thus $\delta_L=\|e^{-sA}-P\|_{\infty\to2}$ is negligible.
+
+\sub{Theorem 1 \quad Selection on bounded inputs}
+At $t=e^{2\sqrt L}$ we have
+\[
+ \boxed{\qquad \Delta_L=\|e^{-tB}-P\|_{\infty\to2}
+                  =o(L^{-k})\quad\text{for every fixed }k>0 .\qquad}
+\]
+The theorem continues to hold for any reversible generator on this space with the same equilibrium and Dirichlet form between fixed positive multiples of that of $A$.
+
+\lead{Proof} For the displayed acceleration, the jump form, a weighted sum of squared differences, gives $A\le B\le2A$ as quadratic forms. For $\|f\|_\infty\le1$ put $g=e^{-tB}f$. Then $\|g\|_\infty\le1$ and the spectral theorem gives $\langle g,Bg\rangle\le1/(2et)$. Consequently
+\[
+ \begin{aligned}
+ \|(I-P)g\|_2 &\le \|g-e^{-sA}g\|_2+\delta_L\\
+              &\le \sqrt{s\langle g,Ag\rangle}+\delta_L
+               \le \sqrt{s/(2et)}+\delta_L .
+ \end{aligned}
+\]
+Here $(1-e^{-x})^2\le x$ for $x\ge0$. The constant component is unchanged. The other component in $P$ satisfies, by reversibility,
+\[
+ \|P(g-f)\|_2=|\langle (e^{-tB}-I)S,f\rangle|
+         \le \sqrt{t\langle S,BS\rangle}
+         \le \sqrt{Ctn e^{-cm}} .
+\]
+The last bound uses $B\le2A$ and the crossing estimate. All terms are negligible. Fixed comparison constants change only the prefactors. \hfill$\square$
+
+The proof never compares matrix exponentials by an operator-order inequality. It uses the form comparison on individual vectors. This avoids any assumption that the two generators commute.
+
+\newunit{5}{Identifying the persistent bit}{MANUSCRIPT C}{05\enspace /\enspace 12}
+\lead{Input} The finite transition law, its equilibrium distribution, a time scale and the class of all bounded classical observables. Define $T=e^{-tB}$ as on p.~\atpage{4}. Among real functions of the full microstate, maximize
+\[
+      \langle f,Tf\rangle,\qquad \E f=0,\quad |f|\le1 .
+\]
+The domain is compact. No site, spin, walker, magnetization or candidate sector occurs in the objective. The maximization is an identification principle. We do not assert that its cost is polynomial in the number of spins.
+
+\sub{All near maximizers give the same bit}
+The balanced sign $S$ has score at least $1-\Delta_L$. A candidate within $\zeta$ of optimality must therefore satisfy
+\[
+     |\langle f,S\rangle|^2=\langle f,Pf\rangle
+                        \ge1-2\Delta_L-\zeta .
+\]
+For $2\Delta_L+\zeta\le1$, choose its overall sign to obtain
+\[
+          \|f-S\|_2^2\le2(1-\sqrt{1-2\Delta_L-\zeta}).
+\]
+Thus the procedure identifies the unordered two-phase partition in equilibrium probability as $\zeta\to0$. The sign convention itself remains arbitrary.
+
+\sub{In which sense is an algebra selected?}
+The image under $P$ of the bounded unit ball is exactly the bounded unit ball of $\operatorname{span}\{1,S\}\cong\C^2$ since $S^2=1$. Theorem 1 gives Hausdorff distance at most $\Delta_L$ in equilibrium $L^2$ between this ball and the image under $T$. For contractions $f,g$ we also have
+\[
+       \|(Tf)(Tg)-(Pf)(Pg)\|_2\le2\Delta_L .
+\]
+Hence the persistent records close under multiplication in the limit.
+
+\lead{A spectral version} Let $\Pi=\one_{[0,1/t]}(B)$. On this band $T$ is bounded below by $e^{-1}$. For $\|f\|_\infty\le1$,
+\[
+ \|\Pi(I-P)f\|_2\le 2e\Delta_L,\qquad
+ \|(I-\Pi)Pf\|_2\le\Delta_L/(1-e^{-1}).
+\]
+Apply Theorem 1 to $(I-P)f/2$ in the first bound and to $Pf$ in the second. Subtracting shows $\|\Pi-P\|_{\infty\to2}\to0$.
+
+\boxnote{\textbf{A necessary qualification.} The conclusion concerns bounded probes under equilibrium weighting. It does not assert that exactly two eigenvectors lie below the cutoff. Extra modes concentrated on rare sets could evade this test. The selected two-state algebra has static limiting dynamics.}
+
+\newunit{6}{Two connected tori with different memory}{MANUSCRIPT C}{06\enspace /\enspace 12}
+Give the observer the total volume, the local dynamical rules, the temperature and the particle densities, while withholding the aspect ratio.
+
+\sub{Theorem 2 \quad A square and a thin torus}
+Take an even integer $w\to\infty$ and put
+\[
+       m=w\lceil e^{2\beta w}\rceil,\qquad
+       \ell=m^2/w,\qquad n=m^2,\qquad t=e^{2\sqrt m}.
+\]
+Compare the $m\times m$ square torus and the $w\times\ell$ rectangular torus. Use the model of p.~\atpage{2} on both, with $n$ walkers of each species. Both spatial graphs are connected and every site has four neighbors. Both side lengths diverge even in the thin geometry.
+
+\begin{center}
+\begin{tikzpicture}
+\draw[sea,fill=pale,thick] (0,0) rectangle (2.15,2.15);
+\draw[sea,fill=pale,thick] (3.5,.75) rectangle (10.6,1.40);
+\fill[amber] (1,1) rectangle (1.18,1.18);
+\fill[amber] (6.95,1) rectangle (7.13,1.18);
+\node[font=\sffamily\small\bfseries,sea] at (1.08,-.36){Square};
+\node[font=\sffamily\small\bfseries,sea] at (7.05,-.36){Thin rectangle};
+\end{tikzpicture}
+
+{\small\color{muted}Opposite edges are identified. The two tori have equal area. Orange marks a local patch.}
+\end{center}
+
+\lead{Memory target} For each system write $T_t$ for its actual equilibrium Markov evolution. Define the persistence score
+\[
+          C_t=\sup_{\E f=0,\ |f|\le1}\langle f,T_tf\rangle
+\]
+over real functions of spins and positions. Then $C_t\to1$ on the square and $C_t\to0$ on the rectangle. In particular the property $C_t>1/2$ distinguishes the laws for all sufficiently large $w$.
+
+\lead{Observation claim} The optimal randomized test on the growing space-time patch specified below has worst-case error tending to $1/2$ for this property. A single full spin snapshot has error tending to zero. The precise local experiment is on p.~\atpage{9}.
+
+The square assertion is immediate from Theorem 1 with $L=m$. For the rectangle we need a lower bound on relaxation, an equilibrium estimate on the global average, and a uniform comparison of local laws. The next three sections prove these claims separately.
+
+\newunit{7}{Relaxation on the thin torus}{MANUSCRIPT C}{07\enspace /\enspace 12}
+Order the vertices column by column, taking the $w$ vertices of each column in cyclic order. Every prefix has at most $2w+2$ edges to its complement. Indeed each row contributes at most two edges across the cut, and only one partially filled column can contribute two more.
+
+\sub{A direct lower bound on the relaxation rate}
+Let $Q$ be the unaccelerated spin generator and $p=(1+e^{8\beta})^{-1}$. Each specified spin flip has rate at least $p$. We claim
+\[
+          \operatorname{gap}(-Q)\ \ge\
+           \frac{p}{n}\exp[-4\beta(2w+2)] .
+\]
+For each ordered pair of configurations $x,y$, change $x$ into $y$ in the fixed order, skipping agreements. At any directed transition $z\to z'$ the flipped site determines the prefix $D$ already processed. Thus $z=(y_D,x_{D^c})$. Record the complementary configuration $h=(x_D,y_{D^c})$. Given the transition, $h$ recovers the pair uniquely.
+
+Internal edge energies cancel in the ratio of Gibbs weights. A crossing edge contributes at most $4\beta$ in the log ratio, giving
+\[
+      \pi(x)\pi(y)\le e^{4\beta(2w+2)}\pi(z)\pi(h).
+\]
+Sum over all ordered pairs using this transition. The sum of their weights is at most $e^{4\beta(2w+2)}\pi(z)$ by injectivity. Telescoping $f(x)-f(y)$ along the path and applying Cauchy--Schwarz costs at most $n$ times the sum of squared increments. Hence
+\[
+ \begin{aligned}
+  \operatorname{Var}_\pi f
+   &=\tfrac12\sum_{x,y}\pi(x)\pi(y)|f(x)-f(y)|^2\\
+   &\le n e^{4\beta(2w+2)}p^{-1}\langle f,-Qf\rangle .
+ \end{aligned}
+\]
+This proves the claim.
+
+\sub{Including both species of walkers}
+The independent walker gap is at least $c/\ell^2$. The independent joint gap is the minimum of the spin and walker gaps, and acceleration increases the Dirichlet form. Since $\log n$ and $\log\ell$ are $O(w)$, the full gap is at least $e^{-Cw}$ for some constant $C$. Consequently
+\[
+              C_t\le \exp(-t e^{-Cw})\longrightarrow0
+\]
+at the time on p.~\atpage{6}. No precise estimate of the tunneling rate on a square is used. A rough bound suffices because of the scale separation.
+
+\newunit{8}{A global test from a single snapshot}{MANUSCRIPT C}{08\enspace /\enspace 12}
+The dynamics in Theorem 2 differ in the persistence of an equilibrium record. The observer can infer which persistence law applies by measuring the absolute average spin. For the square, the small-magnetization probability is exponentially small by p.~\atpage{2}. On the rectangle we prove
+\[
+        \operatorname{Var}(\bar\sigma)\le
+            \frac{2e^{2\beta w}}{\ell}\longrightarrow0,\qquad
+        \bar\sigma=\frac1n\sum_x\sigma_x .
+\]
+
+\sub{Why transverse cuts control correlations}
+Introduce an auxiliary set of open bonds by expanding the Gibbs weight edge by edge. With $p=1-e^{-2\beta}$,
+\[
+ e^{\beta \sigma_i\sigma_j}
+   =e^\beta\big[(1-p)+p\,\one_{\{\sigma_i=\sigma_j\}}\big].
+\]
+Choose either the first term (closed) or second term (open) on each edge. Conditional on the resulting bonds, assign a fair independent sign to every connected component. Summing the spins yields bond weights proportional to $p^{\#\rm open}(1-p)^{\#\rm closed}2^{\#\rm components}$. Thus $\E(\sigma_i\sigma_j)$ is the probability of connection.
+
+Given all other bonds, an edge is closed with probability at least $1-p$, since closing cannot decrease the component count. This bound survives partial conditioning. A transverse cut of $w$ edges between successive columns is therefore entirely closed with conditional probability at least
+\[
+                        a=(1-p)^w=e^{-2\beta w}
+\]
+given any information about bonds outside that cut. Successive cuts use disjoint edge sets. The probability of no closed cut among $d$ specified cuts is at most $(1-a)^d$ by iterated conditioning. Independence is unnecessary.
+
+\lead{Apply both routes around the torus} For vertices whose columns differ by $d$ modulo $\ell$, a closed cut on each arc prevents connection. Their correlation is at most $(1-a)^d+(1-a)^{\ell-d}$. Average over all vertex pairs, use spin-flip symmetry and sum the two geometric series to obtain the variance bound.
+
+\lead{Numerical check} At width four and $\beta=0.55$, a column transfer matrix gives variances $0.22105$, $0.02764$ and $0.00346$ at lengths $128$, $1024$ and $8192$. These illustrate the fixed-width regime. The limit in Theorem 2 also lets the width diverge.
+
+\boxnote{\textbf{Global decision.} Declare the square if $|\bar\sigma|>\eta$, with $\eta$ from p.~\atpage{2}. The square error is at most $Ce^{-cm}$. The thin-torus error is at most $2e^{2\beta w}/(\ell\eta^2)$ by Chebyshev. Both vanish. The observer need not know the coordinates of the individual spins.}
+
+\newunit{9}{A growing patch of trajectories}{MANUSCRIPT C}{09\enspace /\enspace 12}
+\lead{Experiment} Let $h=\lfloor w/4\rfloor$, $R=\lfloor h^{1/3}\rfloor$ and $U=h^{1/4}$. Observe all spins and both walker occupation counts on a single fixed square of radius $\lfloor R/4\rfloor$ for the whole interval $[0,U]$. Use local coordinates, without global labels. Both models start in equilibrium.
+
+\sub{Initial patch}
+A radius-$h$ square embeds without wraparound on either torus. Condition on all exterior spins. The interior then has the usual nearest-neighbor Ising distribution with a fixed boundary. The finite-volume theorem of Coquille and Velenik [2, Theorem 1.1], with $\xi=1/3$ and $\delta=1/12$, approximates the radius-$R$ marginal by a mixture of the two infinite-volume phases in total variation within $C h^{-1/12}$, uniformly in the boundary.
+
+Average over exteriors. The torus marginal is invariant under spin reversal. Symmetrizing its approximating mixture therefore gives the same bound with equal weights. Thus the two starting spin laws can be coupled to agree inside radius $R$ with probability tending to one. The starting walker count laws on this box coincide exactly because the total volumes and particle counts are identical.
+
+\sub{A propagation estimate independent of total volume}
+Pair walkers in the box and use common increments. For walkers starting inside, the chance that any one makes at least $R/8$ steps is bounded in aggregate by $C R^2\Pr(\mathrm{Poisson}(4U)\ge R/8)=o(1)$, using expected particle counts.
+
+For outside walkers, a union bound over the full exponentially large volume would be too crude. Group starting sites by graph distance $j$ to the radius-$R/2$ box. There are at most $C(R+j)^2$ sites per such shell, by lifting paths to the square lattice. Their expected occupations are bounded. Thus the probability of any entry from outside radius $R$ is at most
+\[
+          C\sum_{j\ge\lfloor R/2\rfloor}(R+j)^2
+                          \left(\frac{4eU}{j}\right)^j=o(1).
+\]
+The ratio $U/R$ tends to zero. Occupation histories therefore agree through radius $R/2$ with high probability. 
+Use common rate-two candidate resampling clocks and common uniforms, accepting with probability $c_i/2$ at site $i$. For an exterior spin disagreement to reach the observed patch requires at least $d=\lfloor R/8\rfloor$ time-ordered updates along a nearest-neighbor path. Count backwards from each observed site. Integrating the rate-two clock intensities over ordered times bounds the probability by
+\[
+            CR^2 4^d(2U)^d/d!=o(1).
+\]
+The factorial bound also holds when a path revisits a site, by counting distinct clock rings. Thus the trajectory TV distance $d_w$ tends to zero. Equal-prior testing and random guessing bound the minimax risk between $(1-d_w)/2$ and $1/2$. This proves the local assertion of Theorem 2. \hfill$\square$
+
+
+\newunit{10}{The spatial scale of a snapshot}{MANUSCRIPT C}{10\enspace /\enspace 12}
+Use the tori of Theorem 2. Let $w$ be even and grow, $\beta>\beta_c$ finite,
+\[
+ m=w\lceil e^{2\beta w}\rceil,\quad \ell=m^2/w,\quad n=m^2.
+\]
+The geometries are $m\times m$ and $w\times\ell$. Use zero-field nearest-neighbor Ising equilibrium and two independent species of $n$ uniform walkers each. Observe the square $[-r,r]^2$ in lifted coordinates. No global names are given. Counts on distinct sites have the same multinomial law on both tori.
+
+\lead{Wraparound} At $r=w/2$ one opposite pair of faces coincides on the thin torus. Test for exact equality of spins on either pair. In the square model condition on all but every other site of one face, choosing a nonadjacent subset. These spins are conditionally independent and every required value has probability at most $1-(1+e^{8\beta})^{-1}$. A union bound gives exponentially small error. This test requires access to repeated coordinate queries when the chart wraps.
+
+\sub{A matching leading scale below wraparound}
+The cited Coquille--Velenik theorem [2] controls $r=O(w^\xi)$ for each fixed $\xi<1/2$. Its fixed-exponent statement does not immediately cover every $o(\sqrt w)$ sequence. A different argument gives a stronger bound for the specific periodic models. Put $h=w/2-1$ and $s=h-r\ge8$.
+
+\boxnote{\textbf{Proposition 3.} The TV distance between the two snapshot laws is at most $Cw^2 e^{-cs}$, with constants depending on $\beta$. Thus any patch with $r/w$ bounded away from $1/2$ on the lower side is asymptotically uninformative. This leaves a narrow transition region.}
+
+\lead{Proof} Use the random-cluster representation with $p=1-e^{-2\beta}$ and cluster weight two. Inside the embedded radius-$h$ box, exterior bonds induce boundary wirings. Couple both interiors above a common free-boundary configuration. Opening a bond has conditional probability $p$ for already connected endpoints and $p/(p+2(1-p))$ otherwise. Hence extra wiring increases opening probabilities, also for partially revealed edges by monotone heat-bath coupling.
+
+In the free sample explore dual open edges (closed primal edges) from the outside. Reveal each tested edge in all three samples using one uniform number and their conditional probabilities. Unless the exploration approaches the inner box, its inner frontier contains an open primal circuit around that box, shared by all samples. Indeed the boundary edges of the exterior dual component are primal open, and tracing the boundary of the hole containing the box gives the circuit. Its strict interior is unrevealed. Its boundary is fully wired in all samples, so use identical interior bonds. Connections inside now agree even allowing exterior paths. Assign matching independent fair signs to the corresponding clusters.
+
+\newunit{11}{A single local count over time}{MANUSCRIPT C}{11\enspace /\enspace 12}
+\lead{End of the spatial proof} The free sample's dual has wired exterior and subcritical parameter $p^*$ with $p^*/(1-p^*)=2(1-p)/p$ by planar duality [3]. If the exploration reaches within $s/2$ of the inner box, some dual vertex a distance at least $s/2-O(1)$ from the outer boundary has an open path out of a graph ball of radius $\lfloor s/4\rfloor-O(1)$. Condition outside that ball and dominate by wired boundary conditions. The subcritical wired one-arm bound [3, Theorem 1.2] and a union bound over $O(w^2)$ vertices prove Proposition 3, increasing $C$ for small $s$. The two walker fields can be coupled exactly. \hfill$\square$
+
+\sub{A shorter temporal test}
+Now observe just the count $N_0(t)$ of one species at a fixed site. Walkers jump at rate one to each neighbor, independently of the spins. Put
+\[
+ Z=\int_0^U(N_0(t)-1)\dd t,\qquad G(U)=\int_0^U p_t(0,0)\dd t.
+\]
+Independence, stationarity and the one-walker return probability $p_t$ give
+\[
+ V=\Var Z=2\int_0^U(U-t)(p_t(0,0)-1/n)\dd t .
+\]
+For a cycle of length $D$, the return probability is
+\[
+ h_D(t)=D^{-1}\sum_{j=0}^{D-1}e^{-4t\sin^2(\pi j/D)}
+              \asymp D^{-1}+(1+t)^{-1/2}.
+\]
+For $j\le D/2$ compare the sine with $j/D$ and use Gaussian sums, retaining the zero mode and using $h_D\asymp1$ for $t\le1$. The two coordinate kernels multiply. For polynomially bounded $U\to\infty$, $m,\ell$ grow exponentially. Integrate to $U$ for an upper bound and to $U/2$ for a lower bound. The term $U^2/n$ is negligible. Thus
+\[
+ \begin{array}{lll}
+ \text{Square}&G(U)\asymp\log U,&V\asymp U\log U,\\
+ \text{Thin}&G(U)\asymp\log U+\sqrt U/w,&V\asymp U(\log U+\sqrt U/w).
+ \end{array}
+\]
+At $U=w^3$ the orders are $w^3\log w$ and $w^{7/2}$. Variance separation alone does not control the chance of seeing a value near zero on the thin torus.
+
+\lead{Anti-concentration} Let $A$ be one walker's uncentered occupation integral. For integer $k\ge1$, order the $k$ time variables, use the initial factor $1/n$, then successive return probabilities. This gives $\E A^k\le k! U G(U)^{k-1}/n$. In particular
+\[
+       n\E|A-U/n|^3/V^{3/2}=O(\sqrt{G(U)/U})=o(1).
+\]
+The independent-walker Lyapunov theorem yields $Z/\sqrt V\Rightarrow\mathcal N(0,1)$ separately under each geometry.
+
+\newunit{12}{Time bounds for the count record}{MANUSCRIPT C}{12\enspace /\enspace 12}
+\boxnote{\textbf{Proposition 4.} Take $U=w^2(\log w)^3$ and decide \emph{thin} if
+\[
+           |Z|>\sqrt U\,(\log w)^{5/8}.
+\]
+Both errors vanish. The threshold divided by the square standard deviation tends to infinity and divided by the thin one tends to zero. Apply Chebyshev on the square and p.~\atpage{11}'s normal limit on the thin torus. Any diverging polynomially bounded duration with $\sqrt U/(w\log U)\to\infty$ also works with a threshold between the two standard deviations.}
+
+\sub{A lower bound for the entire walker record}
+Pair all walkers initially within the radius-$\lfloor w/4\rfloor$ box by matching the initial multinomial counts, then use identical increments there. Until any paired walker travels distance $w/4$ in a coordinate, its visits to zero match. Outside the box, group walkers by the graph distance $j$ from zero. A shell contains at most $C(j+1)^2$ sites by lifting paths and the mean occupancy is one. A visit to zero requires a displacement of at least $j/2$ along some lifted coordinate.
+
+For a coordinate $X_t$ started at zero the exponential martingale with exponent $\theta X_t-2t(\cosh\theta-1)$, stopped upon reaching the specified level, gives
+\[
+ \Pr\{\sup_{t\le U}|X_t|\ge x\}
+ \le2\exp[-c\min(x^2/U,x)]
+\]
+by taking $\theta=\min(1,x/(4U))$ for each sign. Sum over $O(w^2)$ expected inside walkers and then the outer shells. For $U=o(w^2/\log w)$ the resulting polynomial factors are dominated by the exponential bounds. In the shell sum split at $j=U$, using a Gaussian bound below and a geometric tail above. TV tends to zero, so the one-site walker experiment has minimax error tending to $1/2$. The power of $w$ is two, with logarithmic uncertainty. The lower bound does not cover extra spin histories.
+
+\sub{Numerical checks and sources}
+In finite volumes the accompanying calculations compare occupation variances from Fourier sums with integration of the transition kernel, check the cut argument and compare magnetization variances from transfer matrices and direct Gibbs sums. They do not extrapolate to the asymptotic regime.
+
+{\small
+[1] R. Gheissari and A. Sinclair. \src{2106.11296}{Low-temperature Ising dynamics with random initializations}. Equations (1.3), (2.1), Theorem 1.4 and the phase coupling in Section 3.
+
+[2] L. Coquille and Y. Velenik. \src{1003.6034}{A finite-volume version of Aizenman--Higuchi theorem for the 2d Ising model}. Theorem 1.1.
+
+[3] H. Duminil-Copin, A. Raoufi and V. Tassion. \src{1705.03104}{Sharp phase transition for the random-cluster and Potts models via decision trees}. Theorems 1.2 and 1.3.}
+
+\end{document}

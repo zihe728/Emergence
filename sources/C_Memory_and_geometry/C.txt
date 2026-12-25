@@ -1,0 +1,28 @@
+Cycle heat-bath gap checked, N = 3..9, beta=0.68
+Square 3 gap 0.0051896 next 0.4670949 phase energy 0.0236761 squared overlap 0.9935933
+Square 4 gap 0.0013848 next 0.2969983 phase energy 0.0095629 squared overlap 0.9967636
+Walker comparison: sites 3 per species 3 joint dimension 5832
+Walker comparison: sites 9 per species 1 joint dimension 41472
+Direct vs column transfer variance matched 3 3
+Direct vs column transfer variance matched 3 4
+Direct vs column transfer variance matched 4 4
+Column cut bounds passed on 42 rectangles.
+Path transitions with recombination and weight checks: 1179648
+Width 4, length 16 variance 0.84651649 bound 10.18135858
+Width 4, length 128 variance 0.22104924 bound 1.27266982
+Width 4, length 1024 variance 0.02764458 bound 0.15908373
+Width 4, length 8192 variance 0.00345557 bound 0.01988547
+Connected comparison checks passed.
+4x9, U=0.7, variance 0.2385813
+4x9, U=4, variance 2.3871951
+4x9, U=50, variance 36.6911881
+6x6, U=0.7, variance 0.2384567
+6x6, U=4, variance 2.3123057
+6x6, U=50, variance 32.9657564
+5x20, U=0.7, variance 0.2471774
+5x20, U=4, variance 2.6071931
+5x20, U=50, variance 50.8476280
+10x10, U=0.7, variance 0.2471659
+10x10, U=4, variance 2.5726228
+10x10, U=50, variance 40.6227218
+Paper C checks passed.
