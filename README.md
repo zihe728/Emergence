@@ -10,13 +10,13 @@ This repository contains four papers presenting mathematical tools related to st
 
 ## Works
 
-| Type | Title | PDF |
+| Type | Title | PDF | Source files |
 |---|---|---|
-| Paper 1 | A Ring Dynamics | [Read PDF](A_Ring_dynamics.pdf) |
-| Paper 2 | B Equilibrium Support | [Read PDF](B_Equilibrium_support.pdf) |
-| Paper 3 | C Memory and Geometry | [Read PDF](C_Memory_and_geometry.pdf) |
-| Paper 4 | D Binary Measurements | [Read PDF](D_Binary_measurements.pdf) |
-| Review | Research Overview | [Read PDF](Research_overview.pdf) |
+| Paper 1 | A Ring Dynamics | [Read PDF](A_Ring_dynamics.pdf) | [Source folder](sources/A_Ring_dynamics/) |
+| Paper 2 | B Equilibrium Support | [Read PDF](B_Equilibrium_support.pdf) | [Source folder](sources/B_Equilibrium_support/) |
+| Paper 3 | C Memory and Geometry | [Read PDF](C_Memory_and_geometry.pdf) | [Source folder](sources/C_Memory_and_geometry/) |
+| Paper 4 | D Binary Measurements | [Read PDF](D_Binary_measurements.pdf) | [Source folder](sources/D_Binary_measurements/) |
+| Review | Research Overview | [Read PDF](Research_overview.pdf) | [Source folder](sources/Research_overview/) |
 
 ## How to cite
 
