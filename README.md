@@ -2,33 +2,37 @@
 
 ## About
 
-This repository contains four papers presenting mathematical tools related to strong emergence, together with a review discussing the overall research program.
+This repository brings together four papers on mathematical tools for the study of strong emergence and a review that presents the broader research program. The repository includes the papers in PDF format and their available LaTeX source files.
 
 **Author:** HE HOUZHANG  
-**Date posted:** 2026-12-25  
-**Version:** 1.0
+**Version:** 1.0  
+**Release date:** 2026-12-25
 
 ## Works
 
 | Type | Title | PDF | Source files |
-|---|---|---|
-| Paper 1 | A Ring Dynamics | [Read PDF](A_Ring_dynamics.pdf) | [Source folder](sources/A_Ring_dynamics/) |
-| Paper 2 | B Equilibrium Support | [Read PDF](B_Equilibrium_support.pdf) | [Source folder](sources/B_Equilibrium_support/) |
-| Paper 3 | C Memory and Geometry | [Read PDF](C_Memory_and_geometry.pdf) | [Source folder](sources/C_Memory_and_geometry/) |
-| Paper 4 | D Binary Measurements | [Read PDF](D_Binary_measurements.pdf) | [Source folder](sources/D_Binary_measurements/) |
-| Review | Research Overview | [Read PDF](Research_overview.pdf) | [Source folder](sources/Research_overview/) |
+|---|---|---|---|
+| Paper 1 | A Ring Dynamics | [Read PDF](A_Ring_dynamics.pdf) | [Browse source files](sources/A_Ring_dynamics/) |
+| Paper 2 | B Equilibrium Support | [Read PDF](B_Equilibrium_support.pdf) | [Browse source files](sources/B_Equilibrium_support/) |
+| Paper 3 | C Memory and Geometry | [Read PDF](C_Memory_and_geometry.pdf) | [Browse source files](sources/C_Memory_and_geometry/) |
+| Paper 4 | D Binary Measurements | [Read PDF](D_Binary_measurements.pdf) | [Browse source files](sources/D_Binary_measurements/) |
+| Review | Research Overview | [Read PDF](Research_overview.pdf) | [Browse source files](sources/Research_overview/) |
 
 ## How to cite
 
-DOI：10.5281/zenodo.25625200
+To cite this archived release, use:
+
+> HE HOUZHANG. (2026). *Emergence* (Version 1.0). Zenodo. https://doi.org/10.5281/zenodo.25625200
+
+To cite an individual work, include that work's title in the citation as well. This DOI identifies the archived repository release, which contains the works listed above.
 
 ## AI use disclosure
 
-AI tools assisted in creating these works. HE HOUZHANG is the sole human author and takes responsibility for the final content.
+AI tools assisted with the development of these works. HE HOUZHANG is the sole human author and takes responsibility for the final content.
 
 ## Publication status
 
-These works are shared as public manuscripts. This repository does not claim journal publication or peer review.
+These works are publicly available manuscripts. This repository does not indicate that they have been peer-reviewed or published in a journal.
 
 ## Version history
 
