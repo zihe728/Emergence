@@ -1,0 +1,158 @@
+\input{format}
+\begin{document}
+\paper{H}{Reversible exchange}{When units become records. Address memory and ordering in a reversible population}{We study named carriers that can switch between a unit with a setting and a record relating two units. With fixed populations the counting law is an annealed three-state Potts weight with a fixed number of ordered contacts. Its first-order transition occurs at approximately 1.912936 records per unit. With reversible exchange and two dormant addresses, the density tends to 0.203931 and no partition dominates. With a single pointer and a distributed inverse, the unit population is asymptotic to $2Q/\log Q$ among $Q$ carriers. One partition dominates, while the number of immediately reversible records converges to a Poisson variable of mean one. We quantify the joint limit and the exponential cost of near ties. A matched-rate control separates loss of access from changes of equilibrium.}
+
+\section{A record that encodes its own former setting}
+Four labels admit the matchings $\pi_1=(12)(34)$, $\pi_2=(13)(24)$ and $\pi_3=(14)(23)$. For any distinct ordered labels $(x,y)$ exactly one matching sends $x$ to $y$. Thus a setting $i$ and a first label $x$ can be stored as $(x,\pi_i x)$. This bijection respects relabeling. In fact the stabilizer of $(1,2)$ contains $(34)$, which fixes just one matching. Equivariance forces the decoder on every unequal pair.
+
+There are $Q$ named carriers. A unit carries a setting, a first label and an address memory with $b$ possibilities. A record carries two ordered unit addresses $(u,v)$, allowed to coincide, and a distinct ordered label pair decoding to a setting different from those of both endpoints. Addresses can be reused. Records cannot be endpoints. All legal microstates have equal weight. We specify dynamics realizing that weight below.
+
+Write $N\ge1$ for units, $M=Q-N$ for records, $n_i$ for setting counts, $x_i=n_i/N$, $C=\sum x_i^2$ and $H(x)=-\sum x_i\log x_i$. All logs are natural. Each record has
+\[
+ L(n)=4\sum_i(N-n_i)^2=4N^2(1+C)
+\]
+choices. Equivalently, equally set endpoints allow eight ordered labels, unequal settings allow four. The exact count is
+\begin{equation}
+ \Omega_b(n)=\frac{Q!}{M!\prod_i n_i!}(4b)^N[4N^2(1+C)]^M. \label{count}
+\end{equation}
+The multinomial assigns the roles and settings. Each remaining choice is independent conditional on that assignment. If a spare address is merely hidden, all its possibilities still multiply the count.
+
+\section{Fixed density and the onset of order}
+Condition on $N,M$ and let $M=\lfloor\rho N\rfloor$. Up to constants the log weight per unit is
+\[
+ \Phi_\rho(x)=H(x)+\rho\log(1+C)+O(\log N/N)
+\]
+where below $\Phi_\rho$ denotes the leading function. The estimate is uniform by Stirling's formula. There are only polynomially many count vectors, so regions separated below the maximum are exponentially unlikely.
+
+For a fixed assignment the factor $(1+C)^M$ is exactly the average of $\prod_{e=1}^M 2^{\bb_{\{\sigma_{u_e}=\sigma_{v_e}\}}}$ over independent uniform ordered endpoint pairs. Thus the model is an annealed Potts ensemble on a multigraph with loops, coupling $\log 2$. The number of contacts is fixed here. Annealed models and Potts metastability have an extensive literature [1,2]. This equivalence rules out treating the mere occurrence of alignment as a new physical principle. If the endpoints store separate allowed pairs, there are $8^2$ choices for every contact, and the effect disappears.
+
+\begin{thm}[Fixed-population transition]
+Put $x(s)=((1+2s)/3,(1-s)/3,(1-s)/3)$ and define
+\[
+ A(s)=\log(1+s^2/2),\qquad
+ D(s)=\frac{(1+2s)\log(1+2s)+2(1-s)\log(1-s)}3.
+\]
+The threshold is $\rho_c=\min_{0<s\le1}D(s)/A(s)$. Below it the unique maximum is balanced. At equality there are balance and three ordered maxima. Above it the three permutations of a single positive-strength solution maximize. The balanced Hessian changes sign at $2$.
+\end{thm}
+\begin{proof}
+A boundary point gains order $-\epsilon\log\epsilon$ on introducing a missing type at linear cost. Interior stationarity forces $\log x_i-kx_i$ constant with $k=2\rho/(1+C)$. Strict concavity gives at most two roots. At the larger root $a$, $k>1/a$. Two such entries admit a splitting direction of positive second variation $2(k-1/a)$. Thus only the one-leader ray can maximize away from balance.
+
+The excess on this ray is $F_\rho(s)=\rho A(s)-D(s)=(\rho-2)s^2/2+s^3/3+O(s^4)$. This puts the transition strictly below two. The ratio increases near one and tends to two at zero. On the zero-sum plane the balanced Hessian is $3(\rho-2)I/2$.
+
+For uniqueness set $z=s/(1-s)$. Multiplying $F_\rho''$ by the positive factor $(1+2s)(1-s)(2+s^2)^2(1+z)^4/2$ yields
+\[
+ -9z^4+(3\rho-24)z^3+(13\rho-28)z^2+(10\rho-16)z+2\rho-4 .
+\]
+For $\rho<2$ the coefficient signs allow at most two positive roots. The second derivative is negative at both ends. Thus $F_\rho'$ starts at zero, decreases, can increase on at most one interval and ends at $-\infty$. At most one interior maximum is possible. For $\rho\ge2$ there is one sign change, and $F_\rho''$ is positive just right of zero. This proves the assertion.
+\end{proof}
+
+The positive stationarity equation is
+\[
+ \rho=B(s)=\frac{2+s^2}{3s}\log\frac{1+2s}{1-s}.
+\]
+Solving $B(s)A(s)=D(s)$ gives $s_c\simeq0.2794611733$, $\rho_c\simeq1.9129361276$ and leading share $0.51964078$. The supplied rational logarithm bounds bracket $\rho_c$ between $1.912936127615$ and $1.912936127616$.
+
+At fixed $s=\sqrt{(3C-1)/2}$ the same ray maximizes entropy by the known extremal entropy theorem [3]. It also maximizes the weakest share. If all shares are at least $t$, the largest possible $C$ is $(1-2t)^2+2t^2$, by moving the excess to one coordinate. Thus $t\le(1-s)/3$. Increasing strength actually lowers the best protection attainable by the weakest setting.
+
+\subsection{A barrier and two histories with the same equilibrium}
+At $\rho=1.92$ the smaller and larger positive stationary strengths are $u\simeq0.117317$, $v\simeq0.300719$. Every continuous path from balance to $x(v)$ crosses strength $u$. The entropy bound at fixed strength and the straight path show that the optimal minimum excess is $F_\rho(u)$. For a stationary chain changing at most one unit per attempt, a strip of width $O(1/N)$ suffices. Starting at equilibrium conditioned on a sufficiently small neighborhood of balance, the probability to hit this strip by attempt $t$ is bounded by
+\[
+ (t+1)\operatorname{poly}(N)\exp\{-N[-F_\rho(u)]\}.
+\]
+Indeed stationarity bounds each conditional observation by the strip mass divided by the starting mass. The analogous exponent starting near the ordered peak is $F_\rho(v)-F_\rho(u)$. The values are about $0.00014282$ and $0.00043497$. This argument gives a lower bound on persistence. The matching bounds in Foundations XXIII, pp. 4--5 use specific proposals and control of conditional slot variance.
+
+A more direct counterexample distinguishes equilibrium from early selection. At fixed $N=3n$, $M=3N$, start with balanced settings and conditional uniform slots. Compare the crossing rule above with one allowing labels in the same pair of each endpoint's partition, including repeats. The two rules have identical counts. Attempt two independent uniformly chosen unit and destination changes, accepting only if all slots remain legal. Compare sorted count increments $(-1,-1,2)$ with $(-2,1,1)$. The numbers of ordered proposal paths are $6n^2$ and $6n(n-1)$. For each path the number of choices per surviving slot is $4h$ or $4l$. They follow by summing the intersection of the three allowed label sets over ordered addresses, before, between and after the proposals. At $n=2$ the direct enumeration is
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Rule & $4h$ & $4l$ & Two-attempt odds $2(h/l)^{18}$\\\midrule
+Crossing &144&136&5.595701\\
+Within pairs &168&176&0.865703\\\bottomrule
+\end{tabular}\end{center}
+For example, one representative crossing path changes settings $1\to3$ and $2\to3$. At each address retain the union of its settings along the path as forbidden matching indices. A matching is available precisely when neither endpoint ever forbids it. The populations excluding each matching are $4,4,2$, giving $4(16+16+4)=144$. For the other path the exclusions give $4,3,3$. For the within rule each slot also has four diagonal labels at every address pair, plus four off-diagonal labels only for endpoints fixed in the same setting throughout. The stationary odds from the multinomials are $1.5$ in both cases.
+
+\section{Reversible exchange at fixed carrier count}
+A role change has increment $(-1,1)$ in $(N,M)$, so the only linear invariant of these counts is proportional to $Q=N+M$. This statement uses one-for-one conversion. The two implementations below keep the same record alphabet.
+
+\subsection{Two dormant addresses}
+Give each unit two ordered pointers, each to any other carrier, so $b=(Q-1)^2$. At an unaddressed unit $k$ convert its word $(i,x,u,v)$ to a record $(u,v,x,\pi_i x)$ if both endpoints are units allowing that pair. Reverse any record by decoding its matching and restoring the two pointers. An unsuccessful attempt is the identity. Each flip is an involution. A single private inverse retaining both addresses and all labels must distinguish all these ordered address pairs when other data cannot change.
+
+\begin{prop}[Neutral exchange]
+With two pointers the setting shares converge to balance and $M/N$ converges to the positive solution of
+\[
+ \rho(1+\rho)^2 e^{2\rho}=4/9,\qquad \rho\simeq0.2039306835.
+\]
+\end{prop}
+\begin{proof}
+Let $y=N/Q$, $h$ binary entropy in nats. For $Q^2/b\to D_0\in(0,\infty)$, subtract $\log(4b)$ from $Q^{-1}\log\Omega_b$. The limiting function is
+\[
+ h(y)+yH(x)+(1-y)\log[D_0y^2(1+C)].
+\]
+The endpoint $y\to0$ is suppressed and $y=1$ cannot maximize by the entropy derivative. At fixed $x$ stationarity is
+$\rho(1+\rho)^2e^{2\rho}=D_0(1+C)e^{-H(x)}$.
+The left side is strictly increasing. For $D_0=1$ the right side is at most two, giving $\rho<1$. Maximization over $x$ at this density gives balance by the first theorem. Substitution proves the formula. Polynomially many sectors and the strict limiting maximum give concentration.
+\end{proof}
+
+\subsection{One pointer and a distributed inverse}
+Now $b=Q-1$. Suppose an unaddressed unit $k$ points to a unit $u$ whose pointer is $t$. Let $\sigma$ interchange $k,u$, and take $v=\sigma(t)$. In particular $t=k$ yields $v=u$. If legal, replace $k$ with the record $(u,v,x,\pi_i x)$ and set $u$'s pointer to $k$. A record at $k$ can return precisely if $u$ points to $k$. Restore $(i,x,u)$ at $k$ and put $\sigma(v)$ at $u$. This is involutive because no record addresses a record and $\sigma^2=I$.
+
+Mix these flips with uniformly proposed unit pointer transpositions and setting-label transpositions at unaddressed units, and include idle steps. In either model each move is symmetric. In the one-pointer model every record can be removed by redirecting its first endpoint's pointer and flipping. With all carriers units, all words can be changed. Reversing the removal path connects to every legal target. Hence the finite lazy chain has unique uniform equilibrium. Checking incoming references may require a global search. Only the amount rewritten has a local bound.
+
+\begin{prop}[Direct access and optimal partial inversion]
+At equilibrium a marked record is immediately reversible with probability $1/(Q-1)$. Conditional on fixed unit settings, the best fraction of uniform record inputs admitting one injective recovery that retains $(i,x,u)$ at $k$ and can rewrite only other unit pointers is $2/[N(1+C)]$.
+\end{prop}
+\begin{proof}
+The pointer at $u$ is uniform and independent of record contents. For fixed $i,x,u$, the missing second address ranges over $N-n_i$ units. Other pointer alphabets have identical size on each side. Injectivity accepts at most one address per input pointer word on average. Accepting only $v=u$ attains the bound. There are $4\sum_i(N-n_i)=8N$ diagonal records among $4N^2(1+C)$ possibilities.
+\end{proof}
+The second fraction optimizes over partial maps with a specified output. A state-dependent sequence of inverses uses a different resource. In the two-pointer system one can thin each flip by an independent factor $1/(Q-1)$ in both directions. Its conditional reverse rate matches the one-pointer rate while its equilibrium remains balanced.
+
+\section{A diverging density}
+\begin{thm}[Population and phase]
+For $b\ge1$ with $L=\log(Q^2/b)\to\infty$, $NL/(2Q)\to1$ in probability. The vector $x$ converges in law to the equal mixture at the three corners. For the event $B$ that the two largest counts differ by at most one,
+\[
+ \lim_{Q\to\infty}Q^{-1}\log\Pr(B)=\log(3/4).
+\]
+\end{thm}
+\begin{proof}
+For the sector count $W_N$ the all-equal assignment and the $3^N$ possible assignments give
+\[
+ T_N\le W_N\le3^N T_N,\qquad T_N=\binom QN(4b)^N(8N^2)^{Q-N}.
+\]
+Set $r=yL/2$. Subtract $\log(8Q^2)+2\log(2/L)$ from $Q^{-1}\log W_N$ to obtain
+\[
+ 2\log r-2r-2y\log y-y\log2+\eta_N,\qquad
+ 0\le\eta_N\le h(y)+y\log3.
+\]
+The remainder after the first two terms is bounded everywhere and vanishes uniformly on compact $r$ intervals. The leading expression tends to $-\infty$ at both ends and has unique maximum at one. The grid admits $r\to1$ since $L\le2\log Q$. For any prescribed exponential tail rate choose a sufficiently large compact interval in $(0,\infty)$. Outside it the gap exceeds that rate for large $Q$. Inside it every fixed displacement from one has a strictly positive gap. Summing at most $Q$ sectors proves the first claim.
+
+Relative to one pure assignment, the weight of any assignment is $[(1+C)/2]^M$. As $C\le\max x_i$, the probability that the largest share is at most $1-\epsilon$ is bounded conditionally by $3^N(1-\epsilon/2)^M$. On the compact range $N=o(Q)$ and $M/Q\to1$. Symmetry supplies the equal corner weights.
+
+On $B$ the largest share is at most $(N+1)/(2N)$, giving upper bound $3^N(3/4+1/(4N))^M$. Conversely an assignment split as evenly as possible between two types has $C\ge1/2$ and probability at least $3^{-N}(3/4)^M$. These conditional bounds have matching exponents uniformly on the compact range. Choose the omitted population probability below $e^{-Q}$.
+\end{proof}
+
+Starting from equilibrium conditioned on one type leading by at least two, loss of that lead must visit $B$ since one attempt changes a pair difference by at most two. The conditioning event tends to mass $1/3$. A stationary union bound [4] shows survival through $\exp(cQ)$ attempts with probability tending to one for every $0<c<\log(4/3)$. This gives no upper bound on lifetime or formation time from balance.
+
+\section{The inverse count and the absence of an arrow}
+Let $J$ count immediately reversible records under the one-pointer rule. Given roles, settings and records, let $h_u$ count records using $u$ first. Distinct unit pointers are independent and each can activate at most one record, so $J$ is a sum of independent Bernoulli variables with parameters $p_u=h_u/(Q-1)$. Their sum is $\lambda=M/(Q-1)$. For a unit of type $j$, one record chooses it first with probability $q_u=(N+n_j)/[N^2(1+C)]\le2/N$.
+
+\begin{cor}[Joint limit]
+The leader, $N\log Q/(2Q)$ and $J$ converge jointly to a uniform leader, the constant one and an independent Poisson variable of mean one. Ties may be resolved arbitrarily.
+\end{cor}
+\begin{proof}
+Coupling each Bernoulli to a Poisson variable with the same mean costs at most $p_u^2$ in total variation. Poisson laws with different means can be coupled by adding an independent increment. Averaging over records conditional on roles and settings therefore bounds the distance from $\mathrm{Pois}(1)$ by
+\[
+ |1-\lambda|+\frac{M+2M(M-1)/N}{(Q-1)^2}.
+\]
+Indeed $\EE\sum h_u^2=M+M(M-1)\sum q_u^2$. The bound tends to zero on typical populations and can be capped by one. This conditional estimate gives independence in the limit. Use the previous theorem and $L/\log Q\to1$.
+\end{proof}
+
+For $Q=3$ exact enumeration gives $64\,512$ one-pointer states with $J=0,1$ counts $36\,864,27\,648$. The two-pointer model has $304\,128$ states. A hidden free second pointer multiplies each sector by $(Q-1)^N$, restoring precisely the two-pointer distribution. The physical distinction is the number of admissible words.
+
+Finally, the stationary probability of a path equals that of its reversal by symmetry of the transition matrix. Applying a fixed observation map and summing over compatible paths preserves equality. For a deterministic realization use a circular tape of involutions, apply the first and shift left. Reversing the tape conjugates the step to its inverse. An independently sampled tape reproduces the stochastic process only until reuse. At equilibrium no such carrier movie favors either direction. A physical theory must explain the memory allocation, the entropy cost of growing address alphabets and any asymmetric preparation.
+
+\note{Foundations XX--XXV. Fixed-density comparison and barriers use XXI pp. 2--5, XXII pp. 2--6 and XXIII pp. 2--6. Exchange and local recovery use XXIV pp. 2--9 and XXV pp. 2--10.}
+\refs
+\refitem{1}{C. Giardin\`a et al., Annealed Potts models on rank-1 inhomogeneous random graphs, \ar{2502.10553}.}
+\refitem{2}{P. Cuff et al., Glauber dynamics for the mean-field Potts model, \ar{1204.4503}.}
+\refitem{3}{Y. Sakai and K. Iwata, Extremal relations between Shannon entropy and $\ell_\alpha$-norm, \ar{1601.07678}.}
+\refitem{4}{D. A. Levin and Y. Peres, with E. L. Wilmer, \emph{Markov Chains and Mixing Times}, 2nd ed., AMS (2017), Chapters 1 and 7.}
+\end{document}
