@@ -1,0 +1,150 @@
+\input{format}
+\begin{document}
+\paper{F}{Predictive geometry}{From reversible histories to a geometry of predictive records}{We separate three routes from records to geometry. Free cancellation selects a stationary law maximizing hidden history entropy without selecting a time direction. An extremal condition on pair correlations can instead recover a path metric. Finally, predictive equivalence on words gives a graph whose dimension may exceed the dimension controlling storage. For a symmetric Dirichlet model we derive a spherical wave metric and an exponential propagation bound for arbitrary microscopic inputs. An explicit observation test quantifies how field-dependent access can split the continuum speeds.}
+
+\section{When an additional observation changes the problem}
+Given an archive $S$, a proposed response $Y$ and target $A$, the relevant gain is $I(A;Y\mid S)$. The difference between this quantity and $H(Y\mid S)$ is already decisive in a binary model. Give each vertex an independent fair bit $X_v$. Edges report
+\[
+ Y_{ij}=X_i\oplus X_j\oplus f_{ij}(A),
+\]
+where $A$ is independent of the bits and the list of tested edges is fixed. If the endpoints are in distinct components of the observed graph, flipping a whole component preserves the archive and reverses the new answer for every $A$. The response adds one bit and gives zero target gain. Within a component the XOR along a connecting path eliminates the endpoint bits. Now $H(Y_{ij}\mid S,A)=0$, so every new bit is about $A$.
+
+If all offsets vanish, strict retention in increasing priority order gives Kruskal's tree. With independent continuous identically distributed priorities on the complete graph, its $n^{-1/3}$ scaling and dimension three are results from random tree theory [1]. A tree limit and a three-dimensional open set have different topology. Context-dependent offsets permit informative loops. No dimension follows from novelty alone.
+
+We use separate models to test which assumptions provide direction, resolution and propagation. In particular, the sequence index in the first experiment and the update count in the last are supplied.
+
+\subsection{Two meanings of orientation}
+A finite test model takes eight bits, excludes Hamming weights two and six, and connects legal single flips. The outer components have nine vertices each. The middle has $\binom83+\binom84+\binom85=182$, connected because two successive legal flips can exchange a one and a zero on the middle layer. Outer edges have degree sum nine and middle edges thirteen. Degree eight alone occurs in both, so one incident change reveals a property the degree alone cannot.
+
+Even on the middle component, orientation of a permitted path and statistical asymmetry are distinct. For a stationary walk invariant under coordinate permutations and global bit complement, each three-vertex path has the same probability as its reverse. For a return this is automatic. Otherwise the two changed coordinates are distinct. If the endpoints have the same weight, interchanging the two changed coordinates reverses the path. If the weights are three and five, complement and a permutation matching the nested supports in reverse do so. Ordered edges also have equal reverse mass by marginalizing. For a rule using only the last two vertices the word law is a product of triple probabilities divided by the intervening edge probabilities, on its support. Thus every word has its reverse probability. The reversal addendum constructs an order-three biased rule escaping this restriction. One cannot infer such bias from the existence of a readable four-configuration direction.
+
+\section{A reversible optimum for hidden histories}
+Let $d\ge4$ letters come in distinct inverse pairs, with no further relations. Reduce a word by adjacent inverse cancellation. Write $W_n$ for its endpoint, $R_n$ for its reduced length, $q=d-1$, $\rho=2\sqrt q$, $\eta=d/(d-2)$. Use bits for entropy. For stationary processes set
+\[
+ \mathcal E(P)=\lim_n n^{-1}H_P(X_1^n\mid W_n).
+\]
+Both block entropy and endpoint entropy are subadditive, the latter because two endpoints determine their product. Their rates exist.
+
+\begin{thm}[Cancellation law]
+The maximum is $\log_2\rho$. The unique stationary maximizer gives a particular length-$n$ word of reduced length $r$ probability
+\[
+ Q_n(x)=\rho^{-n}\phi(r),\qquad \phi(r)=q^{-r/2}(1+r/\eta).
+\]
+It is invariant under inverse reversal. The adjacent cancellation probability is $d/[4(d-1)]$.
+\end{thm}
+\begin{proof}
+The recursion $\rho\phi(r)=\phi(r-1)+q\phi(r+1)$ for $r>0$ and $\rho\phi(0)=d\phi(1)$ gives consistency at both ends. Counting the $d$ two-step returns proves the probability assertion. Write $A_n(w)$ for path multiplicity. Joining two paths with the same endpoint gives
+\[
+ \sum_w A_n(w)^2=A_{2n}(1)\le\rho^{2n},
+\]
+since each closed word has mass $\rho^{-2n}$. Counts are constant on spheres of size at least $q^r$. Thus, for $E_n=H_P(X_1^n\mid W_n)$,
+\[
+ E_n\le\EE_P\log_2 A_n(W_n)\le n\log_2\rho-\tfrac12\log_2 q\,\EE_P R_n .
+\]
+Under $Q$, at $r>0$ the shortening probability is $(r-1+\eta)/(2(r+\eta))$. The conditional increment of $(r+\eta)^2$ has mean three there and $2\eta+1$ at zero. Hence $\EE_Q R_n=O(\sqrt n)$, the endpoint entropy is $O(\sqrt n+\log n)$ by sphere counting, and the explicit word probabilities give the claimed entropy rate.
+
+For uniqueness let $P$ maximize. The preceding bound and the formula for $Q_n$ give $D_2(P_n\Vert Q_n)\le2(n\log_2\rho-E_n)=o(n)$. Split $mk$ letters into $m$ blocks of size $k$. Given the block endpoints, $Q$ is a product of uniform laws over their path sets. Conditional entropy subadditivity and stationarity give
+\[
+ D_2(P_{mk}\Vert Q_{mk})\ge m\{\EE_P\log_2 A_k(W_k)-E_k\}.
+\]
+For each fixed $k$ the braces vanish. Thus the forward law is central, meaning uniform on paths to each given endpoint.
+
+We invoke the central-measure classification of Vershik and Malyutin [2]. On this tree such a law mixes walks toward an end with forward probability $a\in[1/2,1]$, the remaining directions equiprobable, and speed $2a-1$. Since $\EE_P R_n/n\to0$, only $a=1/2$ remains. Let $\nu$ denote the law of the limiting end viewed from a cut, $T$ deletion of its first letter and $J$ prepending a uniformly chosen allowed letter. Stationarity gives $2\nu=T\nu+J\nu$. As $TJ=I$, the measures $T^k\nu$ have constant successive difference, which vanishes by boundedness. Hence $J\nu=\nu$. Its first-letter probabilities satisfy $\pi(c)=(1-\pi(\bar c))/q$, forcing uniformity. Each additional prescribed admissible letter costs a factor $1/q$. This fixes $\nu$ and therefore the forward and stationary laws.
+\end{proof}
+
+For $d=4$ the optimum gives $1/3$ instead of the independent value $1/4$. No stationary probability law on the integers can mark one unique cut equivariantly. Each site would have the same probability of being the mark. A unique shortest \emph{word} along a trajectory can still be visited repeatedly.
+
+\subsection{Directional evidence in a reversible mixture}
+For a separate example take the two zero-field square-lattice Ising phases at finite $K>K_c$ with equal weights, spontaneous magnetization $m>0$ in the plus phase. A spin selects both incoming links if positive, both outgoing links otherwise. Layer is $i+j$. Each link contains an independent Bernoulli($p$) event, and a copied bit flips independently with probability $\epsilon<1/2$. Put $\kappa=p(1-p)(1-2\epsilon)^2$, $0<p<1$.
+
+One layer has the same product law in both phases. At the triple $v,v+e_1,v+e_2$ a shared source changes the independent pair law by $\kappa(-1)^{x+y}$. The single-link duplication probability is phase independent by equality of neighbor means. The difference in double duplication probabilities is $\Delta=(m-C)/4$, with $C$ the triple spin moment in the plus phase. Thus the signed difference of the two observed laws on the four affected bits is the tensor square of the pair difference times $\Delta$.
+
+For completeness set $t=\tanh(2K)$, $u=\tanh(4K)$, $A=(u+2t)/8$, $B=(u-2t)/8$. Expanding $\tanh(K\sum s_i)$ on the four neighbor spins gives $A\sum s_i+B\sum_{i<j<k}s_is_js_k$ by checking sums $0,2,4$ and oddness. Averaging directly and after multiplication by two adjacent neighbor spins gives, with $T$ a three-neighbor moment,
+\[
+ m=4Am+4BT,\qquad C=2(A+B)(m+T).
+\]
+Eliminating $T$ yields $\Delta=m/(e^{4K}-1)^2$. The optimal success above chance equals one quarter of the absolute probability difference summed over 16 outcomes, namely $4\kappa^2\Delta$. Translates along $(2,-2)$ distinguish the phases consistently by the ergodic theorem in each mixing pure phase. The observed strip belongs to the infinite plane. This is inference of a phase. It does not explain preparation of an irreversible memory.
+
+\section{Recovering a path from pair data}
+Let $n\ge3$ sites have uniform $l$-symbol marginals. Write $M_{ij}=l\,P_{ij}$ for conditional matrices, $J=\bb\bb^\top/l$, $A_{ij}=M_{ij}-J$, $w_{ij}=\|A_{ij}\|_F^2$, $r=l-1$. Require the pairs with $I_{ij}\ge b$ in nats and $|\det M_{ij}|\ge a$ to connect all sites. Set $s=a^{2/r}$ with $0<a<1$ and $b>\log(1+rs)$.
+
+\begin{prop}[Equality case]
+Total correlation is at least $(n-1)b$. At equality the largest over triples of their smallest $w$ is at least $rs^2$. If both bounds are attained, the eligible graph is a path and
+\[
+ d(i,j)=\log|\det M_{ij}|/\log a
+\]
+is its graph distance.
+\end{prop}
+\begin{proof}
+Root an eligible spanning tree and multiply its conditional matrices with a uniform root law. The divergence of the given law from this tree law equals total correlation minus the sum of edge mutual informations. At equality the law factors, so pair matrices along a path multiply. Jensen gives $w_{ij}\ge e^{I_{ij}}-1>rs$ on edges. Across two successive edges the product of contrast singular values is at least $a^2$. Arithmetic--geometric mean gives squared Frobenius norm at least $rs^2$. At the second equality all these singular values equal $s$ and every edge determinant has magnitude $a$.
+
+At a vertex let $G_u=A_{vu}A_{vu}^\top$ on contrasts for neighbor $u$. For any distinct neighbors, $G_w=s^2G_u^{-1}$. Three neighbors force every $G_u=sI$, contradicting $\tr G_u>rs$. The tree is a path. Products beyond two edges have no larger Frobenius norm, since doubly stochastic factors are contractions. This excludes extra eligible pairs. Determinants multiply as asserted.
+\end{proof}
+The equality hypothesis matters. Choosing one of the two farthest sites as origin determines a clock up to reflection and translation. Given two clock positions $a,b$, midpoint and half-span $(t,x)=((a+b)/2,(b-a)/2)$ obey $dt^2-dx^2=da\,db$. Product order gives a causal ordering only after choosing the sign of the clock. A real observer at the midpoint may lack the later reading.
+
+\section{Two dimensions of a predictive archive}
+Now draw a parameter $\xi$ uniformly from a compact box with interior in $\R^s$. Conditional on $\xi$, sample symbols independently with probabilities $p_i=\exp(b_i\cdot\xi-A(\xi))$, where $A$ normalizes and the features affinely span $\R^s$. Histories at length $N$ are identified if every finite continuation law agrees. Exchangeability is an input here. Stationarity plus conditional identical distribution also suffices by [3].
+
+\begin{thm}[Exact resolution and storage]
+The number of predictive classes is $\Theta(N^d)$, where $d$ is the rational rank of the feature differences. The smallest fixed-length archive of $W=X_1^N$ with $I(W;Z\mid S)\le\varepsilon$ bits for every finite future block $Z$, for fixed $\varepsilon>0$, has length
+\[
+ B^*(N,\varepsilon)=\tfrac{s}{2}\log_2 N+O_\varepsilon(1).
+\]
+\end{thm}
+\begin{proof}
+Future laws give all polynomial moments of the random probability vector and determine its posterior on the compact simplex. The parameter is identifiable by log ratios. Posterior densities are proportional to $\exp(v\cdot\xi-NA(\xi))$ with $v=\sum b_{X_j}$, so equality is equivalent to equality of $v$. In a rational basis for the differences, clearing denominators puts $v-Nb_1$ on a grid with $O(N^d)$ points. Freely varying counts of $d$ independent differences from $b_1$ up to $\lfloor N/d\rfloor$ gives the lower bound.
+
+Let $\kappa I\preceq D^2A\preceq KI$ on the box, with $\kappa>0$ by compactness and spanning. The log normalizer of the posterior as a function of $v$ has Hessian equal to posterior covariance, bounded by $(N\kappa)^{-1}I$ by the Brascamp--Lieb inequality on a convex domain [4]. One may approximate the box by smooth convex penalties. Rounding $v$ to a cell center with side $a\sqrt N$ therefore costs at most $sa^2/(8\kappa)$ nats in posterior divergence by Taylor's theorem. The bound passes to every future law by data processing. The mixture given the cell minimizes expected divergence. Choosing $a$ small enough and indexing $O_a(N^{s/2})$ cells proves sufficiency.
+
+Conversely $I(\xi;W)\ge(s/2)\log_2 N-O(1)$ by the Gaussian entropy bound and the same covariance estimate. An upper bound with matching leading term follows by binning $\xi$ at scale $1/\sqrt N$. The divergence within a bin for $N$ conditional draws is bounded by $Ks/2$ nats. For a second block of length $N$, conditional independence gives $I(W;Z)=2I(\xi;W)-I(\xi;X_1^{2N})$. Now $I(W;Z)\le H(S)+\varepsilon$. This proves necessity.
+\end{proof}
+
+The logarithmic information scale is familiar [5]. The distinction here is with the exact quotient on the same data. For features $0,1,\sqrt2,\sqrt3$ the graph of single replacements has three independent count coordinates but $s=1$. At $N=1024$ the counts $(256,256,256,256)$ and $(309,75,384,256)$ are 181 steps apart. The sufficient sums differ by $128\sqrt2-181$. For $\xi\in[-1,1]$, $A''\ge3p_1p_4\ge3e^{-\sqrt3}/16>1/48$ by the extreme pair in the variance formula. The posterior divergence bound just proved and Pinsker's inequality give an equal-prior success probability at most $1/2+|128\sqrt2-181|\sqrt{3/N}<0.5011$, even with infinite continuation. For a uniform Dirichlet prior on the same graph, at least 166 second-symbol hits in the next 1024 trials selects the first history with average decision error below $2\cdot10^{-7}$. The respective count laws are beta-binomial with shape pairs $(257,771)$ and $(76,952)$.
+
+\subsection{Local access has a separate price}
+The four-symbol construction in Note XXVIII stores raw triangle parities. They become incident edge bits of the graph analyzed in Paper I. At fixed boundary, the unseen edges must be a forest for every bit to be exactly recoverable, since flipping an unobserved cycle changes no retained answer. Conversely leaf elimination decodes a forest. If the graph has $V$ vertices and the unseen forest has $c$ components, it has $V-c$ edges. The storage excess above cycle rank is exactly $c-1$. Cutting the forest into more components can reduce the radius needed to reconstruct one local reading. Under the raw-test access convention of Note XXVIII, pp. 16--18, the optimal excess at radius $R=o(N)$ has order $(N/(R+1))^3$ in its four-symbol bulk. This is a different cost from the length of a completed predictive summary.
+
+\section{A propagation metric for a full simplex}
+Take instead the symmetric Dirichlet law with parameters $1/2$ on $l$ symbols. Counts are now sufficient and distinct. Erase a uniform slot, then redraw from the posterior based on the remainder. At counts $n$ this means choosing $i$ with probability $n_i/N$ and $j$ with probability $(n_j-\delta_{ij}+1/2)/(N-1+l/2)$. The transition $P$ is reversible for the count law $\pi$ by conditional resampling.
+
+Give arcs measure $\pi_aP_{ab}$. Let $Jf(a,b)=f(a)$ and $S$ swap endpoints. With $C=2JJ^*-I$, the walk $U=SC$ is unitary. Since $J^*SJ=P$ and $J^*(U+U^{-1})=2PJ^*$, the site compression is $J^*U^mJ=T_m(P)$ by the Chebyshev recursion [6]. A clock tick is assigned length $1/N$.
+
+\begin{prop}[All-mode upper bound]
+For closed frequency sets $A,B$ separated by $r>0$ in
+\[
+ D(x,z)=\sqrt2\arccos\sum_i\sqrt{x_i z_i},
+\]
+the operator norm between arcs based in $A$ and $B$ is $O(e^{-cN})$ at every $0\le m\le N(r-\epsilon)$ for fixed $0<\epsilon<r$, with $c>0$.
+\end{prop}
+\begin{proof}
+For a polynomial $f$ that is 1-Lipschitz in $D$, weight arc $(a,b)$ by $\exp[tN(f(a)+f(b))/2]$, evaluating $f$ on frequencies. This commutes with $S$. In a row write $D_a$ for the diagonal of $N(f(b)-f(a))$, uniformly bounded. Conjugating $C$ and multiplying on the right by $C$ gives $I+t(D_a-CD_aC)/2+O(t^2)$. The linear coefficient has only off-diagonal blocks between constants and their complement. Its norm is the row standard deviation of $D_a$. Taylor expansion of the one-slot step gives its squared value uniformly as
+\[
+ 2\nabla f^\top(\operatorname{diag}x-xx^\top)\nabla f+O(N^{-1})\le1+O(N^{-1}).
+\]
+Indeed the redraw law differs from $x$ by $O(N^{-1})$ uniformly, and the leading quadratic form is the inverse round metric under $y_i=\sqrt{x_i}$ at radius $\sqrt2$. The bound extends to the faces by continuity.
+
+Such polynomials approximate distance to $A$ uniformly. Lift to the sphere using the union of coordinate reflections of $\sqrt A$. Average the distance against normalized kernels $(1+y\cdot z)^k$ in $z$. These concentrate uniformly at $y$ and preserve the Lipschitz bound by rotating the centers through the shorter angle. Reflection invariance makes the polynomials even in every coordinate. Choose one with gap $>r-\epsilon/3$ between the sets. Undoing the weights bounds the log norm by
+\[
+ -tN(r-\epsilon/3)+m[t(1+O(N^{-1}))+O(t^2)]+O(t).
+\]
+Choose small fixed $t>0$, then large $N$.
+\end{proof}
+
+For fixed polynomial degree $j$, the highest-degree part of $P-I$ is $-j(j-1+l/2)/[N(N-1+l/2)]$ times the identity. This follows by expanding one increment, using the linear drift $(\bb/2-lx/2)/[N(N-1+l/2)]$ and the quadratic term above. Higher differences lower degree. Self-adjointness gives this eigenvalue on the orthogonal degree layer. The limiting frequency squared is $2j(j-1+l/2)$, the degree-$2j$ eigenvalue on the radius-$\sqrt2$ sphere for sign-even harmonics. Thus the wave metric also appears on smooth modes. A fixed-degree calculation alone would miss possible faster pulses. The upper bound addresses that gap. Attainment for interior regions via heat propagation and extension to tilted priors are developed separately in Foundations VII, pp. 5--11.
+
+\section{When a second field agrees}
+If a controller independently accepts a revision with probability $\lambda_a=\rho^2\EE_{p_a} b(Z)$ for field $a$, the lazy operator $I+\lambda_a(P-I)$ multiplies the limiting squared speed by $\lambda_a$. Here $p_a$ is the visible law and $0\le b\le1$ is shared. Hence
+\[
+ \sup_b|c_a^2-c_d^2|=\rho^2\TV(p_a,p_d).
+\]
+Taking the indicator of the positive part of $p_a-p_d$ proves equality. Independent uniform masks $h,h'$ on two bits hide the field in either $(h,h')$ or $(h\oplus a,h'\oplus a)$. Reading both sides reveals it, allowing rates $1$ and $1/4$ and a speed ratio of two. The gate restriction is a physical assumption. Neither a common limiting speed nor a shared clock identifies a measured speed of light.
+
+\note{Notes XI--XII and its reversal correction, XVIII--XXVIII, predictive XXIX, Review II pp. 5--7, Foundations VII and X--XII. The pulse threshold in Note XVII concerns another coupling. Its long-wave agreement alone allows faster signals when $\beta^2>\delta$.}
+\refs
+\refitem{1}{L. Addario-Berry, N. Broutin, C. Goldschmidt and G. Miermont, The scaling limit of the minimum spanning tree of the complete graph, \ar{1301.1664}.}
+\refitem{2}{A. Vershik and A. Malyutin, Phase transition in the exit boundary problem for random walks on groups, \ar{1504.06710}, Theorem 2.1 and Lemma 5.2.}
+\refitem{3}{P. Berti, L. Pratelli and P. Rigo, Limit theorems for a class of identically distributed random variables, \ar{math/0410105}.}
+\refitem{4}{H. J. Brascamp and E. H. Lieb, On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, J. Funct. Anal. 22 (1976), 366--389.}
+\refitem{5}{W. Bialek, I. Nemenman and N. Tishby, Predictability, complexity and learning, \ar{physics/0007070}.}
+\refitem{6}{Y. Higuchi, E. Segawa and A. Suzuki, Spectral mapping theorem of an abstract quantum walk, \ar{1506.06457}.}
+\end{document}
