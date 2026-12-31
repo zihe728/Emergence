@@ -1,0 +1,146 @@
+\input{format}
+\begin{document}
+\paper{E}{Collective records}{Conserved distinctions, independent records and the recovery of a common graph}{A conservation law can be readable by a joint experiment while every permitted local protocol misses it. We characterize this situation for finite channels with a common faithful stationary state. We then ask two separate questions. How many binary choices can be written at fixed charge? How much of a source history must two readers retain to direct signals through the same network? A phase model gives an exact sign capacity equal to a covariance rank. A reversible recording model admits a range of memory sizes in which both readers recover every link while neither can recover the complete history. We derive the limiting success probabilities in the two transition windows.}
+
+\section{Three experiments on a record}
+An observer with access to each one-site marginal can fail to read parity. An observer with a global parity measurement may still be unable to change parity. A third observer can route a signal without learning either quantity. A definition of emergence that specifies only the number of states cannot distinguish these experiments.
+
+For an experiment $E=(E_\theta)$ and a target law $F=(F_\theta)$, one useful comparison is the directed deficiency
+\[
+ \delta(E,F)=\inf_K\sup_\theta\TV(KE_\theta,F_\theta).
+\]
+Here a single randomized decoder must work on all inputs. If two inputs produce the same $E$-law, the triangle inequality gives a lower bound of half their target distance. In particular, identical marginals and disjoint target laws give $1/2$. This is an elementary decision-theoretic bound [1]. We use \emph{relative emergence} for a positive asymptotic loss under the stated restrictions when the full experiment has vanishing loss. It makes no claim about a failure of microscopic dynamics.
+
+Earlier papers A--D separate detection, equilibrium support, persistence and disturbance. We add an operational distinction between writing a family of messages and reading a function of a history. The three theorems below concern different experiments. The assumptions connecting a writer to a physical memory must be supplied separately.
+
+\section{Fixed observables modulo the permitted experiments}
+Let $\mathcal V$ be the real Hermitian part of a finite matrix algebra. Classical models use a diagonal algebra. Let $T_a$ be channels on states with unital adjoints $S_a$ and a common invariant density $\mu>0$. Take $\mathcal U\subset\mathcal V$ to be the span of all accessible effects, including the identity, closed under each $S_a$. If a protocol keeps intermediate results, include the effects of its full outcome histories.
+
+Write $\mathcal D=\cap_a\ker(S_a-I)$, and let $\mathcal Z$ be the stationary Hermitian differences annihilating $\mathcal U$ under the trace pairing. Equality of all such weak statistics is equality of all protocol outcome laws. Restricting to single-step effects when interventions can be composed can give a false positive [2].
+
+\begin{thm}[Stationary separation]
+The common fixed space on $\mathcal V/\mathcal U$ is isomorphic to $\mathcal D/(\mathcal D\cap\mathcal U)$ and pairs perfectly with $\mathcal Z$. It is nonzero exactly when two stationary preparations agree on all permitted effects yet are perfectly separated by a common fixed projection, assuming arbitrary preparations and joint projections are available to the stronger experiment.
+\end{thm}
+\begin{proof}
+Use $\langle H,K\rangle_\mu=\tr(\mu(HK+KH))/2$. The Schwarz inequality for unital completely positive maps gives
+\[
+ \|S_aH\|_\mu^2\le\tr(\mu S_a(H^2))=\|H\|_\mu^2.
+\]
+Represent a fixed class by $H\perp_\mu\mathcal U$. Then $S_aH=H+u_a$ with $u_a\in\mathcal U$. Contraction gives $u_a=0$ for every $a$. This proves the quotient assertion.
+
+Set $JH=(\mu H+H\mu)/2$. In an eigenbasis of $\mu$, $J$ multiplies each matrix entry by a positive half-sum. The metric adjoint of $S_a$ is $J^{-1}T_aJ$. A contraction and its adjoint have identical fixed vectors by equality in Cauchy--Schwarz. Thus $J$ maps the fixed orthogonal representatives onto $\mathcal Z$, and $\tr(HJH)=\|H\|_\mu^2$.
+
+For a nonzero representative write $JH=A-B$ in positive and negative parts. They have equal trace because $I\in\mathcal U$. The images $T_aA,T_aB$ give the same difference with unchanged traces. This decomposition is unique. Indeed, testing against the positive support $P$ of $JH$ forces the first term onto $P$ and the second onto $I-P$. Both parts are stationary. Since $A$ is faithful on $P$, $\tr(A S_aP)=\tr A$ and $0\le S_aP\le I$ imply $S_aP\ge P$. The excess has zero expectation in $\mu$, hence vanishes. Normalize $A,B$. Conversely a separating fixed projection cannot lie in $\mathcal U$.
+\end{proof}
+
+For two qubits take conjugations by $X\otimes X,Z\otimes I,I\otimes Z$ and only terminal one-qubit measurements. Diagonality and simultaneous flipping leave exactly the span of $I$ and $Z\otimes Z$ fixed. The even and odd uniform mixtures give equal one-site states. Allowing both outcomes on a single copy would remove this example.
+
+\subsection{What the choice of subsystems costs}
+A coordinate-free prescription $A(W,\rho)$ equivariant under simultaneous conjugation satisfies $A(W,W^t\rho W^{-t})=W^t A(W,\rho)W^{-t}$. Its expectation in the transported state is constant. Recomputing an apparatus in this way can conceal all change. In the experiment below we choose the reader once at a marked reference preparation. A separate construction in Foundations IV uses the irreducible connected symmetry group of several laws to identify invariant tensor factors. Irreducibility and the chosen laws are substantive restrictions.
+
+\subsection{A product-state benchmark}
+For comparison with noisy tapes, let every binary choice leave a pure tag with absolute pair overlap $\kappa_j$ and assume a tensor product conditional on the string. The best worst-case probability of reading the entire string is
+\[
+ \prod_j \frac{1+\sqrt{1-\kappa_j^2}}2.
+\]
+Indeed the equal-prior binary Helstrom tests can be chosen to equalize errors, by the unitary interchanging the two states and symmetrization. Their product gives the lower bound. For projectors $\rho_{j0},\rho_{j1}$ the positive matrix $Y_j=(\rho_{j0}+\rho_{j1}+|\rho_{j0}-\rho_{j1}|)/4$ dominates both half-weighted projectors. The tensor product therefore bounds every prior-weighted word projector. Pairing with measurement effects and summing bounds the uniform success by $\prod_j\tr Y_j$, proving optimality [3]. If $\kappa_j=n^{-\alpha}$ for all $n$ tags with $\alpha>0$, every fixed subword becomes readable. Whole-word success tends to zero for $\alpha<1/2$, to $e^{-1/4}$ at equality and to one above. The factorization is established theory. Its role here is to specify exactly what a global observer must recover.
+
+\section{Capacity in a fixed charge sector}
+For one normalized wave and $r$ disjoint detector regions, the detection probabilities sum to at most one. Thus the largest deficit from certainty is at least $1-1/r$, attained by an equal superposition on accessible regions. Multiple possible sites do not by themselves give independently occupied memories.
+
+One elementary extension uses integer counts $n$ and distinct $i,j,k$. The map $n\mapsto n+n_i(e_j-e_k)$ has inverse obtained by interchanging $j,k$. It fixes $\sum n_i$. From $e_i$ repeated application gives absolute count $1+2m$ after $m$ steps. With a fixed seed coordinate and a common compensator, arbitrary integer values can be written in the remaining coordinates by successive such moves. A finite periodic counter or a bounded quadratic energy invalidates the unbounded conclusion. Even over the integers an inverse step can erase all growth.
+
+For a wave version let $z$ be on the unit sphere of $\mathbb C^D$ with Haar probability. Work in its $L^2$ space. Start with the normalized monomial $\psi_0\propto\prod z_i^{m_i}$, $m_i\ge0$. Partition coordinates into $r$ blocks. Let $T_a=-i\partial_a$ generate a common phase rotation of block $a$. Use the multiplier
+\[
+ \psi_\tau=e^{i\tau z^*Az}\psi_0,\quad A=A^*,\qquad
+ \alpha_i=m_i+1,\quad L=\sum_i\alpha_i .
+\]
+The total phase generator is conserved. The squared moduli $|z_i|^2$ under the seed law are Dirichlet with parameters $\alpha_i$, by normalizing independent complex Gaussians and weighting by the monomial. The phases are independent uniform. This Hilbert space is an additional resource.
+
+The status of the enlarged space can be sharpened. Neutral queries $z^*Bz$ for Hermitian $B$ determine the entries of $zz^*$ by linear combination. They separate projective rays. Their unital complex polynomial algebra is closed under conjugation, hence dense in continuous functions of the rays by Stone--Weierstrass. If overlaps of polynomial histories are measured as the integral of $\bar f g$, quotienting null histories and completing gives precisely the neutral $L^2$ space. Other realizations with the same Gram data are isometric on their closed spans. No neutral polynomial changes under a common phase. Access to an open amplitude or a phase reference is still needed for nonzero total charge.
+
+\begin{thm}[Sign capacity]
+Join distinct blocks $a,b$ with weights
+\[
+ w_{ab}=\frac{2}{L(L+1)}\sum_{i\in a,j\in b}|A_{ij}|^2\alpha_i\alpha_j .
+\]
+If the positive-weight graph has $c$ components, then $\operatorname{Cov}(T)=\tau^2 L_w$, with $L_w$ its graph Laplacian. For fixed finite $D$, exactly $r-c$ independent block signs can be recovered with vanishing worst-case word error as $|\tau|\to\infty$, allowing arbitrary joint measurements.
+\end{thm}
+\begin{proof}
+Acting on $\psi_\tau$, a linear combination of generators gives its seed eigenvalue plus $\tau\partial_v(z^*Az)$. Each interblock term in this derivative is a sine with amplitude $2|A_{ij}||z_i||z_j|(v_a-v_b)$. Distinct unordered pairs are orthogonal under phase averaging. The mean of the square of a sine is $1/2$. The Dirichlet mixed moment now gives $\tau^2\sum_{a<b}w_{ab}(v_a-v_b)^2$.
+
+Write $D_x$ for the block signs. The encoded phase matrix is $D_xAD_x$, with at most a global seed sign. Two matrices agree exactly when the relative sign is constant on each component. This gives $2^{r-c}$ classes. Fix one reference per component. Distinct words then have overlap, up to a global phase,
+\[
+ \int e^{i\tau z^*Bz}|\psi_0(z)|^2\,d\sigma(z),
+\]
+where $B$ is a nonzero difference with zero diagonal. It is nonscalar. Diagonalizing $B$ under Haar measure gives a nonconstant linear functional of a uniform simplex point, hence an absolutely continuous law. Bounded reweighting preserves absolute continuity. The Riemann--Lebesgue lemma makes the overlap vanish. The finite Gram matrix tends to identity, so orthonormalizing the code by its inverse square root gives the asserted measurement.
+\end{proof}
+
+The commuting counters alone reveal none of the signs, since each sign operation is a phase rotation generated by these counters. Nor does covariance rank count independent choices for arbitrary alphabets. The uniform distribution on $00,01,10$ has covariance determinant $1/27$ but lacks $11$.
+
+For two coupled modes, an explicit multiplicity test takes the constant seed and $A_{12}=A_{21}=1$ with zero diagonal. Conditional on $x=|z_1|^2$, the Fourier probabilities of the two counts $(m,-m)$ are $J_m(2\tau\sqrt{x(1-x)})^2$ by the Jacobi--Anger expansion. Each fixed coefficient tends to zero for $0<x<1$ by oscillatory integration. Bounded convergence removes the conditioning. Every fixed finite interval of absolute counts loses all mass, even though the total charge remains zero.
+
+\section{Reading a graph while losing its history}
+Take $n=2^k$ sites, $T=3k$ rounds and $N=T\binom n2$ candidate links across all rounds. Each decision uses $k$ independent fair bits and opens exactly when all are one. Each of two disjoint tapes records every bit in $L$ odd copies through independent binary noise $u\in(0,1/2)$. A reversible implementation XORs the source into fresh biased cells and computes a majority while retaining differences from the first cell. The differences determine a string up to complementation, which the majority resolves. This construction consumes polarized cells. An open link enables a transfer in the next step, so agreement on all links is operationally testable.
+
+Let $\epsilon=\Pr\{\mathrm{Bin}(L,u)>L/2\}$, $a=(1-\epsilon)^2+\epsilon^2$,
+\[
+ d=\frac2n[1-(1-\epsilon)^k],\qquad r=\frac2n(1-a^k).
+\]
+Both estimates have the same marginal open probability $1/n$ as the truth. Joint openness of the truth and one estimate has probability $(1-\epsilon)^k/n$. For both estimates it has probability $a^k/n$. Thus $d$ is one reader's mismatch and $r$ the inter-reader disagreement.
+
+\begin{prop}[Exact and asymptotic recovery]
+The optimal probability of recovering all source bits from one tape is $(1-\epsilon)^{kN}$. The probability that both majority readers route correctly throughout is $(1-d-r/2)^N$. Put $I=-\frac12\log(4u(1-u))$ using natural logs. If $IL=c\log n+O(1)$ with fixed $c>0$, the graph success tends to one exactly for $c>1$, while history success tends to one exactly for $c>2$. Both tend to zero at their respective thresholds.
+\end{prop}
+\begin{proof}
+The conditional tape states are diagonal. Reading their common basis followed by randomization simulates every quantum measurement. The posterior factors and its largest atom is the string of majorities. This also equalizes conditional success across histories. For each binary edge, either both err or exactly one errs. The union error is $d+r/2$. Independence gives both products.
+
+Stirling's formula at the first wrong vote and geometric domination of subsequent ratios give
+\[
+ \epsilon\sim A_u L^{-1/2}e^{-IL},\qquad
+ A_u=\sqrt{2/\pi}\frac{\sqrt{u(1-u)}}{1-2u}.
+\]
+As $k\epsilon\to0$, $d\sim 2k\epsilon/n$ and $r\sim4k\epsilon/n$. The two cumulative errors scale as $n^{1-c}(\log n)^{3/2}$ and $n^{2-c}(\log n)^{3/2}$. A better single-tape graph decoder cannot move the first threshold. On an all-ones edge with a wrong majority, a word with one zero has strictly higher likelihood than the entire open hypothesis. Thus the optimal edge error is at least $d/2$, and the edge posteriors factor.
+\end{proof}
+
+\subsection{Transition windows}
+For $j=1,2$ take a subsequence of odd $L$ along which
+$IL-j\log n-\frac32\log\log n\to t$. Put
+\[
+ B_j=\frac{3 A_u}{2(\log 2)^2}\sqrt{I/j}.
+\]
+Then $kN\epsilon\sim B_j n^{2-j}e^{-t}$. The graph success at $j=1$ tends to $\exp(-4B_1e^{-t})$ and history success at $j=2$ to $\exp(-B_2e^{-t})$. These follow by expanding the logarithm of the exact products. Integer rounding can shift $t$. This refinement is for the specified circuit.
+
+\begin{center}\small
+\begin{tabular}{rrrr}\toprule
+Cells per bit & Whole history & One graph sequence & Both correct\\\midrule
+61 & $3.60\,10^{-127}$ & 0.867481 & 0.752523\\
+73 & $1.02\,10^{-8}$ & 0.991057 & 0.982194\\
+81 & 0.052913 & 0.998566 & 0.997134\\
+91 & 0.741817 & 0.999854 & 0.999708\\\bottomrule
+\end{tabular}\end{center}
+Here $n=4096$, $u=0.2$. The row at 73 uses $528\,957\,112\,320$ cells over two tapes. No large state vector is required to evaluate the probabilities. The graph task averages over histories. An adversary choosing only open edges would change the calculation.
+
+\subsection{Which other routing predicates separate the two tasks?}
+There is a quantitative extension of the comparison. Let $g_k$ be any Boolean predicate of a fair $k$-bit word, applied separately on each of $N$ disjoint blocks. Let $I_k=\sum_j\Pr\{g_k(X)\ne g_k(X\oplus e_j)\}$ be its total influence. For one reader's block mismatch $d_g$,
+\[
+ \epsilon(1-\epsilon)^{k-1} I_k\ \le\ d_g\ \le\ \epsilon I_k.
+\]
+The lower bound counts exactly one erroneous bit. For the upper bound expose independent errors one coordinate at a time. Before each flip the word is still fair, and a final disagreement requires at least one intermediate change of value. This proves both bounds without independence of the intermediate changes.
+
+For two such readers the per-block union error lies between $d_g$ and $2d_g$. For $k\epsilon\to0$, exact recovery of all predicate values by both circuits tends to one if and only if $N\epsilon I_k\to0$. History success tends to zero if and only if $Nk\epsilon\to\infty$. Thus along a sequence with $N\to\infty$ and freely tunable error there is a separation window precisely when $I_k/k\to0$. Necessity follows by division. For sufficiency choose $Nk\epsilon=\min\{\sqrt N,\sqrt{k/I_k}\}$, interpreting division by zero as infinity. The AND predicate has $I_k=2k/2^k$ and parity has $I_k=k$. This extension concerns the stated circuits. The optimal decoder converse above used the additional structure of AND.
+
+\section{Scope of the comparison}
+Product discrimination has a substantial prior literature [3]. Our distinction concerns a specific rare Boolean function of the source and two operationally independent readers [4]. Agreement can be trivial for very rare events. Here an always-closed strategy succeeds with probability $(1-1/n)^N\to0$. Changing the edge predicate to parity gives edge error $[1-(1-2\epsilon)^k]/2\sim k\epsilon$ and removes the separation.
+
+Access also differs from simulation cost. Foundations II--III compare an eight-interaction cell with a competitor installing one interaction per cell before the input. At target flip probability $0.4$, the reported asymptotic action thresholds are $0.15$ if the installation can be correlated with the output and $0.30$ if independence is required for each input. These depend on sector distances, the allowed controller and return of workspace. They are not capacity bounds for the sign code. Establishing all three tasks under a single autonomous dynamics remains open.
+
+The same numerical scale can have different meanings. In the sector-preserving simulation of Foundations II the zero-action memory cost is $D_2(\mathrm{Bern}(11/40)\Vert\mathrm{Bern}(1/8))\simeq0.116120$ initialized bits per cell. In the internal controller experiment the action is an integrated generator norm in units of $\hbar$. At the smaller action threshold the conditional information about the installation is at least $0.185149$ bits per cell in that model. Comparing these resources requires a common admissible protocol and a cost for the installation record.
+
+\note{Foundations I, pp. 5--8, II--IV, V--VI, especially VI pp. 10--13, VIII--IX, especially IX pp. 4--8. The integer example uses the project's multiplicity and conservation construction. Numerical checks appear in the accompanying source archive.}
+\refs
+\refitem{1}{L. Le Cam and G. L. Yang, \emph{Asymptotics in Statistics}, 2nd ed., Springer (2000).}
+\refitem{2}{W. Matthews, S. Wehner and A. Winter, Distinguishability of quantum states under restricted families of measurements with an application to quantum data hiding, \ar{0810.2327}.}
+\refitem{3}{T. Gupta, S. Murshid, V. Russo and S. Bandyopadhyay, Optimal discrimination of quantum sequences, \ar{2409.08705}.}
+\refitem{4}{A. Touil, B. Yan and W. H. Zurek, Consensus About Classical Reality in a Quantum Universe, \ar{2503.14791}.}
+\end{document}
