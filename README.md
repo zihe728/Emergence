@@ -2,7 +2,7 @@
 
 ## About
 
-This repository brings together four papers on mathematical tools for the study of strong emergence and a review that presents the broader research program. The repository includes the papers in PDF format and their available LaTeX source files.
+This repository brings together nine papers on mathematical tools for the study of strong emergence and a review that presents the broader research program. The repository includes the papers in PDF format and source-file folders for their LaTeX files.
 
 **Author:** HE HOUZHANG  
 **Version:** 1.0  
@@ -16,6 +16,11 @@ This repository brings together four papers on mathematical tools for the study 
 | Paper 2 | B Equilibrium Support | [Read PDF](B_Equilibrium_support.pdf) | [Browse source files](sources/B_Equilibrium_support/) |
 | Paper 3 | C Memory and Geometry | [Read PDF](C_Memory_and_geometry.pdf) | [Browse source files](sources/C_Memory_and_geometry/) |
 | Paper 4 | D Binary Measurements | [Read PDF](D_Binary_measurements.pdf) | [Browse source files](sources/D_Binary_measurements/) |
+| Paper 5 | E Collective Records | [Read PDF](E_Collective_records.pdf) | [Browse source files](sources/E_Collective_records/) |
+| Paper 6 | F Predictive Geometry | [Read PDF](F_Predictive_geometry.pdf) | [Browse source files](sources/F_Predictive_geometry/) |
+| Paper 7 | G Four Readings | [Read PDF](G_Four_readings.pdf) | [Browse source files](sources/G_Four_readings/) |
+| Paper 8 | H Reversible Exchange | [Read PDF](H_Reversible_exchange.pdf) | [Browse source files](sources/H_Reversible_exchange/) |
+| Paper 9 | I Boundary and Gravity | [Read PDF](I_Boundary_and_gravity.pdf) | [Browse source files](sources/I_Boundary_and_gravity/) |
 | Review | Research Overview | [Read PDF](Research_overview.pdf) | [Browse source files](sources/Research_overview/) |
 
 ## How to cite
