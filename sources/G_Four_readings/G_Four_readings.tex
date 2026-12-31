@@ -1,0 +1,140 @@
+\input{format}
+\begin{document}
+\paper{G}{Four readings}{Four-label comparisons, the sign of a response and null arrival coordinates}{We consider a family of finite transition matrices preserving uniform marginals under every simultaneous relabeling. A precision test on independent copies of two joined comparisons forces a common contrast sign, symmetry and commutation. Positive setting information beyond equality then requires four labels. We determine the sharp information bound as a function of repeat probability. The optimum without a one-link precision test is negative definite in the chosen response convention. A reconstruction criterion instead selects one negative and three positive directions. A collision rule realizes the inverse metric of four arrival coordinates. Under additional field assumptions we construct a time-dependent Maxwell correspondence.}
+
+\section{What is conserved by a comparison?}
+Let $R$ be a finite setting independent of a uniform input $X$ on $q\ge2$ labels. For each setting use a doubly stochastic kernel $K$ to produce $Y$. Either endpoint is uniform for every setting. Write $U=\bb\bb^\top/q$, $\Pi=I-U$, $A_K=K-U$, and $E=\bb_{\{X=Y\}}$. Quantify information beyond equality by
+\[
+ G=I(R;X,Y\mid E),\quad p=\Pr(E=1),\qquad Q(h)=-\EE[h_Xh_Y].
+\]
+The sign in $Q$ is conventional. This cross moment need not be a positive Fisher metric. If $\mathcal T$ averages a pair law over simultaneous permutations and $\mathcal A(P)=D_2(P\Vert\mathcal TP)$, the two orbits are equality and inequality. Expansion of the two conditional entropies gives
+\[
+ G=\sum_r\Pr(r)\mathcal A(P_r)-\mathcal A(\bar P).
+\]
+Here $\bar P$ is the pooled law. This identifies what is lost by averaging distinguishable settings [1].
+
+Require the family to contain all simultaneous relabelings, without requiring a symmetric prior. For every ordered pair $K,L$, join the links and discard the intermediate symbol. Take $n$ independent copies with the same ordered pair. Require for every real function $f$ of the input or output tuple that the variance of their difference be no larger than under independent endpoints. Equivalently,
+\[
+ \operatorname{sym}((KL)^{\otimes n})\succeq0,\qquad n\ge1. \tag{1}
+\]
+Indeed centered functions test nonnegative covariance and constants contribute a nonnegative square. We test every allowed pair, including repetitions and settings of zero prior. This is a substantive composition assumption.
+
+\section{The exceptional alphabet}
+\begin{thm}[Classification]
+Under (1), positive $G$ implies $q=4$. Every kernel is symmetric and the kernels commute. On the zero-sum space they all have the same weak sign, negative for $p<1/q$ and positive for $p>1/q$. Equality forces zero gain.
+\end{thm}
+\begin{proof}
+Set $T=KL$. Apply the real tests to real and imaginary parts of $z^{\otimes n}$ for arbitrary complex $z$. Then $\Re[(z^*Tz)^n]\ge0$ for all $n$. Every nonzero number with nonzero principal argument has a power in the open left half-plane. Polarization gives $T=T^\top\succeq0$. This use of tensor powers excludes a hidden phase [2].
+
+Average $L$ first over the prior and then over relabelings. Its mean is $U+c\Pi$ with $c=(qp-1)/(q-1)$ by the trace. Thus $cA_K$ is symmetric positive semidefinite on contrasts. For $c\ne0$ this proves symmetry and the common sign, and symmetry of $KL$ gives commutation.
+
+If $c=0$, the positive products on contrasts have average zero. For a used $K$, $A=A_K$ therefore obeys $A^2=0$ and $ASAS=0$ for every transposition $S=I-dd^\top$, $d=e_i-e_j$. Expanding the trace yields $(d^\top A d)^2=0$. For $H=\operatorname{sym}A$ this gives $2H_{ij}=H_{ii}+H_{jj}$. Projecting on both sides by $\Pi$ gives $H=0$. A skew matrix with square zero vanishes. All used settings are $U$.
+
+On contrasts the commuting symmetric family has $m\le q-1$ simultaneous eigenspaces after combining identical eigenvalue lists. Permutations act on these spaces. The kernel of $S_q\to S_m$ is nontrivial by counting and centralizes every allowed matrix. For $q\ge3$ a nonidentity kernel element moves an unordered pair. Multiply that pair's transposition by its conjugate under the element. Normality puts the resulting three-cycle or double transposition in the kernel. Conjugation gives all elements of the same type. For $q\ge5$, multiplying $(12)(34)$ by $(12)(35)$ gives a three-cycle. The three-cycles act transitively on labels and unordered pairs also for $q=3$. Symmetry then leaves one diagonal and one off-diagonal value. For $q=2$ this holds directly. Equality exhausts the setting information in each such case.
+
+In the remaining case $q=4$, the double transpositions give a transitive Klein group whose three orbits on edges are opposite pairs. Its commutant here consists of
+\[
+ K=uI+\sum_{i=1}^3 a_i M_i,\qquad u,a_i\ge0,\quad u+\sum a_i=1,
+\]
+where $M_i$ are the permutations $(12)(34),(13)(24),(14)(23)$. They commute and preserve the three orthogonal contrast lines of the pair partitions. This completes the classification.
+\end{proof}
+
+For symmetric kernels the difference between the return probabilities of $KKLL$ and $KLKL$ is $\|KL-LK\|_F^2/(2q)$ by expansion. Equality of these returns provides a weaker alternative if symmetry is imposed separately. Without the common sign, the three equally weighted $M_i$ give $G=\log_2 3$, the maximum since an unequal pair tells only its matching beyond the uniform input.
+
+The one-link test alone is insufficient. For even $q$ choose a uniformly random balanced cut and send each input uniformly across the cut. Each contrast operator is a negative rank-one projection. The gain is $\log_2(2(q-1)/q)$. At $q=6$ it exceeds the four-label negative-sign optimum below. Cuts differing by a transposition have normalized inner product $1-4/q$, so their projections need not commute.
+
+\subsection{A failure first detectable on three copies}
+It would change the classification to stop (1) after two copies. Take the three conjugates of
+\[
+ K=\tfrac18\begin{pmatrix}0&5&3\\5&0&3\\3&3&2\end{pmatrix}
+\]
+with equal prior. They preserve uniform marginals, supply positive gain through the off-diagonal pattern, and have contrast eigenvalues $-1/8,-5/8$. Put $L$ equal to $K$ conjugated by $(23)$. Up to relabeling every distinct ordered pair is represented by $(K,L)$. In the contrast basis $v=(2,-1,-1)^\top$, $u=(0,1,-1)^\top$, with columns $Z=(v,u)$,
+\[
+ 64Z^\top KLZ=\begin{pmatrix}78&12\\-12&2\end{pmatrix}.
+\]
+Rescaling this form by diagonal congruence gives $I+aJ$ with $a=12/\sqrt{156}<1$ and $J$ the planar skew rotation through a right angle. Its tensor square has symmetric part $I+a^2J\otimes J$, positive definite. Mixed blocks with the constant direction also pass. Identical pairs have positive squares. But $f=v\otimes u\otimes u+u\otimes v\otimes u+u\otimes u\otimes v$ satisfies
+\[
+ f^\top(KL)^{\otimes3}f/\|f\|^2=-11/64^3 .
+\]
+Thus a finite experimental search over small numbers of copies can miss a violation even with exact real arithmetic.
+
+\subsection{An independent four-label experiment}
+A separate noisy matching test singles out one mark. On the remaining $m$ labels require a nonsymmetric doubly stochastic matrix $B$ whose entire relabeling orbit is contained in $\{B,B^\top\}$. No such matrix exists for $m\le2$. Three-cycles must fix each of the two matrices since their order divides three. For $m\ge4$ even permutations are transitive on ordered distinct pairs, as parity can be corrected on two unused labels. All off-diagonal entries would agree. This leaves $m=3$, realized by $(2I+P)/3$ for a three-cycle $P$. Including the mark gives four labels. This test uses neither (1) nor the directed wave equation.
+
+The integer realization has three slots for each of the three unmarked inputs. Under the three sampling criteria of Note XV the cyclic table and its transpose score $2/3$, with all others at most $3/5$. Normalized probabilities alone cannot determine a slot count. Under the stronger consistency hypotheses in Note XIII, repeated matching in every context selects a ball of normalized probabilities. The positive cone of two-dimensional Hermitian matrices has the familiar identity $\det(tI+\mathbf x\cdot\boldsymbol\sigma)=t^2-\|\mathbf x\|^2$ for Pauli matrices. Positivity means $t\ge\|\mathbf x\|$. This is a cone of state weights. It neither assigns a clock nor establishes propagation. The signed tallies of Note XVI instead use a volume test on intermediate configurations. Agreement of forms at the symmetric point below is a local algebraic match.
+
+\section{An exact frontier and a sign ambiguity}
+On the three contrast lines put $P_i=(I+M_i)/2-U$. The eigenvalues of $A_K$ are $d_i=2(u+a_i)-1$ with sum $4u-1$. Write $K_i^\pm=U\pm P_i$. The positive choice keeps both readings within a pair, allowing a repeat. The negative choice crosses to the other pair.
+
+\begin{thm}[Setting information in bits]
+For four labels under (1), the sharp bound is
+\[
+ G_{\max}(p)=\begin{cases}
+ (1-4p)\log_2(3/2)&0\le p\le1/4,\\
+ (2p-1/2)\log_2 3&1/4\le p\le1/2,\\
+ (1-p)\log_2 3&1/2\le p\le1 .
+ \end{cases}
+\]
+At a maximizer with $p<1$ the pooled unequal pairs are uniform.
+\end{thm}
+\begin{proof}
+For a negative kernel use weights $-d_i$ on $K_i^-$ and $4u$ on $U$. For positive kernels with $u\le1/2$ use $d_i$ on $K_i^+$ and $2-4u$ on $U$. For $u\ge1/2$ use $2a_i$ on $K_i^+$ and $2u-1$ on $I$. These convex decompositions follow by matching the contrast eigenvalues.
+
+With $b_i=a_i/(1-u)$ define $J(K)=(1-u)(\log_2 3-H_2(b))$ and $J(I)=0$. The subscript denotes base two. This function is convex by the perspective of negative entropy. The input is uniform conditional on the relation, so $G=\EE J(K)-J(\bar K)$. Both $U,I$ give zero, while $K_i^-,K_i^+$ give respectively $\log_2(3/2)$ and $\tfrac12\log_2 3$. Convexity and the decompositions give the three pieces. The last two together form a concave function on the positive branch. The branches cannot mix under (1) with positive gain. For attainment take the displayed weights at $u=p$ with equal total use of the three signed rules, treating each component as a setting. Then $J(\bar K)=0$, which is necessary for equality.
+\end{proof}
+
+With $\mu$ the arithmetic mean of $h$ and $V=\frac14\sum(h_i-\mu)^2$, the maximizing response is
+\[
+ Q(h)=-\mu^2-\frac{4p-1}{3}V.
+\]
+The unrestricted optimum $p=1/2$ is negative definite. Requiring the average of the two readings to have variance no larger than for independent samples at every setting enforces $A_K\preceq0$ on contrasts. Now $p=0$ maximizes $G$ and gives the opposite sign on the three contrasts. Even products alone miss this choice since $U$ annihilates centered terms and the two signed families give identical products of any even length for the same setting list.
+
+\subsection{A sharp boundary with unchanged marginals}
+For a symmetric zero-diagonal kernel on four labels with uniform marginals, row sums force opposite entries equal. For matching weights $b_i$ the contrast eigenvalues are $2b_i-1$. With all $b_i>0$ the response has inertia $(-,+,+,+)$ exactly when $\max b_i<1/2$, is singular at equality, and has two negative directions above it. Thus $(1/3,1/3,1/3)$ and $(3/5,1/5,1/5)$ have identical one-site laws and different inertia. The minimum total variation to singularity from the first law is $1/6$, attained at $(1/2,1/4,1/4)$.
+
+\subsection{A gain certificate against degeneracy}
+For strictly negative or weakly negative contrast operators, consider a pooled zero eigenvalue in contrast direction $i$. Every used kernel must also vanish there. With $d_i=0$ the negative decomposition uses only $U$ and the other two crossing rules. Outside equality the matching law for $U$ is uniform, while the two remaining rules are uniform on two-element subsets. For any such conditional law $b$, its divergence in bits from the reference law $(1/2,1/4,1/4)$, listing $i$ first, is at most $1/2$. This follows by convexity since both two-element laws give $1/2$ and the uniform law gives less. Conditional mutual information on unequal draws is at most this average divergence. Consequently $G>1/2$ ensures strict positivity of all three contrast responses. Equality is attained with the two remaining rules equally likely. With the commutative family but no single-link sign restriction, the weaker sufficient threshold $G>1.5$ follows from the pooled matching entropy when a contrast becomes nonpositive in the response. Indeed then $p+a_i\ge1/2$, and $(1-p)H_2(b)$ is at most $1.5$ by maximizing the other two weights equally and then maximizing over $p$. For $p<1/4$ the largest value occurs at $a_i=1/2-p$ and equals $(1-p)h_2(1/[2(1-p)])+1/2$, at most $1.5$, where $h_2$ is binary entropy. For larger $p$, $(1-p)\log_2 3$ suffices.
+
+\section{Recovering differences changes the optimum}
+Draw $m$ comparisons independently from a pooled matching law, with repeat probability $p$. Stack the rows $e_X-e_Y$ in $D$. Their rank is four minus the number of connected components. Given $k\ge1$ unequal draws, put $S_k=\sum b_i^k$ for conditional matching weights. Then
+\[
+ \Pr(\operatorname{rank}D<2\mid k)=2^{1-k}S_k,\qquad
+ \Pr(\operatorname{rank}D<3\mid k)=4\,2^{-k}+(1-2^{2-k})S_k.
+\]
+The first event uses just one edge. For the second, disconnection means isolation of a vertex or containment in one matching. Inclusion--exclusion for isolation gives $4\,2^{-k}-2^{1-k}S_k$. Add containment probability $S_k$ and subtract the single-edge overlap. At $k=1,2$ disconnection is certain. For $k\ge3$ strict convexity minimizes $S_k$ at the uniform law. Replacing repeats by fresh edges cannot reduce rank. Thus the uniform unequal law maximizes every rank tail. For three attempts its full-rank probability is $4/9$, or $(4/9)(1-p)^3$ when only the repeat rate changes.
+
+For a fixed unknown contrast $\|h\|\le1$ observe $(D,Dh)$ and use squared error. A uniform sphere prior lower-bounds minimax risk by $\EE(3-\operatorname{rank}D)/3$. Reflection shows the posterior mean is the row-space projection and isotropy gives the trace formula. For any permutation-invariant design the expected missing-space projector is scalar on contrasts, so projection attains the bound. Hence the uniform unequal design uniquely minimizes risk in this class of matching mixtures for $m\ge2$, by the strict rank-two comparison. For $m=3$ the risks at $p=0,1/2$ with uniform conditional weights are $7/36,157/288$. Graph design is an established subject [3]. The contrast here is between two objectives on the same set of experiments.
+
+\section{From a pair law to arrival coordinates}
+Let $x_i>0$, $\sum x_i=1$. Propose two labels independently with law $w$. On collision at $i$, keep the first and redraw the second from $x$ excluding $i$. The ordered law for $i\ne j$ is $P_{ij}=w_iw_j+w_i^2x_j/(1-x_i)$. Symmetry forces $w_i=\sqrt{x_i(1-x_i)}/Z$ with $Z$ the normalizing sum. Define the calibrated contravariant response by $H_{ij}=-P_{ij}/(w_iw_j)$ including zero diagonal. This calibration is an input. Writing $t_i=\sqrt{x_i/(1-x_i)}$ gives $H_{ij}=-1-t_it_j$ off diagonal. Thus $L_{ij}=-1-H_{ij}$ there must factor, and $t_i^2=L_{ij}L_{ik}/L_{jk}$ for distinct indices. Inconsistent ratios falsify this rule.
+
+On the spherical orthant of radius $R$ write $y_i=\sqrt{x_i}$ and take metric $-dT^2+R^2dy\cdot dy$. The nearest point on face $i$ is the normalized projection, so first arrival in length units is
+\[
+ r_i=T+R\arcsin y_i.
+\]
+The inverse solves $\sum_i\sin^2((r_i-T)/R)=1$ on angles in $(0,\pi/2)$, a strictly decreasing equation in $T$. The covector products are $-1+(\delta_{ij}-y_iy_j)/\sqrt{(1-x_i)(1-x_j)}$, exactly $H_{ij}$. All four covectors are null. On a displacement $u_i=dr_i$,
+\[
+ dT=w^\top u,\qquad ds^2=-(w^\top u)^2+\sum_i(1-x_i)(u_i-w^\top u)^2.
+\]
+At balance the metric is $(3I-\bb\bb^\top)/4$ with inverse $4(I-\bb\bb^\top)/3$. The mean measures time and the differences measure space. No individual label is time. Arrival coordinates are related to emission coordinates [4]. This computation identifies two forms given a wave geometry, a retry protocol and a calibration. It does not identify four microscopic states with four physical dimensions.
+
+\section{A conditional Maxwell correspondence}
+Extend the spatial domain to the full real projective three-space by retaining relative signs of $y$, a new assumption. Choose the oriented invariant frame $X_i$ from multiplication of unit quaternions by the imaginary units divided by $R$. It descends through the antipodal quotient and obeys $[X_i,X_j]=(2/R)\epsilon_{ijk}X_k$. For a triple put $(K\psi)_i=\epsilon_{ijk}X_j\psi_k$. The exterior derivative of the dual coframe gives geometric curl $C=K-2I/R$ [5]. Let $D=C+I/R$.
+
+On $\sum X_i\psi_i=0$, contraction of the alternating tensors gives $(K^2\psi)_i=\sum_j X_j X_i\psi_j-\Delta_g\psi_i$. Commuting derivatives gives $2K\psi/R$ for the first term. Therefore $D^2=-\Delta_g+I/R^2$ componentwise. The transverse space is preserved by $D$. On the compact manifold, symmetric curl on transverse fields can be diagonalized in each invariant even harmonic degree $n$ and $D^2=(n+1)^2/R^2$. In particular $D$ has bounded inverse there.
+
+For transverse initial position and velocity assume the tuned equation $\ddot\psi=-D^2\psi$. Then
+\[
+ \mathcal F=e^{iT/R}(D\psi+i\dot\psi),\qquad
+ i\partial_T\mathcal F=C\mathcal F,\qquad \operatorname{div}\mathcal F=0.
+\]
+These are the source-free Maxwell equations for $\mathcal F=E+iB$ on the static product. At $T=0$ the inverse data are $(D^{-1}E,B)$. The norm squared is $\|D\psi\|^2+\|\dot\psi\|^2$, so the correspondence extends to finite energy. It depends on time. At $\pi R$ all even-degree wave data change sign whereas the Maxwell data recur. This excludes an invertible time-independent linear intertwiner. Sources, matter clocks, the relative signs, transversality and the tuned mass term all need separate physical mechanisms.
+
+\note{Notes XIII--XVII, Foundations XI--XX, especially XIII pp. 4--10, XIV pp. 2--5, XV pp. 3--6, XVII pp. 5--6, XVIII pp. 2--5 and XIX pp. 2--4.}
+\refs
+\refitem{1}{F. Rosas et al., An operational information decomposition via synergistic disclosure, \ar{2001.10387}.}
+\refitem{2}{D. Wang et al., On the phases of a complex matrix, \ar{1904.07211}.}
+\refitem{3}{F. R\"ottger, T. Kahle and R. Schwabe, Optimal designs for discrete choice models via graph Laplacians, \ar{2208.08926}.}
+\refitem{4}{B. Coll and J. M. Pozo, Relativistic positioning systems. The emission coordinates, \ar{gr-qc/0606044}.}
+\refitem{5}{C. B\"ar, The curl operator on odd-dimensional manifolds, \ar{1702.02044}.}
+\end{document}
