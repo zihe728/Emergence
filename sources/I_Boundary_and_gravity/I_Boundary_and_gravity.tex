@@ -1,0 +1,185 @@
+\input{format}
+\begin{document}
+\paper{I}{Boundary response and gravity}{Boundary recovery and a local obstruction to scalar reconstruction of geometry}{On a layered four-symbol graph, one parity snapshot leaves an extensive interior ambiguity. Exact coefficients of repeated pair responses nevertheless determine every positive edge weight. We give a constructive inversion and a lower-dimensional equilibrium model. A calibrated quadratic probe of its smooth limit supplies time-symmetric Einstein--scalar initial data. We then show that no regular choice of nearby slices preserves a prescribed flat metric after rescaling by the scalar for a family of harmonic cubic profiles. The obstruction uses intrinsic curvature at second order and allows arbitrary lapse and spatial relabeling. It tests a proposed reconstruction against nonlinear evolution.}
+
+\section{A boundary snapshot and a response experiment}
+For $m\ge1$ write $V_j=\{a\in\Z_{\ge0}^4:\sum a_i=j\}$. Use the bipartite graph $G_m$ on $A=V_m$ and $B=V_{m-1}$ with edges $(b,b+e_i)$ of weight $w_{b,i}>0$. Each zero coordinate at an $A$ vertex gives a distinct port. A unit transfer between counts uses two edges, so the graph is connected. Assign bits to edges and ports and require even parity at each vertex. For the first experiment, take the uniform law on valid markings. Write $X$ for the interior and $D$ for the ports.
+
+Every even port pattern extends by pairing odd vertices along paths. For fixed ports the completions form a translate of the binary cycle space. With $N=m+2$ and $M=4\binom{m+2}{3}$ this gives in bits
+\[
+ H(D)=2N(N-1)-1,\qquad H(X\mid D)=M-|A|-|B|+1.
+\]
+At $m=6$ these are $111$ and $85$. If removing a set $S$ of edges leaves $k$ components touching ports, then $I(X_S;D)=k-1$. Indeed the observed bits determine one port parity per such component. Their sum was already fixed, and the path argument within components proves sufficiency. Translation makes conditional multiplicities equal. A snapshot alone cannot choose between different probabilistic or quantum completions of the unseen bits.
+
+In the second experiment weight each occupied interior edge by $zw_e$ and leave port weights one. For distinct port sites $x,y$, compare the pattern with exactly one designated occupied port at each to the all-zero pattern. Their probability ratio is
+\[
+ C_{xy}(z)=Z_{\{x,y\}}/Z_\emptyset,\qquad
+ Z_R=\sum_{\partial J=R}z^{|J|}\prod_{e\in J}w_e .
+\]
+Here $J$ is an interior edge set and $\partial J$ its odd vertices. Other ports are fixed to zero. This is the zero-field Ising high-temperature expansion when $zw_e=\tanh J_e$ [1]. It follows by expanding the product of $1+zw_e\sigma_u\sigma_v$ and summing spins, with an insertion of $\sigma_x\sigma_y$ in the numerator. Interior tuning and repeated boundary data are extra operations. Coefficients are taken at $z=0$ where the denominator equals one.
+
+\section{Inverting the response}
+\begin{thm}[Finite depth]
+On the known labeled graph, coefficients through degree $4m-2$ of the following ratios determine every positive weight. Write $A_s,B_s$ for layers with fourth coordinate $s$. Use all pairs on $A_0$. In each $A_s$, $s\ge1$, also pair each corner $a$ having at most one nonzero coordinate among the first three with $P(a)=a+s(e_1-e_4)$.
+\end{thm}
+\begin{proof}
+The first nonzero coefficient of a ratio sums products along shortest paths. For $b\in B_0$, $a_i=b+e_i$ with $i\le3$, one has $L_{ij}=[z^2]C_{a_i a_j}=w_{b,i}w_{b,j}$ by uniqueness of the common parent. Hence $w_{b,i}=\sqrt{L_{ij}L_{ik}/L_{jk}}$ for distinct $i,j,k\le3$.
+
+Suppose all horizontal edges through depth $s-1$ and earlier vertical edges are known. Cut at $T=B_{s-1}$, indexing a cut vertex by its child $a\in A_s$ across an unknown vertical weight $v_a$. The known exterior $O$ and remaining interior $I$ share only $T$. For a face pair $R$ or the empty set, let $V_R(S)$ be the exterior polynomial with odd set $R\cup S$ for even $S\subseteq T$. Put $U(S)=Z^I_S/Z^I_\emptyset$ and $V_0=V_\emptyset$. Matching parities at the cut gives
+\[
+ D_R=C_R-\frac{V_R(\emptyset)}{V_0(\emptyset)}
+ =\frac{\sum_{S\ne\emptyset}L_{RS}U(S)}
+ {V_0(\emptyset)\sum_S V_0(S)U(S)},\quad
+ L_{RS}=V_R(S)V_0(\emptyset)-V_R(\emptyset)V_0(S).
+\]
+Each active terminal uses its vertical edge and one more incidence at its distinct child. No two children are adjacent. Thus $U(S)=O(z^{2|S|})$. The denominator is $1+O(z^6)$ since the bipartite graph has no four-cycle and a nonempty exterior pair costs at least two edges.
+
+Set $d=2s-1$, the minimal face-to-cut distance. In each product defining $L_{RS}$ consider the symmetric difference of the two edge sets. If it connects the face endpoints, choose a deterministic path between them in the difference and exchange memberships along it. This pairs terms of opposite signs with the same weight. Otherwise each face endpoint belongs to a distinct component reaching a terminal by parity. This costs at least $2d$ edges. At equality for a cut pair the only contributions are two vertex-disjoint shortest paths, each of length $d$. They occur once in the positive product. A negative term at that order would need a path joining the face pair.
+
+For the row $\{P(a),P(a')\}$ a shortest descent to $T$ makes $s$ subtractions from the first three coordinates and $s-1$ additions of symbol four. The destination indexed by $\tilde a$ has $\tilde a_1\ge a_1$, with equality only when all subtractions use symbol one and $\tilde a=a$. Order pairs by decreasing sum of first coordinates. The pair matrix $L_{2d}=[z^{2d}]L$ on these rows is triangular with positive diagonal. The two forced paths are disjoint because corresponding vertices differ by the same nonzero translation at each depth.
+
+Write $u_j$ for the degree-$j$ coefficients of $U$ on pairs and use the same coefficient convention for matrices and vectors. Bipartiteness and the valuation for $|S|\ge4$ give
+\[
+ D_{2d+4}=L_{2d}u_4,\qquad
+ D_{2d+6}=L_{2d}u_6+L_{2d+2}u_4.
+\]
+These solve successively for the unknown coefficients when needed. For $a_i=b+e_i$ with $b\in B_s$ and $i\le3$,
+$u_4(a_i,a_j)=(v_{a_i}w_{b,i})(v_{a_j}w_{b,j})$.
+The same positive three-product formula recovers each combined factor.
+
+For a noncorner $a$ choose distinct positive coordinates $i,j\le3$ and set $x=a+e_i-e_j$, $y=a-e_i+e_j$. The two transfers from $x$ to $y$ must both transfer $i$ to $j$. The unique shortest interior route passes through $a$. Thus
+\[
+ v_a^2=u_4(x,a)u_4(a,y)/u_6(x,y).
+\]
+The numerator counts the middle vertical weight twice. For a corner, the path contributing at degree $2s$ between $P(a)$ and $a$ is unique and its only unknown weight is $v_a$. This includes the apex. Division now recovers the horizontal weights.
+
+Noncorners require $s\le m-2$, hence $2d+6\le4m-4$. The last horizontal layer needs $2d+4=4m-2$. The apex needs $2m$, which suffices also for $m=1$ with the base calculation.
+\end{proof}
+
+For $m=6$ the theorem identifies $224$ parameters through degree $22$. This is an exact inverse result, with no uniform conditioning guarantee. Removing a degree-two site from the admissible sources while fixing its ports to zero makes its two incident weights observable only through their product. Furthermore an autonomous boundary dynamics would require $B(x)=B(y)\Rightarrow B(Ux)=B(Uy)$ for the proposed readout and microscopic update. The inverse theorem supplies neither this closure nor an operational reconstruction of every interior observation [2].
+
+\subsection{What the first hidden site can falsify}
+At $m=5$ there are 35 parents, with a single strictly interior one, $b_*=(1,1,1,1)$. Suppose all 34 boundary stars have common individual edge weight $1/4$. The equilibrium law below extends this value constantly. A defect changing just the central star to $1/2$ leaves all boundary-star calibrations unchanged. Choose $x=(3,1,1,0)$ and $y=(1,3,1,0)$. The shortest path length is four, and both endpoints have distance three to $b_*$. Each of the two routes to that parent is forced, since its two subtractions must use the same symbol and its one addition must use symbol four. Hence exactly one six-edge path through the changed star contributes. The denominator has no correction below degree six, so
+\[
+ [z^6](C_{xy}^{\rm defect}-C_{xy}^{\rm eq})
+ =(1/4)^4\big[(1/2)^2-(1/4)^2\big]=3/4096 .
+\]
+This is a prediction for an observation excluded from the initial calibration. The small signal also illustrates the cost of inference at small $z$.
+
+\section{A restricted equilibrium and its ruler}
+Assume all four weights at parent $b$ equal $p_b=\sin^2\theta_b$ with $0<\theta_b<\pi/2$. The order-two response of two children sharing a zero coordinate at a boundary parent fixes $p_b^2$. With these boundary angles fixed, minimize on $B$ the squared Hellinger energy
+\[
+ \sum_{b\sim c}[1-\cos(\theta_b-\theta_c)]
+\]
+over pairs differing by one transfer. Clipping to the boundary range cannot increase it. The Hessian is the sum of $\cos(\theta_b-\theta_c)(v_b-v_c)^2$ over edges, strictly positive for a nonzero zero-boundary variation. This gives existence and uniqueness on a connected finite graph with nonempty boundary. For $m\ge2$ the interior equation is $\sum_{c\sim b}\sin(\theta_c-\theta_b)=0$. For $m=1$ a single parent is determined directly.
+
+Let $d_1,d_2,d_3$ be coordinate vectors in three dimensions, $d_4=0$. At mesh $\epsilon$ the six transfer directions have outer products summing to $4I-\bb\bb^\top=h_0^{-1}$ where $h_0=(I+\bb\bb^\top)/4$. Pairing opposite steps in the sine equation gives $\Delta_0\theta=0$ under a smooth consistent limit, for example convergence of interpolants in $C^2$ on interior compact sets. No boundary regularity theorem is presumed.
+
+To measure length, give the children scalar test values $f_i$ and minimize $\sum_i g_i(f_i-q)^2$ over the common parent value $q$. The weighted mean eliminates $q$. For smooth sampled fields, dividing a single star's energy by the squared mesh gives in the limit $\nabla f^\top Q\nabla f$ with
+\[
+ Q=\operatorname{diag}(g_1,g_2,g_3)-vv^\top/\sum_{i=1}^4g_i,\qquad v=(g_1,g_2,g_3)^\top.
+\]
+If this is a pure metric scalar energy, $Q=\sqrt{\det h}\,h^{-1}$, whence $h=(\det Q)Q^{-1}$ in three dimensions. For $g_i=p$ it gives $h=p^2h_0$. A material coefficient on flat space can reproduce the same response. Independent probes must justify the metric interpretation.
+
+\subsection{The initial constraint}
+Use signature $(-,+,+,+)$ and the Einstein--massless-scalar equations with zero cosmological constant, in the normalization
+\[
+ \operatorname{Ric}(g)=8\,d\theta\otimes d\theta,\qquad \Box_g\theta=0,
+ \qquad \varphi=\theta/\sqrt{\pi G}.
+\]
+These equations are a compatibility test [3]. At vanishing extrinsic curvature and normal scalar derivative the momentum constraint vanishes, and the scalar constraint reads $R(h)=8|D\theta|_h^2$. In flat coordinates $h_0=\delta$, $h=F(\theta)^4\delta$ has curvature $-8F^{-5}\Delta F$. Thus $F''+F=0$ suffices for every harmonic profile, and is necessary by affine tests. The endpoint calibration $F(0)=0,F(\pi/2)=1$ selects $\sin\theta$. In that case the exact residual is
+\[
+ R(h)-8|D\theta|_h^2=-8\cos\theta\,\sin^{-5}\theta\,\Delta_0\theta .
+\]
+The statistical and curvature tests therefore agree on the initial slice, given the calibration.
+
+\section{A local obstruction valid for arbitrary slicing}
+\begin{thm}[Cubic data]
+Let $F>0$ solve $F''+F=0$ on an interval. On a ball around the origin let the initial scalar be flat-harmonic with
+$\theta=\theta_*+\lambda xyz+O(|X|^4)$, $X=(x,y,z)^\top$, $\lambda\ne0$. Take the time-symmetric data above. In any smooth local development, no smooth regular spacelike foliation containing this initial patch keeps $F(\theta)^{-4}h$ intrinsically flat on all nearby leaves.
+\end{thm}
+\begin{proof}
+Put $\tilde g=F^{-4}g$, $\omega=2\log F$, $c=F'/F$. Then $c'=-(1+c^2)$. The four-dimensional conformal wave identity gives $\widetilde\Box\theta=-4c\,|d\theta|_{\tilde g}^2$. In the Ricci formula
+\[
+ \operatorname{Ric}(g)=\widetilde{\operatorname{Ric}}-2\widetilde\nabla^2\omega
+ +2d\omega\otimes d\omega
+ -\tilde g(\widetilde\Box\omega+2|d\omega|_{\tilde g}^2)
+\]
+substitute these identities and the assumed nonlinear field equations. Choose Gaussian normal coordinates only for the reference metric $\tilde g=-dt^2+k(t)$. Initially $k=\delta$, $\dot k=0$, and the spatial spacetime Ricci components equal $\ddot k/2$. Writing $H=D^2\theta$, $p=D\theta$, $U=p^\top p$ gives
+\[
+ \ddot k=8cH+8(1-3c^2)pp^\top-4(1+c^2)U I.
+\]
+An arbitrary nearby leaf is a graph $t=T(s,X)=sf(X)+O(s^2)$, normalized by $f(0)=1$ after rescaling the leaf parameter. Its induced metric $k(T)-d_XT\otimes d_XT$ has second derivative
+\[
+ B=f^2\ddot k-2ww^\top,\qquad w=Df .
+\]
+Spatial relabeling cannot affect flatness. The tilt term is essential. The first variation vanishes, so the derivative of intrinsic curvature at the flat metric applied to $B$ must be zero. This is a necessary condition on the exact family of slices.
+
+\subsection*{A planar curvature calculation}
+On any orthonormal plane with coordinates 1 and 2 set
+\[
+ \mathcal C(B)=\partial_{12}B_{12}-
+ (\partial_{22}B_{11}+\partial_{11}B_{22})/2.
+\]
+Use $\det_\Pi$ for the restricted determinant and $[A,B]_\Pi$ for its polarization without the factor $1/2$. Product differentiation gives
+$\mathcal C(aD^2b)=-[D^2a,D^2b]_\Pi/2$ and
+$\mathcal C(Da\,Da^\top)=\det_\Pi D^2a$.
+
+Write $P=\theta-\theta_*$, $b=c(\theta_*)$, $k_0=1+b^2$, $J=D^2 f$, $M=J+4bfH$. In this proof $O_j$ denotes smooth terms vanishing through order $j-1$ in space. Since $P=O_3$, $c=b-k_0P+O_6$ and $f(0)=1$,
+\[
+ B=8bf^2H-8k_0PH+8(1-3b^2)pp^\top-4k_0 U I-2ww^\top+O_5.
+\]
+The planar identities and $D^2(f^2)=2fJ+2ww^\top$ complete the determinant to give
+\[
+ 0=-2\det_\Pi M-8b[ww^\top,H]_\Pi+
+ 16k_0\det_\Pi H+2k_0\Delta_\Pi U+O_3.
+\]
+In particular the $32b^2 f^2\det_\Pi H$ from completing the square permits replacing $f^2$ by one at this order.
+
+\subsection*{A sign test in three dimensions}
+Let $\mathcal L(A,B)=\cof(A+B)-\cof A-\cof B$ and $D_0=\operatorname{diag}(x^2,y^2,z^2)$. Define
+\[
+ Q_0=XX^\top-2D_0,\qquad T_0=|X|^2 I-5D_0+2XX^\top.
+\]
+Direct differentiation gives $\cof H=\lambda^2Q_0+O_3$ and
+$4\cof H+(\Delta U I-D^2U)/2=\lambda^2 T_0+O_3$. Contracting with every unit normal uses $\det_\Pi M=n^\top(\cof M)n$. Hence
+\begin{equation}
+ 2\cof M=-8b\mathcal L(ww^\top,H)+4k_0\lambda^2 T_0+O_3. \label{ob}
+\end{equation}
+The determinant on the left is $8(\det M)^2\ge0$. If $b=0$ or $w(0)=0$ the mixed term is $O_3$. On the first axis $T_0=x^2\operatorname{diag}(-2,1,1)$, giving a negative determinant for small nonzero $x$.
+
+Otherwise let $n=w(0)/|w(0)|$, $X=\rho v$, $\rho>0$. In the splitting $n^\perp\oplus\R n$ the linear part of $\mathcal L(nn^\top,D^2(xyz))$ has only the planar cofactor block. Its planar determinant at $v$ is $q(v)=n^\top Q_0(v)n$. The off-block entries in (\ref{ob}) are $O(\rho^2)$. In the normal entry both occurrences of $w$ in the mixed term project into the plane and are $O(\rho)$, making that term $O(\rho^3)$. The determinant on the right is consequently
+\[
+ 256 b^2 k_0\lambda^4|w(0)|^4\,\rho^4 q(v)g(v)+O(\rho^5),
+ \qquad g(v)=n^\top T_0(v)n .
+\]
+The forms $q,g$ have traces $-1,0$. The second is nonzero, by an off-diagonal coefficient when two components of $n$ are nonzero, and by its diagonal otherwise. It is indefinite. If $qg\ge0$ everywhere, continuity forces $q=0$ wherever $g=0$, since $g$ takes both signs arbitrarily near each zero. In an orthonormal eigenbasis of $g$ all eight sign vectors lie on its null set by trace zero. The average of $q$ over them equals its trace $-1$, a contradiction. Choose $v$ with $qg<0$. For small $\rho$ both sides of (\ref{ob}) cannot agree.
+\end{proof}
+
+\section{What remains for a gravitational explanation}
+The theorem tests the specific reconstructed metric through a given slice. It allows a different flat reference on every leaf. It leaves open derivative-dependent rules and independent tensor variables. Earlier nonexistence results for Kerr and stationary spacetimes [4,5] use other hypotheses and targets.
+
+For a diffeomorphism-invariant matter action define its variation as
+$\delta S_m=\int\sqrt{-g}\,[T^{\mu\nu}\delta g_{\mu\nu}/2+E_\theta\delta\theta]$. A compactly supported infinitesimal diffeomorphism and integration by parts give $\nabla_\mu T^\mu{}_\nu=E_\theta\nabla_\nu\theta$. Conservation follows on shell given the common metric and action symmetry. Even an additional $\int R^2\sqrt{-g}$ term gives a divergence-free metric variation, so conservation cannot uniquely determine the gravitational action.
+
+Six independent pair responses can encode any symmetric spatial matrix near the isotropic point. In $Q=\sum_{i<j}c_{ij}(d_i-d_j)(d_i-d_j)^\top$ the inverse is $c_{ij}=-Q_{ij}$ for $i<j\le3$, $c_{i4}=\sum_jQ_{ij}$ summing over $j\le3$. At isotropy all $c_{ij}=p/4$. This is a local representation theorem. To obtain evolution, a proposed microscopic update must independently fix these six responses and their momenta, preserve the constraints and give compatible results for differently ordered changes of slice. The cubic profile above provides a rejection test before such a claim is made.
+
+\subsection{An independent test involving the lapse}
+A candidate discretization with a scalar canonical pair can first be checked against the continuum bracket at fixed spatial metric. For compactly supported lapse functions $N,M$ take
+\[
+ H[N]=\tfrac12\int N\big(\pi^2/\sqrt h+\sqrt h\,h^{ij}\partial_i\varphi\,\partial_j\varphi\big)\,d^3x,
+\]
+where $\sqrt h$ denotes the volume density. The functional derivatives are $N\pi/\sqrt h$ and $-\partial_i(N\sqrt h\,h^{ij}\partial_j\varphi)$ in momentum and field respectively. Subtracting the two products in the canonical bracket cancels all terms proportional to $NM$ and gives
+\[
+ \{H[N],H[M]\}=\int\pi\,h^{ij}(N\partial_iM-M\partial_iN)\partial_j\varphi\,d^3x .
+\]
+This test is sensitive to nonzero momentum, which the time-symmetric initial data omit. The scalar calculation assumes canonical structure and a common metric. The corresponding gravitational bracket and its microscopic realization remain open.
+
+\note{Boundary Note XXIX, pp. 2--12, and the scalar metric obstruction, pp. 1--5. The latter strengthens the earlier fixed-coordinate trace test. The research site's conservation and slice-compatibility questions motivate the final section.}
+\refs
+\refitem{1}{P. Galashin and P. Pylyavskyy, Ising model and the positive orthogonal Grassmannian, \ar{1807.03282}.}
+\refitem{2}{E. M. Brehm and B. Richter, Classical holographic codes, \ar{1609.03560}.}
+\refitem{3}{Y. Choquet-Bruhat, J. Isenberg and D. Pollack, The constraint equations for the Einstein-scalar field system on compact manifolds, \ar{gr-qc/0610045}.}
+\refitem{4}{A. Garat and R. H. Price, Nonexistence of conformally flat slices of the Kerr spacetime, \ar{gr-qc/0002013}.}
+\refitem{5}{J. A. Valiente Kroon, On the nonexistence of conformally flat slices in the Kerr and other stationary spacetimes, \ar{gr-qc/0310048}.}
+\end{document}
